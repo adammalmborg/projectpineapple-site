@@ -193,15 +193,38 @@ const ogImage = new URL('/og.png', Astro.site);
         },
         true
       );
-      // Conversion event. Fires for both the modal and the inline embed.
+      // Conversion event, then the thank-you page. Fires for both the modal
+      // and the inline embed. Cal.com's own confirmation screen lists the
+      // hidden tracking answers back to the visitor, and its redirect setting
+      // is a paid feature, so the site does the redirect: it pushes the event,
+      // waits for Tag Manager to report that the tags for it have run
+      // (eventCallback), then goes to /thanks. If Tag Manager never answers
+      // (blocked, or not loaded), the fallback timer still moves on.
+      // Nothing about the visitor is pushed: only the event type's slug.
+      var THANKS_PATH = '/thanks';
+      var bookingHandled = false;
       Cal.ns[ns]('on', {
         action: 'bookingSuccessful',
         callback: function (e) {
+          if (bookingHandled) return;
+          bookingHandled = true;
           var d = (e && e.detail && e.detail.data) || {};
+          var moved = false;
+          var goToThanks = function () {
+            if (moved) return;
+            moved = true;
+            if (location.pathname !== THANKS_PATH) location.assign(THANKS_PATH);
+          };
+          var fallback = setTimeout(goToThanks, 2500);
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: 'booking_complete',
             booking_event_type: (d.eventType && d.eventType.slug) || ns,
+            eventCallback: function () {
+              clearTimeout(fallback);
+              setTimeout(goToThanks, 300);
+            },
+            eventTimeout: 2000,
           });
         },
       });
