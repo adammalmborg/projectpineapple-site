@@ -10,8 +10,10 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      // /thanks is a post-booking confirmation and is set to noindex.
-      filter: (page) => !page.endsWith('/thanks'),
+      // Left out: /thanks (post-booking confirmation), /competitor-analysis
+      // (paid-search landing page) and /teardown (forwards to it). All three
+      // are set to noindex.
+      filter: (page) => !['/thanks', '/competitor-analysis', '/teardown'].some((p) => page.endsWith(p)),
     }),
   ],
 });

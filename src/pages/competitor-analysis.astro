@@ -1,0 +1,703 @@
+---
+/**
+ * /competitor-analysis: the landing page for the Google Search campaign
+ * ("Free Competitor Analysis"). /teardown, the address the first ads used,
+ * forwards here with its query string (src/pages/teardown.astro).
+ *
+ * Paid-search page first: wordmark-only header, no nav, one action (book the
+ * free intro call), noindex and left out of the sitemap. The ads send
+ * utm_content=dental or utm_content=home-services; a small inline script swaps
+ * the headline, the sample search, the lines that say who it is for and the
+ * word for a customer, before the page paints. With no utm_content the
+ * default copy speaks to both.
+ *
+ * The offer is the ads' promise and must stay in step with them: an outside
+ * view of the market (competitors, gaps, sized options) from public data
+ * only, no logins or account access, free. No pricing, results, rankings,
+ * client names or figures. The sample report in the hero is an illustration
+ * with made-up businesses and numbers, and is captioned that way.
+ *
+ * The query string is left alone (no redirect), so Cal.com receives the utm
+ * values and gclid the same way as on /assessment.
+ *
+ * The offer's name is the OFFER value below, so a rename is one edit.
+ */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaLink from '../components/CtaLink.astro';
+import Portrait from '../components/Portrait.astro';
+import CalEmbed from '../components/CalEmbed.astro';
+import ProductShot from '../components/ProductShot.astro';
+import dashboardMobile from '../assets/product/dashboard-mobile.webp';
+
+const CTA = 'Book a free intro call';
+
+/** The offer's name, in one place: every mention on the page uses it. */
+const OFFER = 'competitor analysis';
+
+const parts = [
+  {
+    icon: 'rivals',
+    heading: 'Your competitors',
+    body: 'Who shows up when people near you search for what you do: in the ads, on the map and in the regular results, and how each of them pitches itself.',
+  },
+  {
+    icon: 'gaps',
+    heading: 'Your gaps',
+    body: 'Where you are hard to find, slow to answer or harder to choose than the next option. Reviews, the website, the offer, anything a stranger can see.',
+  },
+  {
+    icon: 'sized',
+    heading: 'Sized options',
+    body: 'The two or three changes worth making first, with a rough idea of what each could be worth, so you can decide what is worth doing at all.',
+  },
+];
+
+const steps = [
+  { title: 'Book a call', body: 'Thirty minutes. Tell me about the business and the area you serve.' },
+  { title: 'I do the research', body: 'From public data only. You do not send me logins or give me access to anything.' },
+  { title: 'We go through it', body: 'I walk you through what I found. You keep it, whether or not we work together.' },
+];
+
+/* Sample report rows. Made-up businesses and numbers, to show the format. */
+const rows = [
+  { name: 'Competitor A', ads: true, map: 1, rating: '4.8', reviews: 612 },
+  { name: 'Competitor B', ads: true, map: 2, rating: '4.6', reviews: 288 },
+  { name: 'Competitor C', ads: false, map: 3, rating: '4.3', reviews: 141 },
+  { name: 'You', ads: false, map: 5, rating: '4.9', reviews: 74, you: true },
+];
+---
+
+<Base
+  title={`Free ${OFFER} of your market | Project Pineapple`}
+  description="A free outside view of your market: your competitors, your visible gaps and sized options. Built from public data only, no logins needed. Book a free intro call."
+  noindex
+>
+  <Header variant="wordmark" />
+
+  <script is:inline>
+    // Pick the copy for the ad group before the hero paints.
+    (function () {
+      var v = 'default';
+      try {
+        var c = new URLSearchParams(location.search).get('utm_content');
+        if (c === 'dental' || c === 'home-services') v = c;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-variant', v);
+    })();
+  </script>
+
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow hero__eyebrow">Free {OFFER}</div>
+      <h1>
+        <span data-v="default">Find out who's winning your customers, and why.</span>
+        <span data-v="dental">Find out who's winning your patients, and why.</span>
+        <span data-v="home-services">Find out who's winning your jobs, and why.</span>
+      </h1>
+      <p class="lead hero__sub">
+        A free {OFFER} of your market: who shows up when people near you search, where you lose them, and what each
+        fix is likely worth. Built from public data only, so there are no logins to share and no access to
+        give<span data-v="dental">, and no patient information</span>.
+      </p>
+      <div class="hero__cta">
+        <CtaLink variant="button-lg" label={CTA} />
+        <span class="hero__micro">Free, no obligation. Thirty minutes.</span>
+      </div>
+      <p class="hero__who">
+        <span data-v="default">For owner-led businesses where the sale happens on a call, in the chair or at the door.</span>
+        <span data-v="dental">For owner-led dental practices, where the decision happens on the phone and in the chair.</span>
+        <span data-v="home-services">For owner-led HVAC, electrical, plumbing, roofing and contracting companies, where the job is won on a call or at the door.</span>
+      </p>
+    </div>
+
+    <figure class="sample">
+      <div class="sample__mat">
+      <div class="report" aria-label="Sample page from a competitor analysis, with made-up businesses">
+        <div class="report__top">
+          <span class="report__tag">Sample</span>
+          <span class="report__kind">Competitor analysis</span>
+        </div>
+        <div class="report__search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          <span data-v="default">“plumber near me”</span>
+          <span data-v="dental">“dentist near me”</span>
+          <span data-v="home-services">“ac repair near me”</span>
+        </div>
+        <table class="report__table">
+          <thead>
+            <tr><th scope="col">Business</th><th scope="col">In the ads</th><th scope="col">Map spot</th><th scope="col">Reviews</th></tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr class:list={{ you: r.you }}>
+                  <th scope="row">{r.name}</th>
+                  <td>{r.ads ? <span class="yes">Yes</span> : <span class="no">No</span>}</td>
+                  <td>#{r.map}</td>
+                  <td>
+                    <span class="star" aria-hidden="true">★</span> {r.rating} <span class="muted">({r.reviews})</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <div class="report__block">
+          <div class="report__label">Gaps</div>
+          <ul class="chips">
+            <li>Not in the ads for your best service</li>
+            <li>A fifth of the top spot's reviews</li>
+            <li>No way to book online</li>
+          </ul>
+        </div>
+        <div class="report__block">
+          <div class="report__label">Sized options</div>
+          <ul class="sized">
+            <li><span>Ads on your top three searches</span><span class="bar" style="--w: 88%"></span><b>+8 to 12 calls a month</b></li>
+            <li><span>Ask every customer for a review</span><span class="bar" style="--w: 55%"></span><b>+4 to 6</b></li>
+            <li><span>Online booking</span><span class="bar" style="--w: 30%"></span><b>+2 to 3</b></li>
+          </ul>
+        </div>
+      </div>
+      </div>
+      <figcaption>An illustration with made-up businesses and numbers, to show the format. Yours is built from your own market.</figcaption>
+    </figure>
+  </section>
+
+  <section class="parts">
+    <h2 class="display-2">What the {OFFER} covers</h2>
+    <ol class="parts__list">
+      {
+        parts.map((p) => (
+          <li>
+            <span class="parts__icon" aria-hidden="true">
+              {p.icon === 'rivals' && (
+                <svg viewBox="0 0 48 48"><rect x="6" y="22" width="9" height="20" /><rect x="19.5" y="12" width="9" height="30" /><rect class="accent" x="33" y="28" width="9" height="14" /></svg>
+              )}
+              {p.icon === 'gaps' && (
+                <svg viewBox="0 0 48 48"><path d="M6 34 L18 22 L24 28" /><path class="accent-stroke" d="M30 20 L42 10" /><circle class="accent" cx="27" cy="24.5" r="2.6" /></svg>
+              )}
+              {p.icon === 'sized' && (
+                <svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="6" /><rect x="6" y="21" width="24" height="6" /><rect class="accent" x="6" y="33" width="14" height="6" /></svg>
+              )}
+            </span>
+            <h3 class="display-3">{p.heading}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section--pine how">
+    <h2 class="display-2">How it works</h2>
+    <ol class="how__list">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="how__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="how__title">{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="how__cta">
+      <CtaLink variant="on-pine" label={CTA} />
+    </div>
+  </section>
+
+  <section class="after">
+    <div class="after__text">
+      <div class="eyebrow">If we go on to work together</div>
+      <h2 class="display-2 after__h">Ad spend tied to the customers who paid, not to leads.</h2>
+      <p class="body">
+        Every month you see what you spent, which
+        <span data-v="default">customers</span><span data-v="dental">patients</span><span data-v="home-services">jobs</span>
+        it brought in and what they paid, and where each one came from. Anything that can't be traced yet is counted
+        separately instead of being guessed.
+      </p>
+      <div class="notfor">
+        <div class="notfor__label">Who it isn't for</div>
+        <p>
+          Pure ecommerce, or businesses where most sales are quick and low-ticket. The ad platforms already see those
+          sales, so there is less for me to add.
+        </p>
+      </div>
+    </div>
+    <figure class="after__shot">
+      <ProductShot
+        src={dashboardMobile}
+        frame="phone"
+        alt="The client dashboard on a phone, showing a month of ad spend, jobs booked, revenue and return on ads, with demo data"
+        widths={[290, 580]}
+        sizes="(max-width: 700px) 62vw, 280px"
+      />
+      <figcaption>The monthly view clients get. Demo data.</figcaption>
+    </figure>
+  </section>
+
+  <section class="who">
+    <div class="who__portrait">
+      <Portrait crop="circle" size={120} />
+    </div>
+    <div>
+      <p class="who__quote">You talk to me, not an account team.</p>
+      <p class="who__text">
+        Adam Malmborg, Project Pineapple. Running paid advertising since 2014, and running businesses just as long.
+        Based in Salt Lake City, working with owners anywhere in the country.
+      </p>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <h2 class="display-2 book__h">{CTA}</h2>
+    <p class="lead book__sub">Pick a time below. Thirty minutes, free, and you keep the {OFFER} either way.</p>
+    <CalEmbed />
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  /* Variant copy: only the matching span shows. Default when no variant. */
+  [data-v] {
+    display: none;
+  }
+  :global(html:not([data-variant])) [data-v='default'],
+  :global(html[data-variant='default']) [data-v='default'],
+  :global(html[data-variant='dental']) [data-v='dental'],
+  :global(html[data-variant='home-services']) [data-v='home-services'] {
+    display: inline;
+  }
+
+  /* ---------- Hero: the offer on the left, a sample page on the right ---------- */
+  .hero {
+    padding: clamp(32px, 5.4vw, 80px) var(--gutter) clamp(44px, 6vw, 88px);
+    border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 88px);
+    align-items: center;
+  }
+  .hero__text {
+    min-width: 0;
+  }
+  .hero__eyebrow {
+    margin-bottom: clamp(14px, 1.8vw, 24px);
+  }
+  .hero h1 {
+    margin: 0 0 clamp(18px, 2.2vw, 28px);
+    font: 400 clamp(38px, 5.4vw, 76px) / 1.02 var(--display);
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+    max-width: 16ch;
+  }
+  .hero__sub {
+    margin: 0 0 clamp(22px, 2.6vw, 32px);
+    max-width: 50ch;
+  }
+  .hero__cta {
+    display: flex;
+    align-items: center;
+    gap: 14px 24px;
+    flex-wrap: wrap;
+  }
+  .hero__micro {
+    font: 400 14px/1.5 var(--sans);
+    color: var(--text-60);
+  }
+  .hero__who {
+    margin-top: clamp(22px, 2.6vw, 32px);
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline-inner);
+    max-width: 56ch;
+    font: 400 15.5px/1.6 var(--sans);
+    color: var(--text-75);
+  }
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* The sample report card */
+  .sample {
+    margin: 0;
+    min-width: 0;
+  }
+  /* The site's no-shadow rule: the card sits on a sand mat instead. */
+  .sample__mat {
+    background: var(--sand);
+    padding: clamp(14px, 2.4vw, 32px);
+  }
+  .report {
+    background: #fffdf9;
+    border: 1px solid var(--hairline);
+    border-top: 3px solid var(--pine);
+    padding: clamp(16px, 2vw, 26px);
+    font: 400 13.5px/1.45 var(--sans);
+    color: var(--pine);
+  }
+  .report__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .report__tag {
+    font: 500 10.5px/1 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    border: 1px solid currentColor;
+    padding: 4px 7px 3px;
+  }
+  .report__kind {
+    font: 400 18px/1.1 var(--display);
+  }
+  .report__search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    background: var(--cream);
+    border: 1px solid var(--hairline-inner);
+    border-radius: 999px;
+    margin-bottom: 14px;
+    color: var(--text-75);
+  }
+  .report__search svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+  .report__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .report__table th,
+  .report__table td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--hairline-inner);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .report__table thead th {
+    font: 500 10.5px/1.2 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-60);
+  }
+  .report__table tbody th {
+    font-weight: 500;
+  }
+  .report__table tr.you {
+    background: rgba(240, 180, 41, 0.16);
+  }
+  .report__table tr.you th {
+    font-weight: 600;
+  }
+  .yes {
+    color: #1e6b45;
+  }
+  .no {
+    color: var(--clay);
+  }
+  .star {
+    color: #d9981a;
+  }
+  .muted {
+    color: var(--text-60);
+  }
+  .report__block + .report__block {
+    margin-top: 14px;
+  }
+  .report__label {
+    font: 500 10.5px/1.2 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-60);
+    margin-bottom: 8px;
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chips li {
+    padding: 5px 9px;
+    border: 1px solid rgba(193, 97, 60, 0.4);
+    background: rgba(193, 97, 60, 0.07);
+    color: #9a4a2b;
+    font-size: 12.5px;
+  }
+  .sized {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+  }
+  .sized li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'label value' 'bar bar';
+    gap: 3px 10px;
+    font-size: 12.5px;
+  }
+  .sized li span:first-child {
+    grid-area: label;
+  }
+  .sized b {
+    grid-area: value;
+    font-weight: 500;
+    color: #1e6b45;
+  }
+  .bar {
+    grid-area: bar;
+    height: 6px;
+    background: var(--cream-2);
+    position: relative;
+  }
+  .bar::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    background: var(--pine);
+  }
+  @media (max-width: 520px) {
+    .report {
+      font-size: 12.5px;
+    }
+    .report__table th,
+    .report__table td {
+      padding: 7px 3px;
+    }
+    .report__table thead th {
+      white-space: normal;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+    }
+    .report__table .muted {
+      display: none;
+    }
+    .sized li,
+    .chips li {
+      font-size: 12px;
+    }
+  }
+  .sample figcaption {
+    margin-top: 12px;
+    font: 400 12.5px/1.55 var(--sans);
+    color: var(--text-60);
+    max-width: 52ch;
+  }
+
+  /* ---------- What it covers ---------- */
+  .parts {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .parts__list {
+    list-style: none;
+    margin: clamp(32px, 4.4vw, 64px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 32px);
+  }
+  .parts__list li {
+    background: var(--cream-2);
+    border: 1px solid var(--hairline);
+    border-top: 2px solid var(--pine);
+    padding: clamp(22px, 2.6vw, 34px);
+  }
+  .parts__icon {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin-bottom: clamp(16px, 1.8vw, 24px);
+  }
+  .parts__icon svg {
+    width: 100%;
+    height: 100%;
+  }
+  .parts__icon rect,
+  .parts__icon circle {
+    fill: var(--pine);
+  }
+  .parts__icon path {
+    fill: none;
+    stroke: var(--pine);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .parts__icon .accent {
+    fill: #f0b429;
+  }
+  .parts__icon .accent-stroke {
+    stroke: #f0b429;
+  }
+  .parts__list h3 {
+    margin: 0 0 10px;
+  }
+  .parts__list p {
+    font: 400 16px/1.65 var(--sans);
+    color: var(--text-82);
+  }
+  @media (max-width: 860px) {
+    .parts__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- How it works ---------- */
+  .how {
+    padding: var(--pad-major) var(--gutter);
+  }
+  .how__list {
+    list-style: none;
+    margin: clamp(32px, 4.4vw, 64px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .how__list li {
+    border-top: 1px solid var(--hairline-on-pine);
+    padding-top: clamp(16px, 1.8vw, 24px);
+  }
+  .how__num {
+    display: block;
+    font: 400 clamp(44px, 5vw, 72px) / 0.9 var(--display);
+    letter-spacing: -0.03em;
+    color: #f0b429;
+    margin-bottom: clamp(14px, 1.8vw, 24px);
+  }
+  .how__title {
+    margin: 0 0 8px;
+    font: 400 clamp(22px, 2.2vw, 28px) / 1.15 var(--display);
+  }
+  .how__list p {
+    font: 400 16.5px/1.6 var(--sans);
+    color: var(--on-pine);
+    max-width: 34ch;
+  }
+  .how__cta {
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  @media (max-width: 760px) {
+    .how__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- After: the promise, with the report on a phone ---------- */
+  .after {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: center;
+  }
+  .after .eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .after__h {
+    margin-bottom: clamp(16px, 2vw, 24px);
+    max-width: 18ch;
+  }
+  .after .body {
+    max-width: 52ch;
+  }
+  .notfor {
+    margin-top: clamp(24px, 3vw, 36px);
+    padding: 18px 20px;
+    border-left: 2px solid var(--clay);
+    background: var(--cream-2);
+    max-width: 52ch;
+  }
+  .notfor__label {
+    font: 500 14px/1.4 var(--sans);
+    margin-bottom: 4px;
+  }
+  .notfor p {
+    font: 400 15px/1.6 var(--sans);
+    color: var(--text-75);
+  }
+  .after__shot {
+    margin: 0;
+    justify-self: center;
+    width: min(280px, 66vw);
+  }
+  .after__shot figcaption {
+    margin-top: 12px;
+    text-align: center;
+    font: 400 12.5px/1.5 var(--sans);
+    color: var(--text-60);
+  }
+  @media (max-width: 760px) {
+    .after {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Who ---------- */
+  .who {
+    padding: clamp(32px, 4vw, 56px) var(--gutter);
+    background: var(--sand);
+    border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: clamp(20px, 3vw, 36px);
+    align-items: center;
+  }
+  .who__portrait {
+    width: 120px;
+  }
+  .who__quote {
+    font: italic 400 clamp(21px, 2.2vw, 28px) / 1.3 var(--serif);
+    margin-bottom: 10px;
+  }
+  .who__text {
+    max-width: 62ch;
+    font: 400 15.5px/1.6 var(--sans);
+    color: var(--text-75);
+  }
+  @media (max-width: 520px) {
+    .who {
+      grid-template-columns: 80px 1fr;
+    }
+    .who__portrait {
+      width: 80px;
+    }
+  }
+
+  /* ---------- Booking ---------- */
+  .book {
+    padding: var(--pad-secondary) var(--gutter);
+    background: var(--cream-2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .book__h {
+    margin-bottom: 10px;
+  }
+  .book__sub {
+    margin-bottom: clamp(20px, 2.4vw, 32px);
+    max-width: 52ch;
+  }
+</style>

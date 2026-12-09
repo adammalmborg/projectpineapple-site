@@ -18,9 +18,12 @@ import { CAL_CONFIG, CAL_LINK, CAL_NAMESPACE, CTA_LABEL } from '../content/site'
 interface Props {
   variant?: 'button' | 'button-lg' | 'button-sm' | 'on-pine' | 'text';
   class?: string;
+  /** Overrides the site-wide label. Only for ad landing pages, where the
+   *  button should repeat the ad's own words. */
+  label?: string;
 }
 
-const { variant = 'button', class: className = '' } = Astro.props;
+const { variant = 'button', class: className = '', label = CTA_LABEL } = Astro.props;
 
 const base = {
   text: 'textlink',
@@ -39,5 +42,5 @@ const cls = `${base} ${className}`;
   data-cal-namespace={CAL_NAMESPACE}
   data-cal-config={JSON.stringify(CAL_CONFIG)}
 >
-  {CTA_LABEL}
+  {label}
 </a>
