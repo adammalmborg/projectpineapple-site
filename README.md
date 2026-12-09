@@ -84,12 +84,13 @@ The loader in `Base.astro` initializes the namespace and binds every
 embed from `CalEmbed.astro`. Every CTA keeps `href="/assessment"` as the no-JS
 fallback.
 
-Still to configure in the Cal.com dashboard before launch:
+After a booking in the modal or the inline embed, the site itself sends the
+visitor to `/thanks` (see Analytics below), so Cal.com's paid "Redirect on
+booking" setting is not needed.
 
-1. **Redirect on booking** to `https://projectpineapple.com/thanks`.
-2. **Brand color.** The embed passes `cal-brand: #22402f` via `cssVarsPerTheme`;
-   set the same in the Cal.com appearance settings so the hosted booking page
-   matches.
+Worth setting in the Cal.com dashboard: **brand color**. The embed passes
+`cal-brand: #22402f` via `cssVarsPerTheme`; set the same in the Cal.com
+appearance settings so the hosted booking page matches.
 
 ## Analytics
 
@@ -108,7 +109,12 @@ pushes two events for a tag manager to pick up:
 - `cta_click` when any booking link is clicked, with `cta_text`,
   `cta_location` (the section id or class), and `page_path`.
 - `booking_complete` when Cal.com reports a successful booking from the
-  modal or the inline embed, with `booking_event_type`.
+  modal or the inline embed, with `booking_event_type`. The site then
+  sends the visitor to `/thanks`, once Tag Manager reports the tags for
+  that event have run (or after 2.5 seconds if it never answers). This
+  replaces Cal.com's own confirmation screen, which lists the hidden
+  tracking answers back to the visitor; Cal.com's redirect setting is a
+  paid feature.
 
 ## Deploying
 
