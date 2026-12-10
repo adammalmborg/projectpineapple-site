@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MethodList from '../components/MethodList.astro';
 import CalEmbed from '../components/CalEmbed.astro';
+import AssessmentSample from '../components/AssessmentSample.astro';
 
 const gets = [
   "An honest read on what's being counted as a conversion, and whether those conversions are real.",
@@ -53,6 +54,18 @@ const gets = [
     </div>
   </section>
 
+  <section class="sample">
+    <div class="sample__text">
+      <div class="eyebrow sample__eyebrow">What it looks like</div>
+      <h2 class="display-2 sample__h">Every conversion checked, every change ranked.</h2>
+      <p class="lead sample__lead">
+        Most accounts count something that isn't a sale. The assessment shows which conversions are real, which
+        aren't, and the changes worth making first.
+      </p>
+    </div>
+    <div class="sample__fig"><AssessmentSample /></div>
+  </section>
+
   <section class="split split--sm">
     <div class="split__grid">
       <div class="split__col">
@@ -82,6 +95,30 @@ const gets = [
 </Base>
 
 <style>
+  .sample {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(28px, 5vw, 88px);
+    align-items: center;
+  }
+  .sample__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .sample__h {
+    max-width: 14ch;
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+  .sample__lead {
+    max-width: 40ch;
+  }
+  @media (max-width: 900px) {
+    .sample {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .hero {
     padding: var(--pad-hero) var(--gutter) var(--pad-secondary);
     border-bottom: 1px solid var(--hairline);
