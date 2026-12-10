@@ -20,6 +20,7 @@ import cropLeads from '../assets/product/crop-leads.webp';
 import ClosingCta from '../components/ClosingCta.astro';
 import PineList from '../components/PineList.astro';
 import Steps from '../components/Steps.astro';
+import LeakFunnel from '../components/LeakFunnel.astro';
 import { CTA_MICROCOPY_HOME } from '../content/site';
 import { testimonials } from '../content/testimonials';
 
@@ -94,6 +95,14 @@ const engagements = [
       'Part of the conversations where decisions get made, instead of reporting on them afterward',
     ],
   },
+];
+
+const funnel = [
+  { label: 'Leads', value: 120 },
+  { label: 'Reached', value: 92 },
+  { label: 'Booked', value: 54 },
+  { label: 'Showed up', value: 43 },
+  { label: 'Paid', value: 31 },
 ];
 
 const method = [
@@ -230,6 +239,22 @@ const method = [
     calls that the result.
   </PineList>
 
+  <section class="tworeports">
+    <header class="sechead">
+      <div>
+        <div class="eyebrow sechead__eyebrow">Same month, two reports</div>
+        <h2 class="display-2">The ad account sees the top. You live at the bottom.</h2>
+      </div>
+      <p class="lead sechead__lead">
+        Google and Meta count the lead. Everything after it happens on your phone, in your calendar and at your
+        register, where the platforms can't see unless someone connects it back.
+      </p>
+    </header>
+    <div class="tworeports__fig">
+      <LeakFunnel stages={funnel} spend={6000} paidNoun="paying customers" />
+    </div>
+  </section>
+
   <section id="how-i-work" class="method">
     <h2 class="display-2">How I work</h2>
     <div class="method__steps"><Steps items={method} /></div>
@@ -240,6 +265,20 @@ const method = [
     <div class="stories">
       <div class="story">
         <p class="story__lead">A dental practice had been paying an agency for leads for about a year.</p>
+        <figure class="story__fig" aria-label="What the account optimized toward, before and after">
+          <div class="aim">
+            <div class="aim__row">
+              <span class="aim__when">Before</span>
+              <span class="aim__chip aim__chip--was">Form submissions</span>
+              <span class="aim__what">what the platform could count</span>
+            </div>
+            <div class="aim__row">
+              <span class="aim__when">After</span>
+              <span class="aim__chip aim__chip--now">Booked patients</span>
+              <span class="aim__what">what the practice is paid for</span>
+            </div>
+          </div>
+        </figure>
         <p class="body body--long">
           The account was optimizing toward form submissions, and form submissions were coming in. When I connected
           the phone and the booking data back to the campaigns, most of those forms had never become appointments.
@@ -253,6 +292,23 @@ const method = [
           A law firm was bringing in cases from several sources at once: an agency sending leads, directory listings,
           referrals, and their own paid search.
         </p>
+        <figure class="story__fig" aria-label="An eight-month sales cycle, reported at month three">
+          <div class="cycle">
+            <ol class="cycle__months">
+              {
+                Array.from({ length: 8 }, (_, i) => (
+                  <li class:list={['cycle__m', { 'is-done': i < 3, 'is-now': i === 2 }]}>
+                    <span>{i + 1}</span>
+                  </li>
+                ))
+              }
+            </ol>
+            <div class="cycle__legend">
+              <span><b>Month 3:</b> what entered the pipeline, and from which source. Known.</span>
+              <span><b>Closed cases:</b> none yet. The report said so.</span>
+            </div>
+          </div>
+        </figure>
         <p class="body body--long">
           Nobody could say which source the good cases came from. Once every source was tracked through to intake,
           one of them clearly wasn't producing, and the firm ended that contract. Their sales cycle is eight months.
@@ -649,7 +705,7 @@ const method = [
   .story {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 2;
+    grid-row: span 3;
     row-gap: 18px;
     border-top: 1px solid var(--pine);
     padding-top: clamp(20px, 2.2vw, 28px);
@@ -666,6 +722,106 @@ const method = [
       margin-top: 36px;
     }
   }
+  .story__fig {
+    margin: 0;
+    align-self: start;
+  }
+  .aim {
+    display: grid;
+    gap: 6px;
+  }
+  .aim__row {
+    display: grid;
+    grid-template-columns: 4.2em auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--cream);
+  }
+  .aim__when {
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-60);
+  }
+  .aim__chip {
+    font: 500 14px/1 var(--sans);
+    padding: 7px 10px;
+  }
+  .aim__chip--was {
+    background: rgba(240, 180, 41, 0.22);
+    color: var(--pine);
+    text-decoration: line-through;
+    text-decoration-color: var(--clay);
+  }
+  .aim__chip--now {
+    background: var(--pine);
+    color: var(--cream);
+  }
+  .aim__what {
+    font: 400 13px/1.35 var(--sans);
+    color: var(--text-65);
+  }
+  .cycle {
+    padding: 12px;
+    background: var(--cream);
+  }
+  .cycle__months {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .cycle__m {
+    height: 30px;
+    background: var(--cream-2);
+    border-bottom: 2px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 400 12px/1 var(--sans);
+    color: var(--text-60);
+  }
+  .cycle__m.is-done {
+    background: rgba(34, 64, 47, 0.18);
+    border-bottom-color: var(--pine);
+    color: var(--pine);
+  }
+  .cycle__m.is-now {
+    background: var(--pine);
+    color: var(--cream);
+  }
+  .cycle__legend {
+    margin-top: 10px;
+    display: grid;
+    gap: 4px;
+    font: 400 13px/1.45 var(--sans);
+    color: var(--text-75);
+  }
+  .cycle__legend b {
+    font-weight: 600;
+    color: var(--pine);
+  }
+  @media (max-width: 420px) {
+    .aim__row {
+      grid-template-columns: auto 1fr;
+    }
+    .aim__what {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ---------- Same month, two reports ---------- */
+  .tworeports {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .tworeports__fig {
+    margin-top: clamp(32px, 4.4vw, 64px);
+  }
+
   .story .body {
     max-width: 56ch;
   }

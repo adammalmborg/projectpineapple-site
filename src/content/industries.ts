@@ -23,6 +23,14 @@ export interface Industry {
   methodHeading: string;
   method: string[];
   stats: { label: string; value: string }[];
+  /** Illustrative month for the "two reports" funnel. Never client data. */
+  funnel: {
+    heading: string;
+    lead: string;
+    stages: { label: string; value: number }[];
+    spend: number;
+    paidNoun: string;
+  };
   closingHeading: string;
   closingBody: string;
 }
@@ -72,6 +80,19 @@ export const industries: Record<string, Industry> = {
       { label: 'You work with', value: 'One person' },
       { label: 'Fee', value: 'Flat monthly' },
     ],
+    funnel: {
+      heading: 'The account counts the call. The practice counts the patient.',
+      lead: "Google stops at the form or the tap on your number. Whether the phone was answered, the patient booked and the patient arrived all happens in your front office, where the account can't see.",
+      stages: [
+        { label: 'Calls and forms', value: 120 },
+        { label: 'Answered', value: 88 },
+        { label: 'Booked', value: 52 },
+        { label: 'Arrived', value: 40 },
+        { label: 'Started treatment', value: 30 },
+      ],
+      spend: 6000,
+      paidNoun: 'new patients',
+    },
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
       "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
@@ -117,6 +138,19 @@ export const industries: Record<string, Industry> = {
       { label: 'You work with', value: 'One person' },
       { label: 'Fee', value: 'Flat monthly' },
     ],
+    funnel: {
+      heading: 'The account counts the lead. The firm counts the signed case.',
+      lead: 'Google stops at the form or the call. Whether intake reached them, a consult was held and the client signed happens in your intake process, months later, where the account never looks.',
+      stages: [
+        { label: 'Calls and forms', value: 140 },
+        { label: 'Reached by intake', value: 96 },
+        { label: 'Consult booked', value: 44 },
+        { label: 'Consult held', value: 33 },
+        { label: 'Signed', value: 10 },
+      ],
+      spend: 9000,
+      paidNoun: 'signed cases',
+    },
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
       "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",

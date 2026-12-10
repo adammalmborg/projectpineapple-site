@@ -11,6 +11,7 @@ import CtaLink from '../components/CtaLink.astro';
 import PineList from '../components/PineList.astro';
 import Steps from '../components/Steps.astro';
 import StatStrip from '../components/StatStrip.astro';
+import LeakFunnel from '../components/LeakFunnel.astro';
 import OperatorBlock from '../components/OperatorBlock.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { industries } from '../content/industries';
@@ -41,6 +42,19 @@ const { industry } = Astro.props;
 
   <PineList heading={industry.breaksHeading} items={industry.breaks} />
 
+  <section class="tworeports">
+    <div class="eyebrow tworeports__eyebrow">Same month, two reports</div>
+    <h2 class="display-2 tworeports__h">{industry.funnel.heading}</h2>
+    <p class="lead tworeports__lead">{industry.funnel.lead}</p>
+    <div class="tworeports__fig">
+      <LeakFunnel
+        stages={industry.funnel.stages}
+        spend={industry.funnel.spend}
+        paidNoun={industry.funnel.paidNoun}
+      />
+    </div>
+  </section>
+
   <section class="method">
     <h2 class="display-2">{industry.methodHeading}</h2>
     <div class="method__steps"><Steps items={industry.method} /></div>
@@ -60,6 +74,23 @@ const { industry } = Astro.props;
 </Base>
 
 <style>
+  .tworeports {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .tworeports__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .tworeports__h {
+    max-width: 18ch;
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+  .tworeports__lead {
+    max-width: 56ch;
+  }
+  .tworeports__fig {
+    margin-top: clamp(28px, 4vw, 56px);
+  }
   .hero {
     padding: var(--pad-hero) var(--gutter) var(--pad-major);
     border-bottom: 1px solid var(--hairline);

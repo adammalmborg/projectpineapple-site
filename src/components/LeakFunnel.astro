@@ -1,0 +1,282 @@
+---
+/**
+ * "Same month, two reports": what the ad account counts next to what reached
+ * the bank. A horizontal funnel of stages with the drop between each, the
+ * stages the ad platform can see marked as such, and two cost tiles: cost per
+ * lead (what the account reports) and cost per paying customer (what it cost).
+ *
+ * The numbers are always an illustrative example, never client data, and the
+ * caption says so.
+ */
+interface Stage {
+  label: string;
+  value: number;
+}
+interface Props {
+  stages: Stage[];
+  /** How many stages, from the top, the ad platform counts. */
+  seen?: number;
+  spend: number;
+  /** Plural noun for the last stage, e.g. "paying customers". */
+  paidNoun: string;
+  platformLabel?: string;
+  caption?: string;
+}
+
+const {
+  stages,
+  seen = 1,
+  spend,
+  paidNoun,
+  platformLabel = 'What Google and Meta count',
+  caption = 'An illustrative month, not client data. The shape is typical of what I find when the phone and booking data are connected back to the campaigns.',
+} = Astro.props;
+
+const top = stages[0].value;
+const last = stages[stages.length - 1].value;
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const perLead = spend / top;
+const perPaid = spend / last;
+const multiple = (perPaid / perLead).toFixed(1).replace(/\.0$/, '');
+---
+
+<figure class="leak">
+  <div class="leak__card">
+    <div class="leak__grid">
+      <ol class="leak__stages" aria-label="Funnel for one month">
+        {
+          stages.map((s, i) => {
+            const prev = i > 0 ? stages[i - 1].value : null;
+            return (
+              <li
+                class:list={[
+                  'leak__row',
+                  { 'is-seen': i < seen, 'is-last': i === stages.length - 1, 'is-first-unseen': i === seen },
+                ]}
+              >
+                <span class="leak__label">{s.label}</span>
+                <span class="leak__track">
+                  <span class="leak__bar" style={`width:${Math.max((s.value / top) * 100, 4)}%`} />
+                </span>
+                <span class="leak__value">{s.value}</span>
+                <span class="leak__drop">{prev !== null && prev - s.value > 0 ? `−${prev - s.value}` : ''}</span>
+              </li>
+            );
+          })
+        }
+      </ol>
+      <div class="leak__legend" aria-hidden="true">
+        <span class="leak__key leak__key--seen">{platformLabel}</span>
+        <span class="leak__key leak__key--unseen">What the ad platforms never see</span>
+        <span class="leak__key--drop"><b>−n</b> lost at that step</span>
+      </div>
+      <div class="leak__costs">
+        <div class="leak__cost">
+          <div class="leak__cost-label">What the account reports</div>
+          <div class="leak__cost-value">{usd(perLead)}</div>
+          <div class="leak__cost-sub">per lead</div>
+        </div>
+        <div class="leak__cost leak__cost--real">
+          <div class="leak__cost-label">What it actually cost</div>
+          <div class="leak__cost-value">{usd(perPaid)}</div>
+          <div class="leak__cost-sub">per {paidNoun.replace(/s$/, '')}</div>
+        </div>
+        <p class="leak__note">
+          Same {usd(spend)} of ad spend. {top} leads, {last} {paidNoun}. The real cost is {multiple} times what the
+          ad account shows, and the campaigns are bidding on the wrong one.
+        </p>
+      </div>
+    </div>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .leak {
+    margin: 0;
+  }
+  .leak__card {
+    background: var(--sand);
+    padding: clamp(14px, 2vw, 24px);
+  }
+  .leak__grid {
+    background: var(--cream);
+    border-top: 3px solid var(--pine);
+    padding: clamp(18px, 2.6vw, 34px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas:
+      'stages costs'
+      'legend costs';
+    gap: 18px clamp(24px, 4vw, 56px);
+  }
+  .leak__stages {
+    grid-area: stages;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .leak__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 2.6em 2.6em;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+  }
+  .leak__row.is-seen {
+    background: rgba(240, 180, 41, 0.16);
+    border-left: 3px solid var(--gold);
+  }
+  .leak__row:not(.is-seen) {
+    border-left: 3px solid transparent;
+  }
+  .leak__row.is-first-unseen {
+    margin-top: 18px;
+  }
+  .leak__drop {
+    text-align: right;
+    font: 500 13px/1 var(--sans);
+    color: var(--clay);
+  }
+  .leak__label {
+    font: 400 14px/1.3 var(--sans);
+    color: var(--text-82);
+  }
+  .leak__track {
+    height: 14px;
+    background: var(--cream-2);
+  }
+  .leak__bar {
+    display: block;
+    height: 100%;
+    background: rgba(34, 64, 47, 0.32);
+  }
+  .is-seen .leak__bar {
+    background: var(--gold);
+  }
+  .is-last .leak__bar {
+    background: var(--pine);
+  }
+  .is-last .leak__label,
+  .is-last .leak__value {
+    font-weight: 600;
+    color: var(--pine);
+  }
+  .leak__value {
+    text-align: right;
+    font: 400 20px/1 var(--display);
+    color: var(--pine);
+  }
+  .leak__legend {
+    grid-area: legend;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font: 400 12px/1.4 var(--sans);
+    color: var(--text-65);
+  }
+  .leak__key::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 7px;
+    vertical-align: -1px;
+  }
+  .leak__key--seen::before {
+    background: var(--gold);
+  }
+  .leak__key--drop b {
+    color: var(--clay);
+    font-weight: 500;
+  }
+  .leak__key--unseen::before {
+    background: rgba(34, 64, 47, 0.32);
+  }
+  .leak__costs {
+    grid-area: costs;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 10px;
+  }
+  .leak__cost {
+    padding: 14px 14px 16px;
+    background: var(--cream-2);
+    border-top: 2px solid var(--gold);
+  }
+  .leak__cost--real {
+    border-top-color: var(--pine);
+    background: var(--pine);
+    color: var(--cream);
+  }
+  .leak__cost-label {
+    font: 500 11px/1.35 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-65);
+  }
+  .leak__cost--real .leak__cost-label {
+    color: var(--clay-light);
+  }
+  .leak__cost-value {
+    margin-top: 10px;
+    font: 400 clamp(30px, 3.2vw, 42px) / 1 var(--display);
+    color: var(--pine);
+  }
+  .leak__cost--real .leak__cost-value {
+    color: var(--cream);
+  }
+  .leak__cost-sub {
+    margin-top: 4px;
+    font: 400 13px/1.4 var(--sans);
+    color: var(--text-65);
+  }
+  .leak__cost--real .leak__cost-sub {
+    color: var(--on-pine);
+  }
+  .leak__note {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    font: 400 14.5px/1.55 var(--sans);
+    color: var(--text-82);
+  }
+  .leak figcaption {
+    margin-top: 12px;
+    font: 400 12.5px/1.5 var(--sans);
+    color: var(--text-60);
+    max-width: 70ch;
+  }
+  @media (max-width: 860px) {
+    .leak__grid {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'stages' 'legend' 'costs';
+    }
+  }
+  @media (max-width: 420px) {
+    .leak__row {
+      grid-template-columns: minmax(0, 1fr) 2.4em 2.4em;
+      grid-template-areas: 'label value drop' 'track track track';
+      gap: 6px 8px;
+    }
+    .leak__label {
+      grid-area: label;
+    }
+    .leak__value {
+      grid-area: value;
+    }
+    .leak__drop {
+      grid-area: drop;
+    }
+    .leak__track {
+      grid-area: track;
+      height: 10px;
+    }
+    .leak__cost-value {
+      font-size: 28px;
+    }
+  }
+</style>
