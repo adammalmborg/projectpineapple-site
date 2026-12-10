@@ -17,6 +17,7 @@ import screenMonth from '../assets/product/screen-month.webp';
 import cropCost from '../assets/product/crop-cost.webp';
 import cropChart from '../assets/product/crop-chart.webp';
 import cropLeads from '../assets/product/crop-leads.webp';
+import cropPlatforms from '../assets/product/crop-platforms.webp';
 import ClosingCta from '../components/ClosingCta.astro';
 import PineList from '../components/PineList.astro';
 import Steps from '../components/Steps.astro';
@@ -252,6 +253,28 @@ const method = [
     </header>
     <div class="tworeports__fig">
       <LeakFunnel stages={funnel} spend={6000} paidNoun="paying customers" />
+    </div>
+    <div class="tworeports__product">
+      <div class="tworeports__product-text">
+        <h3 class="display-3">In the dashboard, both reports sit side by side.</h3>
+        <p class="body">
+          Every month, the platforms' own count sits next to what can actually be traced to a customer. Here Google and
+          Meta claim 29 conversions and a 3.3x return. The dashboard can tie 25 jobs and a 3.0x return to customers
+          who paid.
+        </p>
+      </div>
+      <figure class="tworeports__product-fig">
+        <div class="mat mat--sand tworeports__pan">
+          <ProductShot
+            src={cropPlatforms}
+            frame="tile"
+            alt="The client dashboard's table of what Google Ads and Meta report: spend, conversions, cost per conversion, the value they report and their return, beside the dashboard's own traced numbers, with demo data"
+            widths={[900, 1300, 1956]}
+            sizes="(max-width: 860px) 900px, (max-width: 1240px) 84vw, 1140px"
+          />
+        </div>
+        <figcaption>The platforms' own count, from the client dashboard. Demo data.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -520,6 +543,7 @@ const method = [
   }
   .stage figcaption,
   .area__fig figcaption,
+  .tworeports__product-fig figcaption,
   .proof__shot figcaption {
     margin-top: 14px;
     font: 400 13px/1.6 var(--sans);
@@ -820,6 +844,36 @@ const method = [
   }
   .tworeports__fig {
     margin-top: clamp(32px, 4.4vw, 64px);
+  }
+  .tworeports__product {
+    margin-top: clamp(52px, 6.4vw, 104px);
+  }
+  .tworeports__product-text {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 14px clamp(20px, 4vw, 96px);
+    align-items: start;
+  }
+  .tworeports__product-text h3 {
+    margin: 0;
+    max-width: 18ch;
+  }
+  .tworeports__product-text p {
+    max-width: 52ch;
+  }
+  .tworeports__product-fig {
+    margin: clamp(24px, 3vw, 40px) 0 0;
+  }
+  @media (max-width: 860px) {
+    .tworeports__pan {
+      overflow-x: auto;
+      margin-right: calc(var(--gutter) * -1);
+      -webkit-overflow-scrolling: touch;
+    }
+    .tworeports__pan :global(.shot) {
+      width: 900px;
+      max-width: none;
+    }
   }
 
   .story .body {
