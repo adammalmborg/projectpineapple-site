@@ -1,0 +1,207 @@
+---
+/**
+ * Sample "who owns the first screen" view: a wireframe of a local search
+ * results page, coloured by business, and the share of the first screen each
+ * one holds. Made-up businesses and numbers.
+ */
+const C = { a: '#22402f', b: '#5b7d69', c: '#9db3a5', dir: '#d8d0c3', you: '#F0B429' };
+const share = [
+  { k: 'a', label: 'Competitor A', pct: 40 },
+  { k: 'b', label: 'Competitor B', pct: 25 },
+  { k: 'c', label: 'Competitor C', pct: 15 },
+  { k: 'dir', label: 'Directories', pct: 20 },
+];
+---
+
+<div class="serp">
+  <div class="serp__page" aria-hidden="true">
+    <div class="serp__bar">
+      <span data-v="default">plumber near me</span>
+      <span data-v="dental">dentist near me</span>
+      <span data-v="home-services">ac repair near me</span>
+    </div>
+    <div class="row" style={`--c:${C.a}`}><span class="sw"></span><b>Competitor A</b><i>Sponsored</i></div>
+    <div class="row" style={`--c:${C.b}`}><span class="sw"></span><b>Competitor B</b><i>Sponsored</i></div>
+    <div class="mappack">
+      <div class="mappack__map">
+        <span style={`--c:${C.a}; left: 22%; top: 40%`}></span>
+        <span style={`--c:${C.c}; left: 60%; top: 62%`}></span>
+        <span style={`--c:${C.b}; left: 74%; top: 30%`}></span>
+      </div>
+      <div class="row" style={`--c:${C.a}`}><span class="sw"></span><b>Competitor A</b><em>★ 4.8 (612)</em></div>
+      <div class="row" style={`--c:${C.c}`}><span class="sw"></span><b>Competitor C</b><em>★ 4.3 (141)</em></div>
+      <div class="row" style={`--c:${C.b}`}><span class="sw"></span><b>Competitor B</b><em>★ 4.6 (288)</em></div>
+    </div>
+    <div class="row" style={`--c:${C.dir}`}><span class="sw"></span><b>Directory listing</b></div>
+    <div class="fold"><span>Most people stop here</span></div>
+    <div class="row" style={`--c:${C.c}`}><span class="sw"></span><b>Competitor C</b></div>
+    <div class="row" style={`--c:${C.dir}`}><span class="sw"></span><b>Directory listing</b></div>
+    <div class="row row--you" style={`--c:${C.you}`}><span class="sw"></span><b>You</b><i>Result #7</i></div>
+  </div>
+
+  <div class="serp__share">
+    <div class="serp__label">Share of the first screen</div>
+    <div class="stack" role="img" aria-label="Competitor A 40 percent, Competitor B 25 percent, Competitor C 15 percent, directories 20 percent, you 0 percent">
+      {share.map((s) => <span style={`width:${s.pct}%; background:${C[s.k as keyof typeof C]}`}></span>)}
+    </div>
+    <ul class="legend">
+      {
+        share.map((s) => (
+          <li>
+            <span class="dot" style={`background:${C[s.k as keyof typeof C]}`}></span>
+            {s.label} <b>{s.pct}%</b>
+          </li>
+        ))
+      }
+      <li class="legend__you"><span class="dot" style={`background:${C.you}`}></span>You <b>0%</b></li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .serp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(16px, 2.4vw, 32px);
+    align-items: end;
+    font: 400 13px/1.4 var(--sans);
+    color: var(--pine);
+  }
+  .serp__page {
+    background: #fffdf9;
+    border: 1px solid var(--hairline);
+    padding: 12px;
+    display: grid;
+    gap: 6px;
+  }
+  .serp__bar {
+    padding: 7px 12px;
+    border: 1px solid var(--hairline-inner);
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--text-75);
+    margin-bottom: 4px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    background: var(--cream-2);
+    border-left: 4px solid var(--c);
+  }
+  .row b {
+    font-weight: 500;
+  }
+  .row i,
+  .row em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--text-60);
+  }
+  .sw {
+    display: none;
+  }
+  .row--you {
+    background: rgba(240, 180, 41, 0.18);
+  }
+  .row--you b {
+    font-weight: 600;
+  }
+  .mappack {
+    border: 1px solid var(--hairline-inner);
+    padding: 6px;
+    display: grid;
+    gap: 4px;
+    background: #fffdf9;
+  }
+  .mappack__map {
+    position: relative;
+    height: 54px;
+    background:
+      linear-gradient(0deg, transparent 44%, #fffdf9 44%, #fffdf9 56%, transparent 56%),
+      linear-gradient(90deg, transparent 63%, #fffdf9 63%, #fffdf9 66%, transparent 66%),
+      #ece5d9;
+  }
+  .mappack__map span {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: var(--c);
+  }
+  .fold {
+    position: relative;
+    height: 22px;
+    display: flex;
+    align-items: center;
+  }
+  .fold::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1.5px dashed var(--clay);
+  }
+  .fold span {
+    position: relative;
+    margin: 0 auto;
+    padding: 0 8px;
+    background: #fffdf9;
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .serp__label {
+    font: 500 11px/1.2 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-60);
+    margin-bottom: 10px;
+  }
+  .stack {
+    display: flex;
+    height: 26px;
+    border: 1px solid var(--hairline);
+    background: #fffdf9;
+  }
+  .legend {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline-inner);
+  }
+  .legend b {
+    margin-left: auto;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .legend__you {
+    font-weight: 600;
+  }
+  .legend__you b {
+    color: var(--clay);
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    flex: none;
+  }
+  @media (max-width: 640px) {
+    .serp {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

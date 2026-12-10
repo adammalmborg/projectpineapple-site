@@ -1,0 +1,181 @@
+---
+/**
+ * Sample "you against the top three" view: each measure on its own track,
+ * the three competitors as letters, you as a gold marker. Includes a measure
+ * where you are ahead, because a real analysis would. Made-up numbers.
+ */
+interface Row {
+  label: string;
+  note: string;
+  min: number;
+  max: number;
+  you: number;
+  a: number;
+  b: number;
+  c: number;
+  fmt: (n: number) => string;
+  lowerIsBetter?: boolean;
+}
+const rows: Row[] = [
+  { label: 'Google reviews', note: 'more is better', min: 0, max: 650, you: 74, a: 612, b: 288, c: 141, fmt: (n) => String(n) },
+  { label: 'Average rating', note: 'you are ahead here', min: 4, max: 5, you: 4.9, a: 4.8, b: 4.6, c: 4.3, fmt: (n) => n.toFixed(1) },
+  { label: 'Reviews answered', note: 'more is better', min: 0, max: 100, you: 0, a: 82, b: 40, c: 12, fmt: (n) => `${n}%` },
+  { label: 'Page load on a phone', note: 'lower is better', min: 0, max: 8, you: 6.1, a: 2.3, b: 3.0, c: 4.4, fmt: (n) => `${n.toFixed(1)}s`, lowerIsBetter: true },
+];
+const pos = (r: Row, v: number) => `${(((v - r.min) / (r.max - r.min)) * 100).toFixed(1)}%`;
+const booking = [
+  { who: 'You', yes: false, you: true },
+  { who: 'A', yes: true },
+  { who: 'B', yes: true },
+  { who: 'C', yes: false },
+];
+---
+
+<div class="gaps">
+  <ul class="gaps__rows">
+    {
+      rows.map((r) => (
+        <li>
+          <div class="gaps__head">
+            <span class="gaps__label">{r.label}</span>
+            <span class="gaps__note">{r.note}</span>
+            <span class="gaps__val">
+              You <b>{r.fmt(r.you)}</b>
+            </span>
+          </div>
+          <div class="track">
+            <span class="comp" style={`left:${pos(r, r.c)}; --c:#9db3a5`}>C</span>
+            <span class="comp" style={`left:${pos(r, r.b)}; --c:#5b7d69`}>B</span>
+            <span class="comp" style={`left:${pos(r, r.a)}; --c:#22402f`}>A</span>
+            <span class="you" style={`left:${pos(r, r.you)}`}>You</span>
+          </div>
+        </li>
+      ))
+    }
+    <li>
+      <div class="gaps__head">
+        <span class="gaps__label">Book online</span>
+        <span class="gaps__note">two of three can</span>
+      </div>
+      <div class="yn">
+        {
+          booking.map((b) => (
+            <span class:list={['yn__item', { 'yn__item--yes': b.yes, 'yn__item--you': b.you }]}>
+              {b.who}: {b.yes ? 'Yes' : 'No'}
+            </span>
+          ))
+        }
+      </div>
+    </li>
+  </ul>
+</div>
+
+<style>
+  .gaps {
+    background: #fffdf9;
+    border: 1px solid var(--hairline);
+    padding: clamp(14px, 2vw, 24px);
+    font: 400 13px/1.4 var(--sans);
+    color: var(--pine);
+  }
+  .gaps__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .gaps__rows > li {
+    padding: 10px 0 14px;
+    border-bottom: 1px solid var(--hairline-inner);
+  }
+  .gaps__rows > li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .gaps__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .gaps__label {
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .gaps__note {
+    font-size: 11.5px;
+    color: var(--text-60);
+  }
+  .gaps__val {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--text-65);
+    font-variant-numeric: tabular-nums;
+  }
+  .gaps__val b {
+    font-weight: 600;
+    color: var(--pine);
+  }
+  .track {
+    position: relative;
+    height: 26px;
+    margin: 0 14px;
+  }
+  .track::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    right: -14px;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--cream-2);
+  }
+  .comp,
+  .you {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    font: 600 11px/1 var(--sans);
+  }
+  .comp {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--c);
+    color: #faf5ee;
+    border: 2px solid #fffdf9;
+  }
+  .you {
+    z-index: 1;
+    height: 24px;
+    padding: 0 8px;
+    background: #f0b429;
+    color: var(--pine);
+    border: 1.5px solid var(--pine);
+    transform: translate(-50%, -50%);
+  }
+  .yn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .yn__item {
+    padding: 5px 10px;
+    border: 1px solid var(--hairline);
+    background: var(--cream-2);
+    font-size: 12.5px;
+  }
+  .yn__item--yes {
+    border-color: rgba(30, 107, 69, 0.4);
+    color: #1e6b45;
+  }
+  .yn__item--you {
+    background: rgba(240, 180, 41, 0.2);
+    border-color: var(--pine);
+    font-weight: 600;
+  }
+</style>

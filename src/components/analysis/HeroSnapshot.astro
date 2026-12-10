@@ -1,0 +1,200 @@
+---
+/**
+ * Sample front page of a competitor analysis: a local map with the nearby
+ * competitors and "you", and four headline numbers. Made-up businesses and
+ * numbers, captioned as an illustration. The search phrase follows the ad
+ * group through the page's [data-v] spans.
+ */
+const pins = [
+  { x: 150, y: 92, n: 1 },
+  { x: 262, y: 74, n: 2 },
+  { x: 236, y: 168, n: 3 },
+];
+const others = [
+  [96, 150], [118, 58], [306, 132], [184, 196], [320, 186], [70, 96],
+];
+const you = { x: 196, y: 128 };
+const pin = 'M0,-24 C-9.5,-24 -15,-16.5 -15,-9.5 C-15,0.5 0,13 0,13 C0,13 15,0.5 15,-9.5 C15,-16.5 9.5,-24 0,-24Z';
+const stats = [
+  { value: '9', label: 'competitors within 5 miles' },
+  { value: '3', label: 'of them run Google ads' },
+  { value: '#5', label: 'your spot on the map' },
+  { value: '74', small: ' / 612', label: 'your reviews vs. the top spot' },
+];
+---
+
+<figure class="snap">
+  <div class="snap__mat">
+    <div class="snap__card">
+      <div class="snap__top">
+        <span class="snap__tag">Sample</span>
+        <span class="snap__kind">Competitor analysis</span>
+      </div>
+      <div class="snap__search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        <span data-v="default">“plumber near me”</span>
+        <span data-v="dental">“dentist near me”</span>
+        <span data-v="home-services">“ac repair near me”</span>
+        <span class="snap__within">within 5 miles</span>
+      </div>
+      <svg class="snap__map" viewBox="0 0 400 230" role="img" aria-label="Sample map: three competitors hold the top map spots, and you sit fifth">
+        <rect width="400" height="230" fill="#f2ede4"></rect>
+        <rect x="24" y="168" width="62" height="44" fill="#e2e8d6"></rect>
+        <rect x="292" y="20" width="80" height="40" fill="#e2e8d6"></rect>
+        <path d="M0 112 H400 M200 0 V230 M0 40 C120 52 260 30 400 46 M0 198 C140 186 250 206 400 194" stroke="#ffffff" stroke-width="9" fill="none"></path>
+        <path d="M0 112 H400 M200 0 V230" stroke="#e6dfd2" stroke-width="1" fill="none"></path>
+        <path d="M60 0 V230 M120 0 V230 M280 0 V230 M340 0 V230 M0 76 H400 M0 152 H400" stroke="#e8e2d7" stroke-width="3" fill="none"></path>
+        <circle cx="200" cy="120" r="102" fill="rgba(34,64,47,0.05)" stroke="#22402f" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+        {others.map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#b9b1a3"></circle>)}
+        {
+          pins.map((p) => (
+            <g transform={`translate(${p.x} ${p.y})`}>
+              <path d={pin} fill="#22402f"></path>
+              <text x="0" y="-5" text-anchor="middle" class="snap__pinnum">{p.n}</text>
+            </g>
+          ))
+        }
+        <g transform={`translate(${you.x} ${you.y}) scale(1.15)`}>
+          <path d={pin} fill="#F0B429" stroke="#22402f" stroke-width="1.2"></path>
+          <text x="0" y="-5" text-anchor="middle" class="snap__pinnum snap__pinnum--you">5</text>
+        </g>
+        <g transform={`translate(${you.x + 20} ${you.y - 22})`}>
+          <rect x="0" y="-12" width="36" height="20" rx="3" fill="#22402f"></rect>
+          <text x="18" y="2.5" text-anchor="middle" class="snap__youlabel">You</text>
+        </g>
+      </svg>
+      <dl class="snap__stats">
+        {
+          stats.map((s) => (
+            <div>
+              <dd>
+                {s.value}
+                {s.small && <small>{s.small}</small>}
+              </dd>
+              <dt>{s.label}</dt>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+  <figcaption>A sample with made-up businesses and numbers, to show the format. Yours is built from your own market.</figcaption>
+</figure>
+
+<style>
+  .snap {
+    margin: 0;
+    min-width: 0;
+  }
+  .snap__mat {
+    background: var(--sand);
+    padding: clamp(14px, 2.4vw, 32px);
+  }
+  .snap__card {
+    background: #fffdf9;
+    border: 1px solid var(--hairline);
+    border-top: 3px solid var(--pine);
+    padding: clamp(14px, 2vw, 24px);
+    font: 400 13.5px/1.45 var(--sans);
+    color: var(--pine);
+  }
+  .snap__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .snap__tag {
+    font: 500 10.5px/1 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    border: 1px solid currentColor;
+    padding: 4px 7px 3px;
+  }
+  .snap__kind {
+    font: 400 18px/1.1 var(--display);
+  }
+  .snap__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--cream);
+    border: 1px solid var(--hairline-inner);
+    border-radius: 999px;
+    margin-bottom: 12px;
+    color: var(--text-75);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .snap__search svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+  .snap__within {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-60);
+  }
+  .snap__map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--hairline-inner);
+  }
+  .snap__pinnum {
+    font: 600 12px/1 var(--sans);
+    fill: #faf5ee;
+  }
+  .snap__pinnum--you {
+    fill: #22402f;
+  }
+  .snap__youlabel {
+    font: 600 11px/1 var(--sans);
+    fill: #faf5ee;
+  }
+  .snap__stats {
+    margin: 14px 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .snap__stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 10px 11px;
+    background: var(--cream-2);
+    border-top: 2px solid var(--pine);
+  }
+  .snap__stats > div:nth-child(3),
+  .snap__stats > div:nth-child(4) {
+    border-top-color: #f0b429;
+  }
+  .snap__stats dd {
+    margin: 0;
+    font: 400 clamp(22px, 2.3vw, 30px) / 1 var(--display);
+    letter-spacing: -0.01em;
+  }
+  .snap__stats small {
+    font-size: 0.55em;
+    color: var(--text-60);
+  }
+  .snap__stats dt {
+    font: 400 11.5px/1.3 var(--sans);
+    color: var(--text-65);
+  }
+  @media (max-width: 520px) {
+    .snap__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  figcaption {
+    margin-top: 12px;
+    font: 400 12.5px/1.55 var(--sans);
+    color: var(--text-60);
+    max-width: 52ch;
+  }
+</style>

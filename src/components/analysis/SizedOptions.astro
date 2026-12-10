@@ -1,0 +1,138 @@
+---
+/**
+ * Sample "sized options" view: each change as a range of extra booked calls
+ * a month, with an effort tag, most valuable first. Made-up numbers.
+ */
+const MAX = 15;
+const options = [
+  { label: 'Ads on your top three searches', low: 8, high: 12, effort: 'Low effort' },
+  { label: 'Reply to reviews, and ask after every visit', low: 4, high: 6, effort: 'Low effort' },
+  { label: 'Online booking on the site', low: 2, high: 4, effort: 'Some work' },
+  { label: 'A faster site on phones', low: 1, high: 3, effort: 'Some work' },
+];
+const ticks = [0, 5, 10, 15];
+---
+
+<div class="sized">
+  <ol class="sized__list">
+    {
+      options.map((o, i) => (
+        <li>
+          <div class="sized__head">
+            <span class="sized__rank">{i + 1}</span>
+            <span class="sized__label">{o.label}</span>
+            <span class:list={['sized__effort', { 'sized__effort--low': o.effort === 'Low effort' }]}>{o.effort}</span>
+          </div>
+          <div class="sized__track">
+            <span
+              class="sized__range"
+              style={`left:${((o.low / MAX) * 100).toFixed(1)}%; width:${(((o.high - o.low) / MAX) * 100).toFixed(1)}%`}
+            />
+            <span class="sized__num" style={`left:${((o.high / MAX) * 100).toFixed(1)}%`}>
+              +{o.low} to {o.high}
+            </span>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="sized__axis" aria-hidden="true">
+    {ticks.map((t) => <span style={`left:${((t / MAX) * 100).toFixed(1)}%`}>{t}</span>)}
+  </div>
+  <div class="sized__axislabel">Extra booked calls a month, estimated range</div>
+</div>
+
+<style>
+  .sized {
+    background: #fffdf9;
+    border: 1px solid var(--hairline);
+    padding: clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px) clamp(12px, 1.6vw, 18px);
+    font: 400 13px/1.4 var(--sans);
+    color: var(--pine);
+  }
+  .sized__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .sized__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .sized__rank {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--pine);
+    color: #faf5ee;
+    font: 600 11px/1 var(--sans);
+  }
+  .sized__label {
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .sized__effort {
+    margin-left: auto;
+    flex: none;
+    font-size: 11px;
+    padding: 3px 7px;
+    border: 1px solid var(--hairline);
+    color: var(--text-65);
+    white-space: nowrap;
+  }
+  .sized__effort--low {
+    border-color: rgba(30, 107, 69, 0.4);
+    color: #1e6b45;
+  }
+  .sized__track,
+  .sized__axis {
+    position: relative;
+    margin-left: 32px;
+    margin-right: 64px;
+  }
+  .sized__track {
+    height: 14px;
+    background: repeating-linear-gradient(90deg, var(--cream-2) 0 calc(33.333% - 1px), var(--hairline-inner) calc(33.333% - 1px) 33.333%);
+  }
+  .sized__range {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--pine);
+  }
+  .sized__list li:first-child .sized__range {
+    background: #f0b429;
+    outline: 1.5px solid var(--pine);
+  }
+  .sized__num {
+    position: absolute;
+    top: 50%;
+    transform: translate(8px, -50%);
+    white-space: nowrap;
+    font: 600 12px/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .sized__axis {
+    height: 16px;
+    margin-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
+  .sized__axis span {
+    position: absolute;
+    top: 3px;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--text-60);
+  }
+  .sized__axislabel {
+    margin: 6px 0 0 32px;
+    font-size: 11.5px;
+    color: var(--text-60);
+  }
+</style>
