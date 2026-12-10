@@ -31,6 +31,8 @@ export interface Industry {
     spend: number;
     paidNoun: string;
   };
+  /** What the dashboard calls the business's result, e.g. "new patients". */
+  dashboardNoun: string;
   closingHeading: string;
   closingBody: string;
 }
@@ -93,6 +95,7 @@ export const industries: Record<string, Industry> = {
       spend: 6000,
       paidNoun: 'new patients',
     },
+    dashboardNoun: 'new patients',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
       "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
@@ -151,6 +154,7 @@ export const industries: Record<string, Industry> = {
       spend: 9000,
       paidNoun: 'signed cases',
     },
+    dashboardNoun: 'signed cases',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
       "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
