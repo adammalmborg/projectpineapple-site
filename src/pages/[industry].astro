@@ -14,6 +14,8 @@ import StatStrip from '../components/StatStrip.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import OperatorBlock from '../components/OperatorBlock.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import ProductShot from '../components/ProductShot.astro';
+import dashboardMobile from '../assets/product/dashboard-mobile.webp';
 import { industries } from '../content/industries';
 import { CTA_MICROCOPY_INDUSTRY } from '../content/site';
 
@@ -55,6 +57,30 @@ const { industry } = Astro.props;
     </div>
   </section>
 
+  <section class="monthly">
+    <div class="monthly__text">
+      <div class="eyebrow monthly__eyebrow">What you get every month</div>
+      <h2 class="display-2 monthly__h">One page that answers what the ads did.</h2>
+      <p class="lead monthly__lead">
+        What you spent, how many {industry.dashboardNoun} came in, what they have paid so far, and where each one came
+        from. Anything without a clear source is counted separately, never guessed into a channel. It works on your phone.
+      </p>
+    </div>
+    <figure class="monthly__shot">
+      <ProductShot
+        src={dashboardMobile}
+        frame="phone"
+        alt="The client dashboard's monthly view on a phone: bookings, ad spend, revenue and return on ads, shown with demo data"
+        widths={[290, 580, 870]}
+        sizes="(max-width: 700px) 62vw, 280px"
+      />
+      <figcaption>
+        The monthly view on a phone. Demo data, shown for a home services business; yours is labelled in your own terms,
+        like {industry.dashboardNoun}.
+      </figcaption>
+    </figure>
+  </section>
+
   <section class="method">
     <h2 class="display-2">{industry.methodHeading}</h2>
     <div class="method__steps"><Steps items={industry.method} /></div>
@@ -90,6 +116,41 @@ const { industry } = Astro.props;
   }
   .tworeports__fig {
     margin-top: clamp(28px, 4vw, 56px);
+  }
+  .monthly {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--cream-2);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: center;
+  }
+  .monthly__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .monthly__h {
+    max-width: 16ch;
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+  .monthly__lead {
+    max-width: 48ch;
+  }
+  .monthly__shot {
+    margin: 0;
+    justify-self: center;
+    width: min(280px, 66vw);
+  }
+  .monthly__shot figcaption {
+    margin-top: 12px;
+    text-align: center;
+    font: 400 12.5px/1.5 var(--sans);
+    color: var(--text-60);
+  }
+  @media (max-width: 760px) {
+    .monthly {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .hero {
     padding: var(--pad-hero) var(--gutter) var(--pad-major);

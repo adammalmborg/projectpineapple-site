@@ -14,6 +14,7 @@ import ProductShot from '../components/ProductShot.astro';
 import dashboardMobile from '../assets/product/dashboard-mobile.webp';
 import dashboardMonth from '../assets/product/dashboard-month.webp';
 import screenMonth from '../assets/product/screen-month.webp';
+import screenOverTime from '../assets/product/screen-over-time.webp';
 import cropCost from '../assets/product/crop-cost.webp';
 import cropChart from '../assets/product/crop-chart.webp';
 import cropLeads from '../assets/product/crop-leads.webp';
@@ -378,6 +379,21 @@ const method = [
         </p>
       </div>
     </div>
+    <figure class="terms__shot">
+      <div class="terms__pan">
+        <ProductShot
+          src={screenOverTime}
+          frame="window"
+          alt="The Over time view of the client dashboard: return on ads month by month, the ad platforms' own figure beside the traced return, shown with demo data"
+          widths={[700, 1000, 1400, 2000]}
+          sizes="(max-width: 700px) 940px, (max-width: 1240px) 92vw, 1240px"
+        />
+      </div>
+      <figcaption>
+        Every month since tracking began: the return the ad platforms report, beside what customers the ads brought have
+        actually paid. Demo data.
+      </figcaption>
+    </figure>
   </section>
 
   <section class="operator">
@@ -544,7 +560,8 @@ const method = [
   .stage figcaption,
   .area__fig figcaption,
   .tworeports__product-fig figcaption,
-  .proof__shot figcaption {
+  .proof__shot figcaption,
+  .terms__shot figcaption {
     margin-top: 14px;
     font: 400 13px/1.6 var(--sans);
     color: var(--text-60);
@@ -896,6 +913,14 @@ const method = [
     .proof__pan :global(.shot) {
       width: 940px;
     }
+    .terms__pan {
+      overflow-x: auto;
+      margin-right: calc(var(--gutter) * -1);
+      -webkit-overflow-scrolling: touch;
+    }
+    .terms__pan :global(.shot) {
+      width: 940px;
+    }
   }
 
   /* ---------- How I report / How I charge ---------- */
@@ -911,6 +936,12 @@ const method = [
   }
   .terms .body {
     max-width: 50ch;
+  }
+  .terms__shot {
+    margin: clamp(44px, 5.6vw, 88px) var(--gutter) var(--pad-secondary);
+  }
+  .terms__shot figcaption {
+    max-width: 78ch;
   }
 
   /* ---------- Operator ---------- */
