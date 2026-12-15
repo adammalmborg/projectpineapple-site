@@ -28,14 +28,8 @@ import { testimonials } from '../content/testimonials';
 
 const featured = testimonials[0];
 
-const facts = [
-  { label: 'Doing this', value: 'Since 2014' },
-  { label: 'You work with', value: 'One person' },
-  { label: 'Fee', value: 'Flat monthly' },
-];
-
 const problems = [
-  { heading: 'Leads that never became customers.', body: "The dashboard climbs. The bank account doesn't." },
+  { heading: 'Leads that never became customers.', body: "The ad account climbs. The bank account doesn't." },
   { heading: "Calls the platform can't see.", body: 'The phone is where the money is decided.' },
   { heading: 'Budget going to the wrong people.', body: 'The platform is doing what it was told.' },
   { heading: 'Cost per lead looks like progress.', body: 'It can fall while revenue falls with it.' },
@@ -59,7 +53,7 @@ const layers = [
     mat: 'pine',
   },
   {
-    heading: 'Turning more of them into revenue',
+    heading: 'Turning more leads into revenue',
     body: 'Follow-up, scheduling, financing, pricing, card fees. Small fixes here often make more difference than more ad spend.',
     shot: cropLeads,
     alt: 'The leads board from the client dashboard, showing new and contacted leads and how long each has been waiting, with demo data',
@@ -74,7 +68,7 @@ const engagements = [
     label: 'Most clients',
     name: 'Paid advertising, measured by revenue',
     intro:
-      "I run the paid advertising and connect it to the customers who actually paid. For a lot of businesses this is the right amount.",
+      'I run the paid advertising and connect it to the customers who actually paid. For most businesses, this is enough.',
     includes: [
       'Google Ads and your other paid channels, run day to day',
       'Call tracking and CRM data connected back to the campaigns',
@@ -127,7 +121,7 @@ const method = [
 
     <div class="hero__row">
       <p class="lead hero__sub">
-        I help owner-operated businesses get more out of their marketing, and out of the business behind it. That
+        I help owners get more out of their marketing, and out of the business behind it. That
         usually starts with the ads and the numbers, and often ends up in follow-up, pricing, and the systems in between.
         Since 2014, I've been doing this for clients and for my own businesses.
       </p>
@@ -173,16 +167,6 @@ const method = [
       <figcaption>The client dashboard. Demo data.</figcaption>
     </figure>
 
-    <dl class="facts">
-      {
-        facts.map((f) => (
-          <div>
-            <dt>{f.label}</dt>
-            <dd>{f.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
 
   {
@@ -200,11 +184,11 @@ const method = [
     <header class="sechead">
       <div>
         <div class="eyebrow sechead__eyebrow">How I help</div>
-        <h2 class="display-2">Most of what I do falls into three areas.</h2>
+        <h2 class="display-2">The ads, the numbers, and what happens after the click.</h2>
       </div>
       <p class="lead sechead__lead">
-        A lot of businesses hire a different person for each of these. I've found it works better when one person can
-        see all three, because the problems usually connect.
+        Most businesses hire a different person for each. I do all three, because the problems usually connect: the
+        ads can't improve if nobody knows which customers paid, and a better lead is wasted if nobody calls it back.
       </p>
     </header>
     <ol class="areas">
@@ -328,8 +312,8 @@ const method = [
               }
             </ol>
             <div class="cycle__legend">
-              <span><b>Month 3:</b> what entered the pipeline, and from which source. Known.</span>
-              <span><b>Closed cases:</b> none yet. The report said so.</span>
+              <span><b>By month 3:</b> what had entered the pipeline, and from which source.</span>
+              <span><b>Closed cases:</b> none yet, and the report said so.</span>
             </div>
           </div>
         </figure>
@@ -575,29 +559,6 @@ const method = [
       width: min(66%, 270px);
       margin: 0 auto;
     }
-  }
-
-  .facts {
-    margin: clamp(36px, 4.6vw, 64px) 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-    gap: 0 clamp(24px, 3vw, 48px);
-  }
-  .facts > div {
-    padding: 18px 0 20px;
-    border-top: 1px solid var(--pine);
-  }
-  .facts dt {
-    font: 500 11.5px/1 var(--sans);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-60);
-    margin-bottom: 14px;
-  }
-  .facts dd {
-    margin: 0;
-    font: 400 clamp(28px, 3.3vw, 44px) / 1 var(--display);
-    letter-spacing: -0.015em;
   }
 
   /* Client quote, only rendered when testimonials.ts has an approved entry */

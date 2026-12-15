@@ -10,7 +10,6 @@ import Footer from '../components/Footer.astro';
 import CtaLink from '../components/CtaLink.astro';
 import PineList from '../components/PineList.astro';
 import Steps from '../components/Steps.astro';
-import StatStrip from '../components/StatStrip.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import OperatorBlock from '../components/OperatorBlock.astro';
 import ClosingCta from '../components/ClosingCta.astro';
@@ -85,8 +84,6 @@ const { industry } = Astro.props;
     <h2 class="display-2">{industry.methodHeading}</h2>
     <div class="method__steps"><Steps items={industry.method} /></div>
   </section>
-
-  <StatStrip items={industry.stats} size="md" />
 
   <OperatorBlock heading="Adam Malmborg, Project Pineapple">
     Running paid advertising since 2014. Running businesses just as long.
