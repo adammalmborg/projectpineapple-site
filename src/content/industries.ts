@@ -22,7 +22,6 @@ export interface Industry {
   breaks: { heading: string; body: string }[];
   methodHeading: string;
   method: string[];
-  stats: { label: string; value: string }[];
   /** Illustrative month for the "two reports" funnel. Never client data. */
   funnel: {
     heading: string;
@@ -55,7 +54,7 @@ export const industries: Record<string, Industry> = {
       },
       {
         heading: 'A cleaning and an implant case count as the same lead.',
-        body: 'Until new patient value is established by treatment type, bidding treats them identically.',
+        body: 'Until the bidding knows what each kind of new patient is worth, it treats them the same.',
       },
       {
         heading: 'No-shows report as wins.',
@@ -77,14 +76,9 @@ export const industries: Record<string, Industry> = {
       'Rebuild the campaigns around booked patients. Same budget, different patients.',
       "Report on what actually happened, including what I can't attribute yet.",
     ],
-    stats: [
-      { label: 'Practices', value: 'Single and group' },
-      { label: 'You work with', value: 'One person' },
-      { label: 'Fee', value: 'Flat monthly' },
-    ],
     funnel: {
       heading: 'The account counts the call. The practice counts the patient.',
-      lead: "Google stops at the form or the tap on your number. Whether the phone was answered, the patient booked and the patient arrived all happens in your front office, where the account can't see.",
+      lead: "Google stops at the form or the tap on your number. Whether the phone was answered, whether they booked, whether they arrived: all of that happens in your front office, where the account can't see.",
       stages: [
         { label: 'Calls and forms', value: 120 },
         { label: 'Answered', value: 88 },
@@ -136,14 +130,9 @@ export const industries: Record<string, Industry> = {
       'Rebuild the campaigns around signed cases. Same budget, different callers.',
       "Report on what actually happened, and be clear about what's pipeline and what's closed.",
     ],
-    stats: [
-      { label: 'Firms', value: 'Solo to mid-size' },
-      { label: 'You work with', value: 'One person' },
-      { label: 'Fee', value: 'Flat monthly' },
-    ],
     funnel: {
       heading: 'The account counts the lead. The firm counts the signed case.',
-      lead: 'Google stops at the form or the call. Whether intake reached them, a consult was held and the client signed happens in your intake process, months later, where the account never looks.',
+      lead: 'Google stops at the form or the call. Whether intake reached them, whether a consult was held, whether they signed: all of that happens in your intake process, months later, where the account never looks.',
       stages: [
         { label: 'Calls and forms', value: 140 },
         { label: 'Reached by intake', value: 96 },

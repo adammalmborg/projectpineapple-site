@@ -39,7 +39,7 @@ No layout work is needed.
 - `src/styles/global.css`: design tokens (colors, type, spacing) and the
   handful of shared classes (`.eyebrow`, `.btn`, `.split`, `.section`).
 - `src/layouts/Base.astro`: document shell, fonts, SEO tags, Cal.com loader.
-- `src/components/`: header (three variants), footer, stat strip, steps
+- `src/components/`: header (three variants), footer, steps
   (numbered, set across the page), pine list (the pine band with a heading
   on the left and points on the right), compact method list, operator
   block, portrait crops, closing CTA, product screenshot frame, inline Cal
