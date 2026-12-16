@@ -82,8 +82,8 @@ const multiple = (perPaid / perLead).toFixed(1).replace(/\.0$/, '');
           <div class="leak__cost-sub">per {paidNoun.replace(/s$/, '')}</div>
         </div>
         <p class="leak__note">
-          Same {usd(spend)} of ad spend. {top} leads, {last} {paidNoun}. The real cost is {multiple} times what the ad account shows,
-          and that's the number the campaigns should be bidding on.
+          Same {usd(spend)} of ad spend, {top} leads and {last} {paidNoun}. Each {paidNoun.replace(/s$/, '')} cost
+          {multiple} times what the ad account shows per lead, and that's the number the campaigns should be bidding on.
         </p>
       </div>
     </div>

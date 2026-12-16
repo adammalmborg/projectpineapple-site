@@ -112,7 +112,7 @@ export const industries: Record<string, Industry> = {
       },
       {
         heading: 'Case values vary by an order of magnitude.',
-        body: 'A traffic matter and a serious injury case can come from the same keyword. Until case value is established by practice area, the platform bids on them the same way.',
+        body: 'A traffic matter and a serious injury case can come from the same keyword. Until the bidding knows what a case in each practice area is worth, it bids on them the same way.',
       },
       {
         heading: 'The cycle is long, so the report lies by omission.',
