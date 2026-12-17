@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import CtaLink from '../components/CtaLink.astro';
 import PineList from '../components/PineList.astro';
 import Steps from '../components/Steps.astro';
+import SearchPage from '../components/SearchPage.astro';
 import LostTrail from '../components/LostTrail.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import OperatorBlock from '../components/OperatorBlock.astro';
@@ -34,12 +35,17 @@ const { industry } = Astro.props;
   <Header variant="wordmark" />
 
   <section class="hero">
-    <div class="eyebrow hero__eyebrow">{industry.eyebrow}</div>
-    <h1>{industry.headline}</h1>
-    <p class="lead hero__sub">{industry.subhead}</p>
-    <div class="hero__cta">
-      <CtaLink variant="button-lg" />
-      <span class="hero__micro">{CTA_MICROCOPY_INDUSTRY}</span>
+    <div class="hero__text">
+      <div class="eyebrow hero__eyebrow">{industry.eyebrow}</div>
+      <h1>{industry.headline}</h1>
+      <p class="lead hero__sub">{industry.subhead}</p>
+      <div class="hero__cta">
+        <CtaLink variant="button-lg" />
+        <span class="hero__micro">{CTA_MICROCOPY_INDUSTRY}</span>
+      </div>
+    </div>
+    <div class="hero__fig">
+      <SearchPage {...industry.search} />
     </div>
   </section>
 
@@ -97,7 +103,7 @@ const { industry } = Astro.props;
   </section>
 
   <OperatorBlock heading="Adam Malmborg, Project Pineapple">
-    I've run paid advertising since 2014, and my own businesses for just as long.
+    I've run ads since 2014, and businesses of my own the whole time.
   </OperatorBlock>
 
   <ClosingCta heading={industry.closingHeading} variant="industry">
@@ -176,6 +182,18 @@ const { industry } = Astro.props;
   .hero {
     padding: var(--pad-hero) var(--gutter) var(--pad-major);
     border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 4.6vw, 72px);
+    align-items: center;
+  }
+  @media (max-width: 980px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero__fig {
+      max-width: 520px;
+    }
   }
   .hero__eyebrow {
     margin-bottom: clamp(20px, 2.4vw, 32px);
