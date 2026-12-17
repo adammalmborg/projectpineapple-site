@@ -8,29 +8,27 @@ import ClosingCta from '../components/ClosingCta.astro';
 
 <Base
   title="Adam Malmborg | Project Pineapple"
-  description="Adam Malmborg has run paid advertising since 2014 and run businesses for just as long. Why Project Pineapple exists and how it's run."
+  description="Adam Malmborg owns businesses and has run ads since 2014. Why he started Project Pineapple, and what it's like to work with him."
 >
   <Header variant="full" />
 
   <section class="bio">
     <div>
-      <div class="eyebrow bio__eyebrow">The short version</div>
+      <div class="eyebrow bio__eyebrow">About</div>
       <h1>Adam Malmborg</h1>
       <div class="bio__text">
         <p class="lead">
-          I've been running paid advertising since 2014, and running businesses for just as long. Most of that time
-          I've done both at once.
+          I own businesses, and I've paid for marketing that didn't work. That's why I do this.
         </p>
         <p class="body body--long">
-          I started in lead generation, buying media for other people's businesses, and that's where I learned what it
-          costs to get a customer who pays. Then I started businesses of my own. For years I was the one deciding
-          whether the marketing was worth the money, while also covering payroll, setting prices, hiring, and checking
-          whether there was enough in the account at the end of the month.
+          I started running ads in 2014, in lead generation, buying media for other people's businesses. Then I started
+          businesses of my own, in custom retail, professional services and the trades, and found out what it's like on
+          your side: making payroll, setting prices, and paying a marketing bill every month without knowing what it
+          brought in.
         </p>
         <p class="body body--long">
-          I've co-founded and run businesses in custom retail, professional services and the trades. Some did well and
-          a few taught me expensive lessons, and in every one of them the marketing budget was money I was personally
-          on the hook for.
+          Some of those businesses did well and a few taught me expensive lessons. The marketing money was mine every
+          time, so I learned to ask one thing about it: which customers did this bring in, and what did they pay?
         </p>
       </div>
     </div>
@@ -40,44 +38,45 @@ import ClosingCta from '../components/ClosingCta.astro';
   </section>
 
   <section class="section--pine why">
-    <h2 class="display-2">Why the practice exists</h2>
+    <h2 class="display-2">The report I kept getting</h2>
     <div class="why__text">
       <p class="body">
-        Every business I ran had the same problem with its marketing vendors. They reported on what the ad platform
-        could see, and the platform couldn't see the sale. So the reports looked fine month after month, whatever
-        revenue was doing. Nobody tied the two together, because it's hard work and nobody was being paid to do it.
+        The marketing vendors I hired all sent me the same kind of report. Clicks were up, leads were up, cost per lead
+        was down. None of it told me whether those leads became paying customers, because the ad platform can't see
+        the sale. You've probably been sent that report too.
       </p>
       <p class="pull why__pull">
-        So that's what I do. I work out what a customer is worth, trace each sale back to where it came from, and move
-        the budget toward what brought in revenue. It's slow, unglamorous work, and until it's done you can't tell
-        whether anything else is working.
+        So that's what I do for clients. I find out what a customer is worth to you, trace each sale back to the ad it
+        came from, and move your budget toward what's bringing in paying customers.
       </p>
       <p class="body">
-        Once that's in place, the numbers usually turn up other problems: leads nobody called back, prices nobody has
-        looked at in years, card processing rates nobody ever negotiated. I've run businesses long enough to help with
-        those too, so I do.
+        Once you can see that, other problems usually show up too: leads nobody called back, prices nobody has looked
+        at in years, card processing rates nobody ever negotiated. I've run businesses long enough to help with those,
+        so I do.
       </p>
     </div>
   </section>
 
   <section class="run">
-    <h2 class="display-2">How I run this</h2>
+    <h2 class="display-2">What it's like to work with me</h2>
     <div class="run__grid">
       <p class="run__p">
-        I keep the client list short on purpose, and I run every account myself. When you get on a call, it's with me.
-        Much of the tracking, reporting and build work runs on systems I've built, which is how one experienced person
-        can cover what usually takes an account team. You won't get handed to a junior account manager after the
-        first call.
+        You work with me. I keep the client list short and run every account myself, so the person on your calls is
+        the person running your ads. Much of the tracking and reporting runs on systems I've built, which is how I can
+        do that without an account team.
       </p>
       <p class="run__p">
-        I charge a flat monthly fee, not a percentage of what you spend. That way, when I tell you to raise or cut
-        your budget, my invoice stays the same either way.
+        You pay a flat monthly fee, not a percentage of what you spend. When I tell you to raise or cut your budget,
+        my invoice stays the same.
       </p>
       <p class="run__p">
-        I'm based in Salt Lake City. Most of my clients aren't, and it makes no difference to the work. If you're
-        local, though, I'm happy to come by.
+        You get told the truth. Every month you see what you spent, which customers it brought in and what they paid.
+        If something isn't working, or I can't trace a sale yet, I'll say so.
       </p>
     </div>
+    <p class="run__where">
+      I'm in Salt Lake City and work with owners anywhere in the country. If you're local, I'm happy to come by.
+    </p>
   </section>
 
   <ClosingCta heading="Start with a free competitive analysis">
@@ -170,5 +169,10 @@ import ClosingCta from '../components/ClosingCta.astro';
     padding-top: clamp(18px, 2vw, 26px);
     font: 400 17px/1.68 var(--sans);
     color: var(--text-82);
+  }
+  .run__where {
+    margin: clamp(28px, 3.4vw, 44px) 0 0;
+    font: 400 15px/1.6 var(--sans);
+    color: var(--text-65);
   }
 </style>
