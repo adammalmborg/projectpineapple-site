@@ -20,8 +20,16 @@ const { items, class: className } = Astro.props;
       items.map((name) => (
         <li>
           {icons[name] && (
-            <svg class="workswith__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d={icons[name]} />
+            <svg
+              class="workswith__icon"
+              viewBox={typeof icons[name] === 'string' ? '0 0 24 24' : (icons[name] as { viewBox: string }).viewBox}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill-rule="evenodd"
+                d={typeof icons[name] === 'string' ? (icons[name] as string) : (icons[name] as { d: string }).d}
+              />
             </svg>
           )}
           <span>{name}</span>
