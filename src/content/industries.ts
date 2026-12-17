@@ -22,10 +22,11 @@ export interface Industry {
   subhead: string;
   breaksHeading: string;
   breaks: { heading: string; body: string }[];
-  /** From the ad click to the money: when each step happens and where the trail breaks. */
-  journey: {
-    steps: { label: string; when: string; seen?: boolean }[];
-    breaks: { after: number; text: string }[];
+  /** One customer's record split across four systems, and the result nobody can trace to an ad. */
+  trail: {
+    systems: { system: string; record: string; knows: string; when: string }[];
+    result: string;
+    source: string;
   };
   methodHeading: string;
   method: string[];
@@ -54,7 +55,7 @@ export const industries: Record<string, Industry> = {
     eyebrow: 'For dental practices',
     headline: 'Your ads are measured in form fills. Your practice is measured in patients who show up.',
     subhead:
-      'Most dental accounts optimize toward whatever the platform can see: form submissions and clicks on your phone number. Neither one tells you whether a patient sat in the chair. I connect the spend to booked appointments, then rebuild the campaigns around it.',
+      'Most dental accounts optimize toward whatever the platform can see: form submissions and clicks on your phone number, and neither one tells you whether a patient sat in the chair. I connect the spend to booked appointments, then rebuild the campaigns around it.',
     breaksHeading: 'What breaks in dental attribution',
     breaks: [
       {
@@ -78,24 +79,21 @@ export const industries: Record<string, Industry> = {
         body: 'Personalized advertising rules limit targeting and remarketing for dental, and accounts get assets pulled without warning when the settings are wrong. Most agencies find out after it happens.',
       },
     ],
-    journey: {
-      steps: [
-        { label: 'Ad click', when: 'Day 0', seen: true },
-        { label: 'Call or form', when: 'Day 0', seen: true },
-        { label: 'Appointment booked', when: 'Day 1' },
-        { label: 'Patient arrives', when: 'Week 2' },
-        { label: 'Treatment paid', when: 'Week 3 to month 3' },
+    trail: {
+      systems: [
+        { system: 'Ad account', record: 'Click on "dentist near me"', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
+        { system: 'Phone system', record: 'Call, 3 minutes', knows: 'Knows a phone number, but not which ad.', when: 'Day 0' },
+        { system: 'Scheduling', record: 'New patient appointment', knows: 'Knows a name, but not the ad.', when: 'Week 2' },
+        { system: 'Practice software', record: '$1,850 paid', knows: 'Knows the amount, but not where it came from.', when: 'Month 2' },
       ],
-      breaks: [
-        { after: 1, text: "The phone system doesn't tell the ad account who booked." },
-        { after: 3, text: 'Payment lives in the practice software, not the ad account.' },
-      ],
+      result: '$1,850 paid',
+      source: 'Google Ads',
     },
     methodHeading: 'How I work in a dental account',
     method: [
       'Establish what a new patient is worth by treatment type, not on average.',
       'Connect the booking back to its source using call tracking and your scheduling data.',
-      'Rebuild the campaigns around booked patients. Same budget, different patients.',
+      'Rebuild the campaigns around booked patients, so the same budget reaches different patients.',
       "Report on what actually happened, including what I can't attribute yet.",
     ],
     funnel: {
@@ -115,7 +113,7 @@ export const industries: Record<string, Industry> = {
     dashboardNoun: 'new patients',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
-      "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
   },
 
   legal: {
@@ -146,24 +144,21 @@ export const industries: Record<string, Industry> = {
         body: 'Directories, referral networks, agencies sending leads, your own paid search. When nobody can say which source produced the good cases, the money keeps going to all of them.',
       },
     ],
-    journey: {
-      steps: [
-        { label: 'Ad click', when: 'Day 0', seen: true },
-        { label: 'Call or form', when: 'Day 0', seen: true },
-        { label: 'Intake', when: 'Day 1 to 3' },
-        { label: 'Consult', when: 'Week 1 to 2' },
-        { label: 'Signed', when: 'Month 1 to 8' },
+    trail: {
+      systems: [
+        { system: 'Ad account', record: 'Click on "injury lawyer"', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
+        { system: 'Phone system', record: 'Call, 6 minutes', knows: 'Knows a phone number, but not which ad.', when: 'Day 0' },
+        { system: 'Intake', record: 'Consult held', knows: 'Knows a name, but not the ad.', when: 'Week 2' },
+        { system: 'Case management', record: 'Case signed', knows: 'Knows the case, but not where it came from.', when: 'Month 8' },
       ],
-      breaks: [
-        { after: 1, text: 'Intake happens by phone, and the ad account never hears how it went.' },
-        { after: 3, text: 'By the time a case is signed, the ad platform stopped looking months ago.' },
-      ],
+      result: 'Case signed',
+      source: 'Google Ads',
     },
     methodHeading: 'How I work in a law firm account',
     method: [
       'Establish what a signed case is worth by practice area, not on average.',
       'Connect the signed client back to its source using call tracking and your intake or case management data.',
-      'Rebuild the campaigns around signed cases. Same budget, different callers.',
+      'Rebuild the campaigns around signed cases, so the same budget reaches different callers.',
       "Report on what actually happened, and be clear about what's pipeline and what's closed.",
     ],
     funnel: {
@@ -183,7 +178,7 @@ export const industries: Record<string, Industry> = {
     dashboardNoun: 'signed cases',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
-      "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
   },
 
   'home-services': {
@@ -194,7 +189,7 @@ export const industries: Record<string, Industry> = {
     eyebrow: 'For home services',
     headline: 'Your ads are measured in calls. Your business is measured in jobs that get paid.',
     subhead:
-      'Most home services accounts optimize toward calls and form fills. Neither one tells you whether the estimate turned into a job, or whether the job was worth the drive. I connect the spend to booked and paid jobs, then rebuild the campaigns around it.',
+      'Most home services accounts optimize toward calls and form fills, and neither one tells you whether the estimate turned into a job or whether the job was worth the drive. I connect the spend to booked and paid jobs, then rebuild the campaigns around it.',
     breaksHeading: 'What breaks in home services attribution',
     breaks: [
       {
@@ -207,31 +202,28 @@ export const industries: Record<string, Industry> = {
       },
       {
         heading: 'The estimate happens offline.',
-        body: 'Someone drives out, quotes the job, and the customer decides a week later. The ad account never hears how it ended.',
+        body: 'Someone drives out, quotes the job, and the customer decides a week later, but the ad account never hears how it ended.',
       },
       {
         heading: 'Missed calls disappear.',
         body: 'A call that rings out after hours still cost you the click, and the caller usually phones the next company on the list.',
       },
     ],
-    journey: {
-      steps: [
-        { label: 'Ad click', when: 'Day 0', seen: true },
-        { label: 'Call', when: 'Day 0', seen: true },
-        { label: 'Estimate visit', when: 'Day 2' },
-        { label: 'Job booked', when: 'Week 1' },
-        { label: 'Invoice paid', when: 'Week 2 to 4' },
+    trail: {
+      systems: [
+        { system: 'Ad account', record: 'Click on "AC repair near me"', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
+        { system: 'Phone system', record: 'Call, 4 minutes', knows: 'Knows a phone number, but not which ad.', when: 'Day 0' },
+        { system: 'Job software', record: 'Estimate, then job booked', knows: 'Knows a name, but not the ad.', when: 'Week 1' },
+        { system: 'Invoicing', record: '$4,200 paid', knows: 'Knows the amount, but not where it came from.', when: 'Week 3' },
       ],
-      breaks: [
-        { after: 1, text: 'The call is counted whether or not it was a job.' },
-        { after: 2, text: 'The quote and the yes happen offline, in your job software.' },
-      ],
+      result: '$4,200 paid',
+      source: 'Google Ads',
     },
     methodHeading: 'How I work in a home services account',
     method: [
       'Establish what a job is worth by type of work, not on average.',
       'Connect the booked and paid job back to its source using call tracking and your job software.',
-      'Rebuild the campaigns around paid jobs. Same budget, different callers.',
+      'Rebuild the campaigns around paid jobs, so the same budget reaches different callers.',
       "Report on what actually happened, including what I can't attribute yet.",
     ],
     funnel: {
@@ -251,7 +243,7 @@ export const industries: Record<string, Industry> = {
     dashboardNoun: 'jobs booked',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
-      "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
   },
 
   'custom-retail': {
@@ -271,7 +263,7 @@ export const industries: Record<string, Industry> = {
       },
       {
         heading: 'The money arrives weeks after the click.',
-        body: 'A deposit at the fitting, the balance at pickup. By then the ad platform has stopped looking.',
+        body: "There's a deposit at the fitting and the balance at pickup, and by then the ad platform stopped looking weeks ago.",
       },
       {
         heading: 'One customer and a wedding party of eight count as the same lead.',
@@ -282,24 +274,21 @@ export const industries: Record<string, Industry> = {
         body: 'Someone who has bought from you for years searches your name, clicks the ad, and the account calls it a new customer.',
       },
     ],
-    journey: {
-      steps: [
-        { label: 'Ad click', when: 'Day 0', seen: true },
-        { label: 'Appointment booked', when: 'Day 0', seen: true },
-        { label: 'Fitting or showroom visit', when: 'Week 1' },
-        { label: 'Order placed', when: 'Week 1 to 2' },
-        { label: 'Paid in full', when: 'Week 4 to 10' },
+    trail: {
+      systems: [
+        { system: 'Ad account', record: 'Click on "custom suit"', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
+        { system: 'Booking system', record: 'Fitting booked', knows: 'Knows a name, but not which ad.', when: 'Day 0' },
+        { system: 'The shop', record: 'Fitting, order placed', knows: 'Knows the order, but not the ad.', when: 'Week 1' },
+        { system: 'Point of sale', record: '$1,900 paid at pickup', knows: 'Knows the amount, but not where it came from.', when: 'Week 8' },
       ],
-      breaks: [
-        { after: 1, text: 'A booking that never shows looks the same as your best customer.' },
-        { after: 3, text: 'The balance is paid at pickup, weeks after the ad platform stopped looking.' },
-      ],
+      result: '$1,900 paid',
+      source: 'Google Ads',
     },
     methodHeading: 'How I work in a custom retail account',
     method: [
       'Establish what an order is worth by type of customer, not on average.',
       'Connect the paid order back to its source using your booking system and your point of sale.',
-      'Rebuild the campaigns around paid orders. Same budget, different customers.',
+      'Rebuild the campaigns around paid orders, so the same budget reaches different customers.',
       "Report on what actually happened, including what I can't attribute yet.",
     ],
     funnel: {
@@ -318,6 +307,6 @@ export const industries: Record<string, Industry> = {
     dashboardNoun: 'orders',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
-      "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
   },
 };

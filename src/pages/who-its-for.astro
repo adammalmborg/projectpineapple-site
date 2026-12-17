@@ -8,7 +8,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WorksWith from '../components/WorksWith.astro';
 import { worksWith } from '../content/integrations';
-import SaleJourney from '../components/SaleJourney.astro';
+import LostTrail from '../components/LostTrail.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 
 const industries = [
@@ -18,19 +18,17 @@ const industries = [
   { name: 'Custom and appointment retail', href: '/custom-retail', text: 'Paid orders, not bookings.' },
 ];
 
-const journey = {
-  steps: [
-    { label: 'Ad click', when: 'Day 0', seen: true },
-    { label: 'Call, form or booking', when: 'Day 0', seen: true },
-    { label: 'Quote, visit or consult', when: 'Day 2 to 7' },
-    { label: 'Decision', when: 'Week 1 to 4' },
-    { label: 'Paid', when: 'Week 2 to month 3' },
+const trail = {
+  systems: [
+    { system: 'Ad account', record: 'Click on an ad', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
+    { system: 'Phone system', record: 'Call, 4 minutes', knows: 'Knows a phone number, but not which ad.', when: 'Day 0' },
+    { system: 'Calendar', record: 'Appointment booked', knows: 'Knows a name, but not the ad.', when: 'Day 3' },
+    { system: 'Payments', record: '$4,200 paid', knows: 'Knows the amount, but not where it came from.', when: 'Week 4' },
   ],
-  breaks: [
-    { after: 1, text: "The phone and the calendar don't report back to the ad account." },
-    { after: 3, text: 'The payment sits in another system, weeks after the ad platform stopped looking.' },
-  ],
-};---
+  result: '$4,200 paid',
+  source: 'Google Ads',
+};
+---
 
 <Base
   title="Who it's for | Project Pineapple"
@@ -45,13 +43,11 @@ const journey = {
     </div>
     <div class="fit__text">
       <p class="fit__p1">
-        Businesses that sell directly to consumers, where the sale takes longer than a click. It happens on a phone
-        call, in a showroom, or across a few weeks of consideration. Home services and the trades, medical and dental
+        Businesses that sell directly to consumers, where the sale happens on a phone call, in a showroom, or across a few weeks of consideration: home services and the trades, medical and dental
         practices, med spas, law firms, custom retail, and other brick-and-mortar businesses.
       </p>
       <p class="fit__p2">
-        Long sales cycles are where I'm most useful. When weeks or months sit between the first ad and the money, most
-        reporting loses track of what happened in between. Keeping track of that is most of my job.
+        Long sales cycles are where I'm most useful. When weeks or months sit between the first ad and the money, most reporting loses track of what happened in between, and keeping track of that is most of my job.
       </p>
       <p class="fit__p2">
         Ecommerce can fit too, when the purchase is a considered one. If most of your orders are quick and low-ticket,
@@ -62,14 +58,13 @@ const journey = {
   </section>
 
   <section class="journey">
-    <div class="eyebrow journey__eyebrow">Why longer sales break the reporting</div>
-    <h2 class="display-2 journey__h">The ad platform sees the first hour. The sale takes weeks.</h2>
+    <div class="eyebrow journey__eyebrow">Why nobody knows where customers come from</div>
+    <h2 class="display-2 journey__h">Four systems each hold one piece, and nothing connects them.</h2>
     <p class="lead journey__lead">
-      An ad platform sees the click and, at best, the form or the call. The sale happens days or weeks later, somewhere
-      else, and nothing connects the two unless someone builds it.
+      The click lives in the ad account, the call in the phone system and the booking in the calendar. By the time the money reaches the bank a few weeks later, nobody can say which ad that customer came from.
     </p>
     <div class="journey__fig">
-      <SaleJourney steps={journey.steps} breaks={journey.breaks} caption="A typical path, not client data." />
+      <LostTrail {...trail} caption="An illustration, not client data." />
     </div>
   </section>
 
