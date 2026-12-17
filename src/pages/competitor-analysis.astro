@@ -25,6 +25,8 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WorksWith from '../components/WorksWith.astro';
+import { worksWith } from '../content/integrations';
 import CtaLink from '../components/CtaLink.astro';
 import Portrait from '../components/Portrait.astro';
 import CalEmbed from '../components/CalEmbed.astro';
@@ -255,21 +257,26 @@ const steps = [
     </header>
 
     <div class="service__grid">
-      <ol class="service__list">
-        {
-          service.map((item, i) => (
-            <li>
-              <span class="service__num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h3 class="display-3">{item.heading}</h3>
-                <p>{item.body}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="service__text">
+        <ol class="service__list">
+          {
+            service.map((item, i) => (
+              <li>
+                <span class="service__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="display-3">{item.heading}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div data-v="default"><WorksWith items={worksWith.general} /></div>
+        <div data-v="dental"><WorksWith items={worksWith.dental} /></div>
+        <div data-v="home-services"><WorksWith items={worksWith.homeServices} /></div>
+      </div>
       <figure class="service__shot">
         <ProductShot
           src={dashboardMobile}
@@ -304,6 +311,12 @@ const steps = [
   html[data-variant='dental'] [data-v='dental'],
   html[data-variant='home-services'] [data-v='home-services'] {
     display: inline;
+  }
+  html:not([data-variant]) div[data-v='default'],
+  html[data-variant='default'] div[data-v='default'],
+  html[data-variant='dental'] div[data-v='dental'],
+  html[data-variant='home-services'] div[data-v='home-services'] {
+    display: block;
   }
 
 </style>

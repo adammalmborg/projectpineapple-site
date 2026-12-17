@@ -1,0 +1,93 @@
+---
+/**
+ * A quiet "works with" footnote: plain tool names, no logos. Lists live in
+ * src/content/integrations.ts.
+ */
+import { WORKS_WITH_HEADING, WORKS_WITH_CLOSING } from '../content/integrations';
+import { icons } from '../content/integration-icons';
+
+interface Props {
+  items: string[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+
+<div class:list={['workswith', className]}>
+  <p class="workswith__label">{WORKS_WITH_HEADING}</p>
+  <ul class="workswith__list">
+    {
+      items.map((name) => (
+        <li>
+          {icons[name] && (
+            <svg
+              class="workswith__icon"
+              viewBox={typeof icons[name] === 'string' ? '0 0 24 24' : (icons[name] as { viewBox: string }).viewBox}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill-rule="evenodd"
+                d={typeof icons[name] === 'string' ? (icons[name] as string) : (icons[name] as { d: string }).d}
+              />
+            </svg>
+          )}
+          <span>{name}</span>
+        </li>
+      ))
+    }
+    <li class="workswith__more">and more</li>
+  </ul>
+  <p class="workswith__closing">{WORKS_WITH_CLOSING}</p>
+</div>
+
+<style>
+  .workswith {
+    margin-top: clamp(24px, 2.4vw, 32px);
+  }
+  .workswith__label {
+    margin: 0 0 12px;
+    font: 500 12px/1.3 var(--sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-60);
+    max-width: none;
+  }
+  .workswith__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .workswith__list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 7px 12px 7px 10px;
+    font: 400 14px/1.3 var(--sans);
+    color: var(--pine);
+    border: 1px solid var(--hairline);
+    background: transparent;
+    overflow-wrap: anywhere;
+  }
+  .workswith__icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: var(--pine);
+  }
+  .workswith__list li.workswith__more {
+    border-style: dashed;
+    color: var(--text-65);
+    padding-left: 12px;
+  }
+  .workswith__closing {
+    margin: 12px 0 0;
+    font: 400 13.5px/1.55 var(--sans);
+    color: var(--text-65);
+    max-width: none;
+  }
+</style>

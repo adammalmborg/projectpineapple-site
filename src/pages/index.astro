@@ -10,6 +10,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CtaLink from '../components/CtaLink.astro';
 import Portrait from '../components/Portrait.astro';
+import WorksWith from '../components/WorksWith.astro';
+import { worksWith } from '../content/integrations';
 import ProductShot from '../components/ProductShot.astro';
 import dashboardMobile from '../assets/product/dashboard-mobile.webp';
 import dashboardMonth from '../assets/product/dashboard-month.webp';
@@ -51,6 +53,7 @@ const layers = [
     alt: 'A chart from the client dashboard comparing monthly ad spend with what the customers from those ads went on to pay, with demo data',
     caption: 'What you paid for ads next to what those customers paid you. Demo data.',
     mat: 'pine',
+    worksWith: true,
   },
   {
     heading: 'Turning more leads into revenue',
@@ -200,6 +203,7 @@ const method = [
               </span>
               <h3 class="display-3">{l.heading}</h3>
               <p>{l.body}</p>
+              {l.worksWith && <WorksWith items={worksWith.general} />}
             </div>
             <figure class="area__fig">
               <div class:list={['mat', `mat--${l.mat}`, { 'mat--bleed': l.bleed }]}>

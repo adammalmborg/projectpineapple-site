@@ -11,6 +11,8 @@
  * the DNS cutover.
  */
 
+import { worksWith } from './integrations';
+
 export interface Industry {
   slug: string;
   title: string;
@@ -30,6 +32,8 @@ export interface Industry {
     spend: number;
     paidNoun: string;
   };
+  /** Tool names for the "works with" row; the source of truth is integrations.ts. */
+  worksWith: string[];
   /** What the dashboard calls the business's result, e.g. "new patients". */
   dashboardNoun: string;
   closingHeading: string;
@@ -89,6 +93,7 @@ export const industries: Record<string, Industry> = {
       spend: 6000,
       paidNoun: 'new patients',
     },
+    worksWith: worksWith.dental,
     dashboardNoun: 'new patients',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
@@ -143,6 +148,7 @@ export const industries: Record<string, Industry> = {
       spend: 9000,
       paidNoun: 'signed cases',
     },
+    worksWith: worksWith.legal,
     dashboardNoun: 'signed cases',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
