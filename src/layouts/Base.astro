@@ -84,13 +84,31 @@ const ogImage = new URL('/og.png', Astro.site);
     }
 
     <!-- Cal.com embed loader. Exposes Cal.ns[namespace] for the modal and the
-         inline embed, and sets window.__calReady once embed.js has loaded. -->
+         inline embed, and sets window.__calReady once embed.js has loaded.
+         embed.js itself is fetched late (see __loadCal below) so a slow
+         Cal.com never holds up the page. -->
     <script is:inline define:vars={{ ns: CAL_NAMESPACE }}>
       (function (C, A, L) {
         let p = function (a, ar) {
           a.q.push(ar);
         };
         let d = C.document;
+        // Cal.com's script is not fetched with the page. It is fetched on the
+        // visitor's first movement, touch, key or scroll, when a calendar
+        // nears the screen (CalEmbed), or a few seconds after the page has
+        // finished loading, whichever comes first. Calls made before then
+        // queue up and run once it arrives.
+        C.__loadCal = function () {
+          if (C.__calLoading) return;
+          C.__calLoading = true;
+          let s = d.createElement('script');
+          s.src = A;
+          s.async = true;
+          s.onload = function () {
+            C.__calReady = true;
+          };
+          d.head.appendChild(s);
+        };
         C.Cal =
           C.Cal ||
           function () {
@@ -99,12 +117,6 @@ const ogImage = new URL('/og.png', Astro.site);
             if (!cal.loaded) {
               cal.ns = {};
               cal.q = cal.q || [];
-              let s = d.createElement('script');
-              s.src = A;
-              s.onload = function () {
-                C.__calReady = true;
-              };
-              d.head.appendChild(s);
               cal.loaded = true;
             }
             if (ar[0] === L) {
@@ -124,6 +136,21 @@ const ogImage = new URL('/og.png', Astro.site);
           };
       })(window, 'https://app.cal.com/embed/embed.js', 'init');
       Cal('init', ns, { origin: 'https://app.cal.com' });
+      (function () {
+        var evs = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll'];
+        function go() {
+          evs.forEach(function (e) {
+            window.removeEventListener(e, go, true);
+          });
+          window.__loadCal();
+        }
+        evs.forEach(function (e) {
+          window.addEventListener(e, go, { capture: true, passive: true });
+        });
+        window.addEventListener('load', function () {
+          setTimeout(go, 4000);
+        });
+      })();
       Cal.config = Cal.config || {};
       Cal.config.forwardQueryParams = true;
       Cal.ns[ns]('ui', {
