@@ -14,16 +14,13 @@ import WorksWith from '../components/WorksWith.astro';
 import { worksWith } from '../content/integrations';
 import ProductShot from '../components/ProductShot.astro';
 import dashboardMobile from '../assets/product/dashboard-mobile.webp';
-import dashboardMonth from '../assets/product/dashboard-month.webp';
 import screenMonth from '../assets/product/screen-month.webp';
-import screenOverTime from '../assets/product/screen-over-time.webp';
 import cropCost from '../assets/product/crop-cost.webp';
 import cropChart from '../assets/product/crop-chart.webp';
 import cropLeads from '../assets/product/crop-leads.webp';
 import cropPlatforms from '../assets/product/crop-platforms.webp';
 import ClosingCta from '../components/ClosingCta.astro';
 import PineList from '../components/PineList.astro';
-import Steps from '../components/Steps.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import { CTA_MICROCOPY_HOME } from '../content/site';
 import { testimonials } from '../content/testimonials';
@@ -66,36 +63,6 @@ const layers = [
   },
 ];
 
-const engagements = [
-  {
-    label: 'Most clients',
-    name: 'Paid advertising, measured by revenue',
-    intro:
-      'I run the paid advertising and connect it to the customers who actually paid. For most businesses, this is enough.',
-    includes: [
-      'Google Ads and your other paid channels, run day to day',
-      'Call tracking and CRM data connected back to the campaigns',
-      'A customer value by service or case type, so the bidding knows what a good customer is',
-      "A monthly report on what you spent, what came back, and what can't be attributed yet",
-      'A flat monthly fee',
-    ],
-  },
-  {
-    label: 'Some clients',
-    name: 'Marketing and operating leadership',
-    intro:
-      "Some businesses need someone to own the whole function, and the numbers underneath it. That starts with measurement and ends up in decisions about pricing, capacity, and vendors. It's a different scope, priced separately.",
-    includes: [
-      'Every lead source measured, not just the paid ones: referrals, directories, agencies, your own site',
-      'Your booking, sales, and payment systems reporting into one place you can make decisions from',
-      'Pricing and margin, including the fees sitting between you and your revenue, like payment processing',
-      'The sales process itself: follow-up, financing, scheduling, the steps between a lead and a paid customer',
-      'Other vendors held to the same numbers',
-      'Part of the conversations where decisions get made, instead of reporting on them afterward',
-    ],
-  },
-];
-
 const funnel = [
   { label: 'Leads', value: 120 },
   { label: 'Reached', value: 92 },
@@ -104,12 +71,6 @@ const funnel = [
   { label: 'Paid', value: 31 },
 ];
 
-const method = [
-  'Establish what a customer is worth. Every decision after that depends on it.',
-  "Connect the sale back to its source. That means call tracking, CRM data, and a hard look at what's being counted.",
-  'Rebuild the campaigns around revenue. Same budget, different people.',
-  "Report on what actually happened, including what I can't attribute yet.",
-];
 ---
 
 <Base
@@ -130,7 +91,7 @@ const method = [
       <div class="hero__side">
         <div class="hero__actions">
           <CtaLink variant="button-lg" />
-          <a href="#proof" class="textlink hero__secondary">See the dashboard</a>
+          <a href="/how-i-work#dashboard" class="textlink hero__secondary">See the dashboard</a>
         </div>
         <div class="hero__micro">{CTA_MICROCOPY_HOME}</div>
         <a href="/about" class="hero__byline">
@@ -266,11 +227,6 @@ const method = [
     </div>
   </section>
 
-  <section id="how-i-work" class="method">
-    <h2 class="display-2">How I work</h2>
-    <div class="method__steps"><Steps items={method} /></div>
-  </section>
-
   <section id="proof" class="proof">
     <h2 class="display-2">What this looks like in practice</h2>
     <div class="stories">
@@ -329,58 +285,6 @@ const method = [
         </p>
       </div>
     </div>
-    <figure class="proof__shot">
-      <div class="proof__pan">
-        <ProductShot
-          src={dashboardMonth}
-          frame="window"
-          alt="The monthly view of the client dashboard: spend, bookings, revenue, return on ads, bookings by source with how each is known, and bookings with no source on record, shown with demo data"
-          widths={[700, 1000, 1400, 2000]}
-          sizes="(max-width: 700px) 940px, (max-width: 1240px) 92vw, 1240px"
-        />
-      </div>
-      <figcaption>
-        The monthly view every client gets, shown here with demo data. It shows what you spent, what came back, and
-        where each booking came from. Bookings without a clear source are counted separately instead of being guessed.
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="split terms">
-    <div class="split__grid">
-      <div class="split__col">
-        <h2 class="display-3 terms__h">How I report</h2>
-        <p class="body">
-          I'll tell you what I know and what I don't. A report that overstates what it knows makes the number look
-          good and makes the next decision worse. If your sales cycle is long, I'll be reporting on pipeline before
-          I can report on revenue, and I'll say which is which.
-        </p>
-      </div>
-      <div class="split__col">
-        <h2 class="display-3 terms__h">How I charge</h2>
-        <p class="body">
-          A flat monthly fee. Most agencies charge a percentage of your ad spend, which means they earn more when
-          you spend more. That is a bad incentive to have sitting between you and the person advising you on your
-          budget. My fee is the same whether I tell you to double the spend or cut it in half, so the
-          recommendation is just the recommendation.
-        </p>
-      </div>
-    </div>
-    <figure class="terms__shot">
-      <div class="terms__pan">
-        <ProductShot
-          src={screenOverTime}
-          frame="window"
-          alt="The Over time view of the client dashboard: return on ads month by month, the ad platforms' own figure beside the traced return, shown with demo data"
-          widths={[700, 1000, 1400, 2000]}
-          sizes="(max-width: 700px) 940px, (max-width: 1240px) 92vw, 1240px"
-        />
-      </div>
-      <figcaption>
-        Every month since tracking began: the return the ad platforms report, beside what customers the ads brought have
-        actually paid. Demo data.
-      </figcaption>
-    </figure>
   </section>
 
   <section class="operator">
@@ -397,49 +301,6 @@ const method = [
       </p>
       <p class="operator__quote">You work with me, not a junior account manager.</p>
       <a href="/about" class="textlink operator__link">More about me</a>
-    </div>
-  </section>
-
-  <section class="engagement">
-    <h2 class="display-2">What working together looks like</h2>
-    <div class="engagement__grid">
-      {
-        engagements.map((e) => (
-          <div class="plan">
-            <div class="eyebrow plan__label">{e.label}</div>
-            <h3 class="display-3 plan__name">{e.name}</h3>
-            <p class="body plan__intro">{e.intro}</p>
-            <ul class="plan__list">
-              {e.includes.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-    <p class="pull engagement__pull">
-      You don't have to figure out which one you need before we talk. The first call usually makes it obvious.
-    </p>
-  </section>
-
-  <section id="who-its-for" class="section--pine fit">
-    <h2 class="display-2">Who this is for</h2>
-    <div class="fit__text">
-      <p class="fit__p1">
-        Businesses that sell directly to consumers, where the sale takes longer than a click. It happens on a phone
-        call, in a showroom, or across a few weeks of consideration. Home services and the trades, medical and dental
-        practices, med spas, law firms, custom retail, and other brick-and-mortar businesses.
-      </p>
-      <p class="fit__p2">
-        Long sales cycles are where I'm most useful. When weeks or months sit between the first ad and the money, most
-        reporting loses track of what happened in between. Keeping track of that is most of my job.
-      </p>
-      <p class="fit__p2">
-        Ecommerce can fit too, when the purchase is a considered one. If most of your orders are quick and low-ticket,
-        the platform already sees the sale and there's less for me to add.
-      </p>
-      <p class="fit__p3">Based in Salt Lake City, working with clients anywhere in the country.</p>
     </div>
   </section>
 
@@ -548,9 +409,7 @@ const method = [
   }
   .stage figcaption,
   .area__fig figcaption,
-  .tworeports__product-fig figcaption,
-  .proof__shot figcaption,
-  .terms__shot figcaption {
+  .tworeports__product-fig figcaption {
     margin-top: 14px;
     font: 400 13px/1.6 var(--sans);
     color: var(--text-60);
@@ -681,15 +540,6 @@ const method = [
     .area:nth-child(even) .area__text {
       order: 0;
     }
-  }
-
-  /* ---------- Method: four steps across ---------- */
-  .method {
-    padding: var(--pad-major) var(--gutter);
-    border-bottom: 1px solid var(--hairline);
-  }
-  .method__steps {
-    margin-top: clamp(36px, 5vw, 72px);
   }
 
   /* ---------- Proof ---------- */
@@ -862,53 +712,6 @@ const method = [
   .story .body {
     max-width: 56ch;
   }
-  .proof__shot {
-    margin: clamp(44px, 5.6vw, 88px) 0 0;
-  }
-  .proof__shot figcaption {
-    max-width: 78ch;
-  }
-  /* On a phone the full dashboard would shrink to a thumbnail. Keep it at a
-     readable size and let it pan sideways instead. */
-  @media (max-width: 700px) {
-    .proof__pan {
-      overflow-x: auto;
-      margin-right: calc(var(--gutter) * -1);
-      -webkit-overflow-scrolling: touch;
-    }
-    .proof__pan :global(.shot) {
-      width: 940px;
-    }
-    .terms__pan {
-      overflow-x: auto;
-      margin-right: calc(var(--gutter) * -1);
-      -webkit-overflow-scrolling: touch;
-    }
-    .terms__pan :global(.shot) {
-      width: 940px;
-    }
-  }
-
-  /* ---------- How I report / How I charge ---------- */
-  .terms {
-    border-bottom: 1px solid var(--hairline);
-  }
-  .terms .split__col {
-    padding-top: var(--pad-secondary);
-    padding-bottom: var(--pad-secondary);
-  }
-  .terms__h {
-    margin-bottom: clamp(16px, 1.8vw, 24px);
-  }
-  .terms .body {
-    max-width: 50ch;
-  }
-  .terms__shot {
-    margin: clamp(44px, 5.6vw, 88px) var(--gutter) var(--pad-secondary);
-  }
-  .terms__shot figcaption {
-    max-width: 78ch;
-  }
 
   /* ---------- Operator ---------- */
   .operator {
@@ -952,106 +755,6 @@ const method = [
     }
     .operator__portrait {
       max-width: 300px;
-    }
-  }
-
-  /* ---------- Engagement: two ways of working ---------- */
-  .engagement {
-    padding: var(--pad-major) var(--gutter);
-    border-bottom: 1px solid var(--hairline);
-  }
-  .engagement h2 {
-    max-width: 22ch;
-  }
-  .engagement__grid {
-    margin-top: clamp(36px, 5vw, 72px);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-    gap: clamp(20px, 2.2vw, 32px);
-  }
-  .plan {
-    padding: clamp(24px, 3.4vw, 48px);
-    background: var(--cream-2);
-    border: 1px solid var(--hairline);
-    border-top: 2px solid var(--pine);
-  }
-  .plan__label {
-    margin-bottom: 18px;
-  }
-  .plan__name {
-    margin: 0 0 16px;
-    font-size: clamp(24px, 2.6vw, 34px);
-    max-width: 18ch;
-  }
-  .plan__intro {
-    margin-bottom: 26px;
-    max-width: 50ch;
-  }
-  .plan__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .plan__list li {
-    position: relative;
-    padding: 13px 0 13px 24px;
-    border-top: 1px solid var(--hairline-inner);
-    font: 400 15.5px/1.6 var(--sans);
-    color: var(--text-82);
-  }
-  .plan__list li::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 1.55em;
-    width: 7px;
-    height: 7px;
-    background: var(--clay);
-    transform: rotate(45deg);
-  }
-  .plan__list li:last-child {
-    padding-bottom: 0;
-  }
-  .engagement__pull {
-    margin-top: clamp(32px, 4vw, 56px);
-    max-width: 44ch;
-    font-size: clamp(20px, 2.1vw, 27px);
-    line-height: 1.38;
-  }
-
-  /* ---------- Who this is for, on pine ---------- */
-  .fit {
-    padding: var(--pad-major) var(--gutter);
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(28px, 5.6vw, 104px);
-    align-items: start;
-  }
-  .fit h2 {
-    max-width: 9ch;
-  }
-  .fit__text {
-    display: grid;
-    gap: clamp(20px, 2.2vw, 28px);
-  }
-  .fit__p1 {
-    font: 400 clamp(19px, 1.9vw, 25px) / 1.48 var(--serif);
-    color: var(--cream);
-  }
-  .fit__p2 {
-    font: 400 17px/1.7 var(--sans);
-    color: var(--on-pine-2);
-    max-width: 58ch;
-  }
-  .fit__p3 {
-    padding-top: clamp(20px, 2.2vw, 28px);
-    border-top: 1px solid var(--hairline-on-pine);
-    font: 400 15px/1.7 var(--sans);
-    color: var(--on-pine-5);
-  }
-  @media (max-width: 760px) {
-    .fit {
-      grid-template-columns: 1fr;
     }
   }
 </style>

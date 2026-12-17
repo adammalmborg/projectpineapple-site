@@ -1,0 +1,295 @@
+---
+/**
+ * How I work. The four steps, how I report and charge, the monthly dashboard,
+ * and the two ways of working together. Product screens are demo data and
+ * each one is captioned that way.
+ */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProductShot from '../components/ProductShot.astro';
+import dashboardMonth from '../assets/product/dashboard-month.webp';
+import screenOverTime from '../assets/product/screen-over-time.webp';
+import ClosingCta from '../components/ClosingCta.astro';
+import Steps from '../components/Steps.astro';
+
+const engagements = [
+  {
+    label: 'Most clients',
+    name: 'Paid advertising, measured by revenue',
+    intro:
+      'I run the paid advertising and connect it to the customers who actually paid. For most businesses, this is enough.',
+    includes: [
+      'Google Ads and your other paid channels, run day to day',
+      'Call tracking and CRM data connected back to the campaigns',
+      'A customer value by service or case type, so the bidding knows what a good customer is',
+      "A monthly report on what you spent, what came back, and what can't be attributed yet",
+      'A flat monthly fee',
+    ],
+  },
+  {
+    label: 'Some clients',
+    name: 'Marketing and operating leadership',
+    intro:
+      "Some businesses need someone to own the whole function, and the numbers underneath it. That starts with measurement and ends up in decisions about pricing, capacity, and vendors. It's a different scope, priced separately.",
+    includes: [
+      'Every lead source measured, not just the paid ones: referrals, directories, agencies, your own site',
+      'Your booking, sales, and payment systems reporting into one place you can make decisions from',
+      'Pricing and margin, including the fees sitting between you and your revenue, like payment processing',
+      'The sales process itself: follow-up, financing, scheduling, the steps between a lead and a paid customer',
+      'Other vendors held to the same numbers',
+      'Part of the conversations where decisions get made, instead of reporting on them afterward',
+    ],
+  },
+];
+
+const method = [
+  'Establish what a customer is worth. Every decision after that depends on it.',
+  "Connect the sale back to its source. That means call tracking, CRM data, and a hard look at what's being counted.",
+  'Rebuild the campaigns around revenue. Same budget, different people.',
+  "Report on what actually happened, including what I can't attribute yet.",
+];
+---
+
+<Base
+  title="How I work | Project Pineapple"
+  description="How I run paid advertising for owner-run businesses: what a customer is worth, tying sales to their source, honest reporting and a flat monthly fee."
+>
+  <Header variant="full" />
+
+  <section class="method">
+    <div class="eyebrow method__eyebrow">How I work</div>
+    <h1>Four steps, the same every time.</h1>
+    <p class="lead method__lead">
+      I start with what a customer is worth, tie each sale back to where it came from, rebuild the campaigns around
+      that, and report what happened.
+    </p>
+    <div class="method__steps"><Steps items={method} /></div>
+  </section>
+
+  <section class="split terms">
+    <div class="split__grid">
+      <div class="split__col">
+        <h2 class="display-3 terms__h">How I report</h2>
+        <p class="body">
+          I'll tell you what I know and what I don't. A report that overstates what it knows makes the number look
+          good and makes the next decision worse. If your sales cycle is long, I'll be reporting on pipeline before
+          I can report on revenue, and I'll say which is which.
+        </p>
+      </div>
+      <div class="split__col">
+        <h2 class="display-3 terms__h">How I charge</h2>
+        <p class="body">
+          A flat monthly fee. Most agencies charge a percentage of your ad spend, which means they earn more when
+          you spend more. That is a bad incentive to have sitting between you and the person advising you on your
+          budget. My fee is the same whether I tell you to double the spend or cut it in half, so the
+          recommendation is just the recommendation.
+        </p>
+      </div>
+    </div>
+    <figure class="terms__shot">
+      <div class="terms__pan">
+        <ProductShot
+          src={screenOverTime}
+          frame="window"
+          alt="The Over time view of the client dashboard: return on ads month by month, the ad platforms' own figure beside the traced return, shown with demo data"
+          widths={[700, 1000, 1400, 2000]}
+          sizes="(max-width: 700px) 940px, (max-width: 1240px) 92vw, 1240px"
+        />
+      </div>
+      <figcaption>
+        Every month since tracking began: the return the ad platforms report, beside what customers the ads brought have
+        actually paid. Demo data.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="dashboard" class="proof">
+    <h2 class="display-2">What you see every month</h2>
+    <figure class="proof__shot">
+      <div class="proof__pan">
+        <ProductShot
+          src={dashboardMonth}
+          frame="window"
+          alt="The monthly view of the client dashboard: spend, bookings, revenue, return on ads, bookings by source with how each is known, and bookings with no source on record, shown with demo data"
+          widths={[700, 1000, 1400, 2000]}
+          sizes="(max-width: 700px) 940px, (max-width: 1240px) 92vw, 1240px"
+        />
+      </div>
+      <figcaption>
+        The monthly view every client gets, shown here with demo data. It shows what you spent, what came back, and
+        where each booking came from. Bookings without a clear source are counted separately instead of being guessed.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="engagement">
+    <h2 class="display-2">What working together looks like</h2>
+    <div class="engagement__grid">
+      {
+        engagements.map((e) => (
+          <div class="plan">
+            <div class="eyebrow plan__label">{e.label}</div>
+            <h3 class="display-3 plan__name">{e.name}</h3>
+            <p class="body plan__intro">{e.intro}</p>
+            <ul class="plan__list">
+              {e.includes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <p class="pull engagement__pull">
+      You don't have to figure out which one you need before we talk. The first call usually makes it obvious.
+    </p>
+  </section>
+
+  <ClosingCta heading="Start with a free competitor analysis">
+    See who's getting the calls you should be getting, where you're losing them, and the first fixes worth making.
+    Thirty minutes, built from public data, and you keep it either way.
+    <a href="/competitor-analysis" class="textlink">See what's in it</a>
+  </ClosingCta>
+
+  <Footer />
+</Base>
+
+<style>
+  /* ---------- Page hero and the four steps ---------- */
+  .method {
+    padding: var(--pad-hero) var(--gutter) var(--pad-major);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .method__eyebrow {
+    margin-bottom: clamp(18px, 2vw, 26px);
+  }
+  .method h1 {
+    margin: 0 0 clamp(24px, 3vw, 40px);
+    font: 400 clamp(44px, 6.6vw, 92px) / 1 var(--display);
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+    max-width: 16ch;
+  }
+  .method__lead {
+    max-width: 52ch;
+  }
+  .method__steps {
+    margin-top: clamp(40px, 5.6vw, 80px);
+  }
+
+  /* ---------- How I report / How I charge ---------- */
+  .terms {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .terms .split__col {
+    padding-top: var(--pad-secondary);
+    padding-bottom: var(--pad-secondary);
+  }
+  .terms__h {
+    margin-bottom: clamp(16px, 1.8vw, 24px);
+  }
+  .terms .body {
+    max-width: 50ch;
+  }
+  .terms__shot {
+    margin: clamp(44px, 5.6vw, 88px) var(--gutter) var(--pad-secondary);
+  }
+  /* ---------- The monthly dashboard ---------- */
+  .proof {
+    padding: var(--pad-major) var(--gutter);
+    background: var(--cream-2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .proof h2 {
+    max-width: 22ch;
+  }
+  .proof__shot {
+    margin: clamp(36px, 5vw, 72px) 0 0;
+  }
+  .proof__shot figcaption,
+  .terms__shot figcaption {
+    margin-top: 14px;
+    font: 400 13px/1.6 var(--sans);
+    color: var(--text-60);
+    max-width: 78ch;
+  }
+  /* On a phone the full dashboard would shrink to a thumbnail. Keep it at a
+     readable size and let it pan sideways instead. */
+  @media (max-width: 700px) {
+    .proof__pan,
+    .terms__pan {
+      overflow-x: auto;
+      margin-right: calc(var(--gutter) * -1);
+      -webkit-overflow-scrolling: touch;
+    }
+    .proof__pan :global(.shot),
+    .terms__pan :global(.shot) {
+      width: 940px;
+    }
+  }
+
+  /* ---------- Engagement: two ways of working ---------- */
+  .engagement {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .engagement h2 {
+    max-width: 22ch;
+  }
+  .engagement__grid {
+    margin-top: clamp(36px, 5vw, 72px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: clamp(20px, 2.2vw, 32px);
+  }
+  .plan {
+    padding: clamp(24px, 3.4vw, 48px);
+    background: var(--cream-2);
+    border: 1px solid var(--hairline);
+    border-top: 2px solid var(--pine);
+  }
+  .plan__label {
+    margin-bottom: 18px;
+  }
+  .plan__name {
+    margin: 0 0 16px;
+    font-size: clamp(24px, 2.6vw, 34px);
+    max-width: 18ch;
+  }
+  .plan__intro {
+    margin-bottom: 26px;
+    max-width: 50ch;
+  }
+  .plan__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .plan__list li {
+    position: relative;
+    padding: 13px 0 13px 24px;
+    border-top: 1px solid var(--hairline-inner);
+    font: 400 15.5px/1.6 var(--sans);
+    color: var(--text-82);
+  }
+  .plan__list li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 1.55em;
+    width: 7px;
+    height: 7px;
+    background: var(--clay);
+    transform: rotate(45deg);
+  }
+  .plan__list li:last-child {
+    padding-bottom: 0;
+  }
+  .engagement__pull {
+    margin-top: clamp(32px, 4vw, 56px);
+    max-width: 44ch;
+    font-size: clamp(20px, 2.1vw, 27px);
+    line-height: 1.38;
+  }
+</style>
