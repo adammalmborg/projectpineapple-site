@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProductShot from '../components/ProductShot.astro';
 import dashboardMonth from '../assets/product/dashboard-month.webp';
+import cropCalls from '../assets/product/crop-calls.webp';
 import screenOverTime from '../assets/product/screen-over-time.webp';
 import ClosingCta from '../components/ClosingCta.astro';
 import Steps from '../components/Steps.astro';
@@ -110,15 +111,26 @@ const method = [
         <ProductShot
           src={dashboardMonth}
           frame="window"
-          alt="The monthly view of the client dashboard: spend, bookings, revenue, return on ads, bookings by source with how each is known, and bookings with no source on record, shown with demo data"
+          alt="The home view of the client dashboard: the month's revenue, how much of it marketing drove and from which source, what is unattributed, new customers, jobs booked and ad spend, shown with demo data"
           widths={[700, 1000, 1400, 2000]}
           sizes="(max-width: 700px) 940px, (max-width: 1240px) 92vw, 1240px"
         />
       </div>
       <figcaption>
-        The monthly view every client gets, shown here with demo data. It shows what you spent, what came back, and
-        where each booking came from. Bookings without a clear source are counted separately instead of being guessed.
+        The home view every client gets, shown here with demo data. It shows what came in, how much of it marketing drove and from which source, and what can't be attributed, which is counted separately instead of being guessed.
       </figcaption>
+    </figure>
+    <figure class="dash__calls">
+      <div class="dash__mat dash__pan">
+        <ProductShot
+          src={cropCalls}
+          frame="tile"
+          alt="The client dashboard's calls and follow-up card: share of calls answered, calls received, missed, sent to voicemail and texts waiting for an answer, with demo data"
+          widths={[640, 960, 1280, 1928]}
+          sizes="(max-width: 860px) 900px, 1140px"
+        />
+      </div>
+      <figcaption>Calls answered and missed, and texts still waiting for a reply. Demo data.</figcaption>
     </figure>
   </section>
 
@@ -206,7 +218,18 @@ const method = [
   .proof__shot {
     margin: clamp(36px, 5vw, 72px) 0 0;
   }
+  .dash__calls {
+    margin: clamp(28px, 3.6vw, 48px) 0 0;
+  }
+  .dash__mat {
+    padding: clamp(18px, 3.6vw, 48px);
+    background: var(--sand);
+  }
+  .dash__mat :global(.shot) {
+    border: 1px solid var(--hairline);
+  }
   .proof__shot figcaption,
+  .dash__calls figcaption,
   .terms__shot figcaption {
     margin-top: 14px;
     font: 400 13px/1.6 var(--sans);
@@ -217,12 +240,14 @@ const method = [
      readable size and let it pan sideways instead. */
   @media (max-width: 700px) {
     .proof__pan,
+    .dash__pan,
     .terms__pan {
       overflow-x: auto;
       margin-right: calc(var(--gutter) * -1);
       -webkit-overflow-scrolling: touch;
     }
     .proof__pan :global(.shot),
+    .dash__pan :global(.shot),
     .terms__pan :global(.shot) {
       width: 940px;
     }

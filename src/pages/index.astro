@@ -39,16 +39,16 @@ const layers = [
     heading: 'Getting the right customers',
     body: 'Running Google and Meta so they find people who actually buy, instead of people who just fill out a form.',
     shot: cropCost,
-    alt: 'A table from the client dashboard showing the cost of a booking by paid channel over six months, with demo data',
-    caption: 'What a booking costs on each channel, month by month. Demo data.',
+    alt: "The client dashboard's breakdown of the month's revenue by source: Google Ads, Meta, referrals, source not recorded and unattributed, with demo data",
+    caption: "The month's revenue by source, with what can't be attributed kept separate. Demo data.",
     mat: 'sand',
   },
   {
     heading: 'Knowing your numbers',
     body: 'Getting spend, bookings, and payments into one place, so you can make calls on budget, pricing, and staffing based on what actually happened.',
     shot: cropChart,
-    alt: 'A chart from the client dashboard comparing monthly ad spend with what the customers from those ads went on to pay, with demo data',
-    caption: 'What you paid for ads next to what those customers paid you. Demo data.',
+    alt: "A chart from the client dashboard of return on ads month by month, the ad platforms' own figure beside the traced return, with demo data",
+    caption: 'Return on ads each month: what the platforms report, beside what can be traced. Demo data.',
     mat: 'pine',
     worksWith: true,
   },
@@ -56,7 +56,7 @@ const layers = [
     heading: 'Turning more leads into revenue',
     body: 'Follow-up, scheduling, financing, pricing and card fees, where a small fix often makes more difference than more ad spend.',
     shot: cropLeads,
-    alt: 'The leads board from the client dashboard, showing new and contacted leads and how long each has been waiting, with demo data',
+    alt: 'The leads board from the client dashboard, showing new, contacted and booked leads and how long each has been waiting, with demo data',
     caption: 'The leads board, with how long each lead has been waiting. Demo data.',
     mat: 'sand',
     bleed: true,
@@ -110,7 +110,7 @@ const funnel = [
           <ProductShot
             src={screenMonth}
             frame="window"
-            alt="The monthly view of the client dashboard: bookings, ad spend, revenue, return on ads, and where each booking came from, shown with demo data"
+            alt="The home view of the client dashboard: the month's revenue, how much of it marketing drove and from which source, new customers, jobs booked and ad spend, shown with demo data"
             widths={[640, 960, 1280, 1640]}
             sizes="(max-width: 700px) 0px, (max-width: 1240px) 72vw, 900px"
             loading="eager"
