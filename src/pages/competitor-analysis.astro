@@ -35,10 +35,11 @@ import SerpShare from '../components/analysis/SerpShare.astro';
 import GapDots from '../components/analysis/GapDots.astro';
 import SizedOptions from '../components/analysis/SizedOptions.astro';
 
-const CTA = 'Book a free intro call';
-
 /** The offer's name, in one place: every mention on the page uses it. */
 const OFFER = 'competitor analysis';
+const CTA = `Get the free ${OFFER}`;
+
+
 
 const service = [
   {
@@ -72,7 +73,7 @@ const reasons = [
 
 const steps = [
   { title: 'Book a call', body: 'Thirty minutes. Tell me about the business and the area you serve.' },
-  { title: 'I do the research', body: 'From public data only. You do not send me logins or give me access to anything.' },
+  { title: 'I do the research', body: "From public data only. You don't send me logins or give me access to anything." },
   { title: 'We go through it', body: 'I walk you through what I found. You keep it, whether or not we work together.' },
 ];
 
@@ -80,7 +81,7 @@ const steps = [
 
 <Base
   title={`Free ${OFFER} of your market | Project Pineapple`}
-  description="A free outside view of your market: your competitors, your visible gaps and sized options. Built from public data only, no logins needed. Book a free intro call."
+  description="See who's getting the calls you should be getting: your competitors, your gaps, and what each fix is worth. Built from public data, no logins needed."
   noindex
 >
   <Header variant="wordmark" />
@@ -101,26 +102,26 @@ const steps = [
     <div class="hero__text">
       <div class="eyebrow hero__eyebrow">Free {OFFER}</div>
       <h1>
-        <span data-v="default">Find out who's winning your customers, and why.</span>
-        <span data-v="dental">Find out who's winning your patients, and why.</span>
-        <span data-v="home-services">Find out who's winning your jobs, and why.</span>
+        <span data-v="default">See who's getting the calls you should be getting.</span>
+        <span data-v="dental">See which practices are getting the calls you should be getting.</span>
+        <span data-v="home-services">See who's getting the calls you should be getting.</span>
       </h1>
       <p class="lead hero__sub">
-        A free {OFFER} of your market: who shows up when people near you search, where you lose them, and what each
-        fix is likely worth. Built from public data only, so there are no logins to share and no access to
-        give<span data-v="dental">, and no patient information</span>.
+        A free look at your local market: who shows up when people near you search, where you're losing them, and
+        the first fixes worth making. It's built from public data, so there's nothing to log into or hand
+        over<span data-v="dental">, and no patient information</span>.
       </p>
       <div class="hero__cta">
         <CtaLink variant="button-lg" label={CTA} />
-        <span class="hero__micro">Free, no obligation. Thirty minutes.</span>
+        <span class="hero__micro">A thirty-minute call. You keep it, whether or not we work together.</span>
       </div>
       <dl class="hero__facts">
         <div>
           <dt>What I do</dt>
           <dd>
-            I run Google and Meta ads and tie the spend to the
+            I run Google and Meta ads myself, and every month you see which
             <span data-v="default">customers</span><span data-v="dental">patients</span><span data-v="home-services">jobs</span>
-            that actually paid, then help fix what happens after the click.
+            they brought in and what those paid.
           </dd>
         </div>
         <div>
@@ -170,7 +171,7 @@ const steps = [
     <div class="panel">
       <div class="panel__text">
         <span class="panel__num">03</span>
-        <h3 class="display-3">Sized options</h3>
+        <h3 class="display-3">What each fix is worth</h3>
         <p>
           The changes worth making first, each with a rough range of what it could be worth and how much work it
           is. So you can decide what's worth doing at all, with or without me.
@@ -205,10 +206,47 @@ const steps = [
     </div>
   </section>
 
+  <section class="why">
+    <div class="why__intro">
+      <div class="why__portrait">
+        <Portrait crop="feature" />
+      </div>
+      <div>
+        <div class="eyebrow">Why work with me</div>
+        <h2 class="display-2 why__h">You work with me, not a junior account manager.</h2>
+        <p class="why__name">Most owners I talk to have been burned by an agency. I'm Adam Malmborg, and I run every account myself, from Salt Lake City, for owners anywhere in the country.</p>
+      </div>
+    </div>
+    <ul class="why__list">
+      {
+        reasons.map((r) => (
+          <li>
+            <span class="diamond" aria-hidden="true" />
+            <div>
+              <h3 class="why__title">{r.heading}</h3>
+              <p>{r.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="notfor">
+      <div class="notfor__label">Who it isn't for</div>
+      <p>
+        Pure ecommerce, or businesses where most sales are quick and low-ticket. The ad platforms already see those sales,
+        so there is less for me to add.
+      </p>
+    </div>
+    <div class="why__cta">
+      <CtaLink variant="button-lg" label={CTA} />
+      <span class="why__micro">Start with the free {OFFER}. No obligation.</span>
+    </div>
+  </section>
+
   <section class="service">
     <header class="service__head">
-      <div class="eyebrow">If we work together</div>
-      <h2 class="display-2">What I do after the {OFFER}.</h2>
+      <div class="eyebrow">If you want help after that</div>
+      <h2 class="display-2">What I'd do about it.</h2>
       <p class="lead">
         The analysis shows where you're losing
         <span data-v="default">customers</span><span data-v="dental">patients</span><span data-v="home-services">jobs</span>.
@@ -244,43 +282,6 @@ const steps = [
           Every month: what you spent, what came back, and where each one came from. Demo data.
         </figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="why">
-    <div class="why__intro">
-      <div class="why__portrait">
-        <Portrait crop="feature" />
-      </div>
-      <div>
-        <div class="eyebrow">Why work with me</div>
-        <h2 class="display-2 why__h">You work with me, not a junior account manager.</h2>
-        <p class="why__name">Adam Malmborg, Project Pineapple. Salt Lake City, working with owners anywhere in the country.</p>
-      </div>
-    </div>
-    <ul class="why__list">
-      {
-        reasons.map((r) => (
-          <li>
-            <span class="diamond" aria-hidden="true" />
-            <div>
-              <h3 class="why__title">{r.heading}</h3>
-              <p>{r.body}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-    <div class="notfor">
-      <div class="notfor__label">Who it isn't for</div>
-      <p>
-        Pure ecommerce, or businesses where most sales are quick and low-ticket. The ad platforms already see those sales,
-        so there is less for me to add.
-      </p>
-    </div>
-    <div class="why__cta">
-      <CtaLink variant="button-lg" label={CTA} />
-      <span class="why__micro">Start with the free {OFFER}. No obligation.</span>
     </div>
   </section>
 
@@ -578,6 +579,7 @@ const steps = [
   }
   .why__name {
     font: 400 15px/1.6 var(--sans);
+    max-width: 56ch;
     color: var(--text-72);
   }
   .why__list {
