@@ -20,19 +20,12 @@ import cropChart from '../assets/product/crop-chart.webp';
 import cropLeads from '../assets/product/crop-leads.webp';
 import cropPlatforms from '../assets/product/crop-platforms.webp';
 import ClosingCta from '../components/ClosingCta.astro';
-import PineList from '../components/PineList.astro';
+import LostTrail from '../components/LostTrail.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import { CTA_MICROCOPY_HOME } from '../content/site';
 import { testimonials } from '../content/testimonials';
 
 const featured = testimonials[0];
-
-const problems = [
-  { heading: 'Leads that never became customers.', body: "The ad account climbs. The bank account doesn't." },
-  { heading: "Calls the platform can't see.", body: 'The phone is where the money is decided.' },
-  { heading: 'Budget going to the wrong people.', body: 'The platform is doing what it was told.' },
-  { heading: 'Cost per lead looks like progress.', body: 'It can fall while revenue falls with it.' },
-];
 
 const layers = [
   {
@@ -71,6 +64,17 @@ const funnel = [
   { label: 'Paid', value: 31 },
 ];
 
+
+const trail = {
+  systems: [
+    { system: 'Ad account', record: 'Click on an ad', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
+    { system: 'Phone system', record: 'Call, 4 minutes', knows: 'Knows a phone number, but not which ad.', when: 'Day 0' },
+    { system: 'Calendar', record: 'Appointment booked', knows: 'Knows a name, but not the ad.', when: 'Day 3' },
+    { system: 'Payments', record: '$4,200 paid', knows: 'Knows the amount, but not where it came from.', when: 'Week 4' },
+  ],
+  result: '$4,200 paid',
+  source: 'Google Ads',
+};
 ---
 
 <Base
@@ -143,6 +147,54 @@ const funnel = [
     )
   }
 
+  <section class="journey">
+    <div class="eyebrow journey__eyebrow">Why nobody knows where customers come from</div>
+    <h2 class="display-2 journey__h">Four systems each hold one piece, and nothing connects them.</h2>
+    <p class="lead journey__lead">
+      The click lives in the ad account, the call in the phone system and the booking in the calendar. By the time the money reaches the bank a few weeks later, nobody can say which ad that customer came from.
+    </p>
+    <div class="journey__fig">
+      <LostTrail {...trail} caption="An illustration, not client data." />
+    </div>
+  </section>
+
+  <section class="tworeports">
+    <header class="sechead">
+      <div>
+        <div class="eyebrow sechead__eyebrow">Same month, two reports</div>
+        <h2 class="display-2">The ad account sees the top. You live at the bottom.</h2>
+      </div>
+      <p class="lead sechead__lead">
+        Google and Meta count the lead. Everything after it happens on your phone, in your calendar and at your
+        register, where the platforms can't see unless someone connects it back.
+      </p>
+    </header>
+    <div class="tworeports__fig">
+      <LeakFunnel stages={funnel} spend={6000} paidNoun="paying customers" />
+    </div>
+    <div class="tworeports__product">
+      <div class="tworeports__product-text">
+        <h3 class="display-3">In the dashboard, both reports sit side by side.</h3>
+        <p class="body">
+          Every month, the platforms' own count sits next to what can actually be traced to a customer. Here Google and Meta claim 29 conversions and a 3.3x return, while the dashboard can tie 25 jobs and a 3.0x return to customers
+          who paid.
+        </p>
+      </div>
+      <figure class="tworeports__product-fig">
+        <div class="mat mat--sand tworeports__pan">
+          <ProductShot
+            src={cropPlatforms}
+            frame="tile"
+            alt="The client dashboard's table of what Google Ads and Meta report: spend, conversions, cost per conversion, the value they report and their return, beside the dashboard's own traced numbers, with demo data"
+            widths={[900, 1300, 1956]}
+            sizes="(max-width: 860px) 900px, (max-width: 1240px) 84vw, 1140px"
+          />
+        </div>
+        <figcaption>The platforms' own count, from the client dashboard. Demo data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="layers">
     <header class="sechead">
       <div>
@@ -182,48 +234,6 @@ const funnel = [
         ))
       }
     </ol>
-  </section>
-
-  <PineList heading="Why growth stalls even when the reports look good" items={problems}>
-    Google spends your money toward whatever it can count. If it can't count the sale, it counts something else and
-    calls that the result.
-  </PineList>
-
-  <section class="tworeports">
-    <header class="sechead">
-      <div>
-        <div class="eyebrow sechead__eyebrow">Same month, two reports</div>
-        <h2 class="display-2">The ad account sees the top. You live at the bottom.</h2>
-      </div>
-      <p class="lead sechead__lead">
-        Google and Meta count the lead. Everything after it happens on your phone, in your calendar and at your
-        register, where the platforms can't see unless someone connects it back.
-      </p>
-    </header>
-    <div class="tworeports__fig">
-      <LeakFunnel stages={funnel} spend={6000} paidNoun="paying customers" />
-    </div>
-    <div class="tworeports__product">
-      <div class="tworeports__product-text">
-        <h3 class="display-3">In the dashboard, both reports sit side by side.</h3>
-        <p class="body">
-          Every month, the platforms' own count sits next to what can actually be traced to a customer. Here Google and Meta claim 29 conversions and a 3.3x return, while the dashboard can tie 25 jobs and a 3.0x return to customers
-          who paid.
-        </p>
-      </div>
-      <figure class="tworeports__product-fig">
-        <div class="mat mat--sand tworeports__pan">
-          <ProductShot
-            src={cropPlatforms}
-            frame="tile"
-            alt="The client dashboard's table of what Google Ads and Meta report: spend, conversions, cost per conversion, the value they report and their return, beside the dashboard's own traced numbers, with demo data"
-            widths={[900, 1300, 1956]}
-            sizes="(max-width: 860px) 900px, (max-width: 1240px) 84vw, 1140px"
-          />
-        </div>
-        <figcaption>The platforms' own count, from the client dashboard. Demo data.</figcaption>
-      </figure>
-    </div>
   </section>
 
   <section id="proof" class="proof">
@@ -311,6 +321,25 @@ const funnel = [
 </Base>
 
 <style>
+  /* ---------- Sale journey ---------- */
+  .journey {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .journey__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .journey__h {
+    max-width: 20ch;
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+  .journey__lead {
+    max-width: 58ch;
+  }
+  .journey__fig {
+    margin-top: clamp(28px, 4vw, 56px);
+  }
+
   /* ---------- Hero ---------- */
   .hero {
     padding: var(--pad-hero) var(--gutter) clamp(40px, 5vw, 72px);

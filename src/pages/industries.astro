@@ -1,0 +1,276 @@
+---
+/**
+ * Industries. Four industries to read about (each card carries that page's
+ * illustrative funnel numbers), the kind of business I fit, the tools I
+ * connect to, and who it isn't for. /who-its-for forwards here.
+ */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WorksWith from '../components/WorksWith.astro';
+import { worksWith } from '../content/integrations';
+import { industries as industryData } from '../content/industries';
+import ClosingCta from '../components/ClosingCta.astro';
+
+const cards = [
+  { slug: 'home-services', name: 'Home services', text: 'Jobs booked, not calls logged.' },
+  { slug: 'dental', name: 'Dental practices', text: 'Patients who show up, not form fills.' },
+  { slug: 'legal', name: 'Law firms', text: 'Signed cases, not leads.' },
+  { slug: 'custom-retail', name: 'Custom and appointment retail', text: 'Paid orders, not bookings.' },
+].map((c) => {
+  const f = industryData[c.slug].funnel;
+  const first = f.stages[0];
+  const last = f.stages[f.stages.length - 1];
+  return { ...c, href: `/${c.slug}`, first, last, paidNoun: f.paidNoun };
+});
+---
+
+<Base
+  title="Industries | Project Pineapple"
+  description="Owner-run businesses where the sale takes longer than a click: home services, dental and medical practices, law firms and other local businesses."
+>
+  <Header variant="full" />
+
+  <section class="industries">
+    <div class="eyebrow industries__eyebrow">Industries</div>
+    <h1>Find your kind of business.</h1>
+    <p class="lead industries__lead">
+      I work with businesses where the sale happens on a call, at an appointment or in person, and the money arrives
+      days or weeks after the ad. Each page below shows where the trail goes cold in that kind of business and what I
+      do about it.
+    </p>
+    <ul class="industries__grid">
+      {
+        cards.map((c) => (
+          <li>
+            <a href={c.href} class="card">
+              <h2 class="display-3 card__name">{c.name}</h2>
+              <p class="card__text">{c.text}</p>
+              <div class="card__stat" aria-label={`${c.first.value} ${c.first.label.toLowerCase()} became ${c.last.value} ${c.paidNoun} in an illustrative month`}>
+                <span class="card__num">{c.first.value}</span>
+                <span class="card__lab">{c.first.label.toLowerCase()}</span>
+                <span class="card__bar" aria-hidden="true">
+                  <span style={`width:${Math.round((c.last.value / c.first.value) * 100)}%`} />
+                </span>
+                <span class="card__num card__num--paid">{c.last.value}</span>
+                <span class="card__lab">{c.paidNoun}</span>
+              </div>
+              <span class="textlink card__link">See where it breaks</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="industries__more">
+      The numbers on each card are an illustrative month, not client data. Not on the list? If the sale happens on a
+      call, at an appointment or in person, the same approach applies.
+    </p>
+  </section>
+
+  <section class="section--pine fit">
+    <div class="fit__head">
+      <div class="eyebrow">The common thread</div>
+      <h2 class="fit__h">Businesses where the sale takes longer than a click.</h2>
+    </div>
+    <div class="fit__text">
+      <p class="fit__p1">
+        Businesses that sell directly to consumers, where the sale happens on a phone call, in a showroom, or across a few weeks of consideration: home services and the trades, medical and dental
+        practices, med spas, law firms, custom retail, and other brick-and-mortar businesses.
+      </p>
+      <p class="fit__p2">
+        Long sales cycles are where I'm most useful. When weeks or months sit between the first ad and the money, most reporting loses track of what happened in between, and keeping track of that is most of my job.
+      </p>
+      <p class="fit__p2">
+        Ecommerce can fit too, when the purchase is a considered one. If most of your orders are quick and low-ticket,
+        the platform already sees the sale and there's less for me to add.
+      </p>
+      <p class="fit__p3">Based in Salt Lake City, working with clients anywhere in the country.</p>
+    </div>
+  </section>
+
+  <section class="tools">
+    <WorksWith items={worksWith.general} />
+    <div class="notfor">
+      <div class="notfor__label">Who it isn't for</div>
+      <p>
+        Pure ecommerce, or businesses where most sales are quick and low-ticket. The ad platforms already see those sales,
+        so there is less for me to add.
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta heading="Start with a free competitor analysis">
+    See who's getting the calls you should be getting, where you're losing them, and the first fixes worth making.
+    Thirty minutes, built from public data, and you keep it either way.
+    <a href="/competitor-analysis" class="textlink">See what's in it</a>
+  </ClosingCta>
+
+  <Footer />
+</Base>
+
+<style>
+  /* ---------- Page hero and who it's for, on pine ---------- */
+  .fit {
+    padding: var(--pad-hero) var(--gutter) var(--pad-major);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 5.6vw, 104px);
+    align-items: start;
+  }
+  .fit__head .eyebrow {
+    margin-bottom: clamp(18px, 2vw, 26px);
+  }
+  .fit__h {
+    margin: 0;
+    font: 400 clamp(37.6px, 4.6vw, 64.6px) / 1.02 var(--display);
+    letter-spacing: -0.024em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+  .fit__text {
+    display: grid;
+    gap: clamp(20px, 2.2vw, 28px);
+    padding-top: clamp(6px, 1vw, 14px);
+  }
+  .fit__p1 {
+    font: 400 clamp(19px, 1.9vw, 25px) / 1.48 var(--serif);
+    color: var(--cream);
+  }
+  .fit__p2 {
+    font: 400 17px/1.7 var(--sans);
+    color: var(--on-pine-2);
+    max-width: 58ch;
+  }
+  .fit__p3 {
+    padding-top: clamp(20px, 2.2vw, 28px);
+    border-top: 1px solid var(--hairline-on-pine);
+    font: 400 15px/1.7 var(--sans);
+    color: var(--on-pine-5);
+  }
+  @media (max-width: 760px) {
+    .fit {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- By industry: four link cards ---------- */
+  .industries {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .industries h1 {
+    margin: 0 0 clamp(16px, 2vw, 24px);
+    font: 400 clamp(37.6px, 4.6vw, 64.6px) / 1.02 var(--display);
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+  }
+  .industries__eyebrow {
+    margin-bottom: clamp(16px, 1.8vw, 22px);
+  }
+  .industries__lead {
+    max-width: 60ch;
+  }
+  .card__stat {
+    margin: 4px 0 18px;
+    display: grid;
+    grid-template-columns: auto auto minmax(40px, 1fr) auto auto;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .card__num {
+    font: 400 26px/1 var(--display);
+    color: var(--text-72);
+  }
+  .card__num--paid {
+    color: var(--pine);
+  }
+  .card__lab {
+    font: 400 12.5px/1.2 var(--sans);
+    color: var(--text-60);
+  }
+  .card__bar {
+    align-self: center;
+    height: 8px;
+    background: rgba(240, 180, 41, 0.3);
+  }
+  .card__bar span {
+    display: block;
+    height: 100%;
+    background: var(--pine);
+  }
+  .industries__grid {
+    list-style: none;
+    margin: clamp(32px, 4.4vw, 60px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vw, 32px);
+  }
+  .industries__grid li {
+    display: flex;
+  }
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--cream-2);
+    border: 1px solid var(--hairline);
+    border-top: 2px solid var(--pine);
+    color: inherit;
+    text-decoration: none;
+  }
+  .card:hover .card__link {
+    color: var(--clay);
+  }
+  .card__name {
+    margin: 0 0 14px;
+    font-size: clamp(26px, 2.6vw, 36px);
+  }
+  .card__text {
+    margin: 0 0 clamp(24px, 3vw, 40px);
+    font: 400 17px/1.6 var(--sans);
+    color: var(--text-82);
+    max-width: 30ch;
+  }
+  .card__link {
+    margin-top: auto;
+    align-self: flex-start;
+    font: 500 15px/1 var(--sans);
+  }
+  .industries__more {
+    margin: clamp(24px, 3vw, 36px) 0 0;
+    font: 400 17px/1.6 var(--sans);
+    color: var(--text-82);
+    max-width: 58ch;
+  }
+  @media (max-width: 860px) {
+    .industries__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Tools, and who it isn't for ---------- */
+  .tools {
+    padding: var(--pad-secondary) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .tools :global(.workswith) {
+    margin-top: 0;
+  }
+  .notfor {
+    margin-top: clamp(32px, 4vw, 48px);
+    padding: 16px 20px;
+    border-left: 2px solid var(--clay);
+    background: var(--cream-2);
+    max-width: 62ch;
+  }
+  .notfor__label {
+    font: 500 14px/1.4 var(--sans);
+    margin-bottom: 4px;
+  }
+  .notfor p {
+    font: 400 15px/1.6 var(--sans);
+    color: var(--text-75);
+  }
+</style>

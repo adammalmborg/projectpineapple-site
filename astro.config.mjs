@@ -13,7 +13,7 @@ export default defineConfig({
       // Left out: /thanks (post-booking confirmation), /competitor-analysis
       // (paid-search landing page) and /teardown (forwards to it). All three
       // are set to noindex.
-      filter: (page) => !['/thanks', '/competitor-analysis', '/teardown'].some((p) => page.endsWith(p)),
+      filter: (page) => !['/thanks', '/competitor-analysis', '/teardown', '/who-its-for'].some((p) => page.endsWith(p)),
     }),
   ],
 });
