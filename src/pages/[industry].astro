@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import CtaLink from '../components/CtaLink.astro';
 import PineList from '../components/PineList.astro';
 import Steps from '../components/Steps.astro';
+import LostTrail from '../components/LostTrail.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import OperatorBlock from '../components/OperatorBlock.astro';
 import ClosingCta from '../components/ClosingCta.astro';
@@ -42,6 +43,14 @@ const { industry } = Astro.props;
     </div>
   </section>
 
+  <section class="journey">
+    <div class="eyebrow journey__eyebrow">From the click to the money</div>
+    <h2 class="display-2 journey__h">Where the trail goes cold.</h2>
+    <div class="journey__fig">
+      <LostTrail {...industry.trail} caption="An illustration, not client data." />
+    </div>
+  </section>
+
   <PineList heading={industry.breaksHeading} items={industry.breaks} />
 
   <section class="tworeports">
@@ -63,7 +72,7 @@ const { industry } = Astro.props;
       <h2 class="display-2 monthly__h">One page that answers what the ads did.</h2>
       <p class="lead monthly__lead">
         What you spent, how many {industry.dashboardNoun} came in, what they have paid so far, and where each one came
-        from. Anything without a clear source is counted separately, never guessed into a channel. It works on your phone.
+        from. Anything without a clear source is counted separately, never guessed into a channel, and it all works on your phone.
       </p>
       <WorksWith items={industry.worksWith} />
     </div>
@@ -99,6 +108,19 @@ const { industry } = Astro.props;
 </Base>
 
 <style>
+  .journey {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .journey__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .journey__h {
+    max-width: 18ch;
+  }
+  .journey__fig {
+    margin-top: clamp(28px, 4vw, 56px);
+  }
   .tworeports {
     padding: var(--pad-major) var(--gutter);
     border-bottom: 1px solid var(--hairline);

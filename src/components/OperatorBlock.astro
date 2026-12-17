@@ -29,7 +29,7 @@ const { heading, background = 'cream2' } = Astro.props;
     padding: var(--gutter-inner) var(--gutter);
     border-bottom: 1px solid var(--hairline);
     display: grid;
-    grid-template-columns: 88px 1fr;
+    grid-template-columns: 88px minmax(0, 1fr);
     gap: 26px;
     align-items: center;
   }
@@ -54,5 +54,6 @@ const { heading, background = 'cream2' } = Astro.props;
   }
   .text :global(a) {
     color: var(--pine);
+    overflow-wrap: anywhere;
   }
 </style>

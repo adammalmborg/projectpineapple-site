@@ -1,0 +1,156 @@
+---
+/**
+ * Small made-up visual that sits above each "How it works" step. Same
+ * vocabulary as AssessmentSample: cream card, pine top border, small
+ * uppercase labels, clay/gold/pine chips. Illustrative only.
+ */
+interface Props {
+  step: 1 | 2 | 3;
+}
+const { step } = Astro.props;
+const days = ['Mon 10:00', 'Tue 10:30', 'Wed 1:00', 'Thu 9:30', 'Fri 2:00'];
+---
+
+<div class="sv" aria-hidden="true">
+  {
+    step === 1 && (
+      <>
+        <div class="sv__days">
+          {days.map((d) => (
+            <span class:list={['sv__day', { 'is-on': d === 'Tue 10:30' }]}>{d}</span>
+          ))}
+        </div>
+        <div class="sv__label sv__label--foot">30 min · Google Meet</div>
+      </>
+    )
+  }
+  {
+    step === 2 && (
+      <>
+        <div class="sv__label">Google Ads access</div>
+        <div class="sv__row">
+          <span>Access level</span>
+          <span class="sv__chip sv__chip--good">Read only</span>
+        </div>
+        <div class="sv__row">
+          <span>Can change campaigns</span>
+          <span class="sv__chip sv__chip--bad">No</span>
+        </div>
+      </>
+    )
+  }
+  {
+    step === 3 && (
+      <>
+        <div class="sv__label">Changes, in priority order</div>
+        <div class="sv__ranks">
+          {[92, 64, 42].map((w, i) => (
+            <div class:list={['sv__rank', { 'is-first': i === 0 }]}>
+              <span class="sv__n">{i + 1}</span>
+              <span class="sv__track">
+                <span class="sv__bar" style={`width:${w}%`} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .sv {
+    background: var(--cream);
+    color: var(--pine);
+    border-top: 3px solid var(--pine);
+    padding: 14px 16px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: clamp(16px, 1.8vw, 22px);
+    min-width: 0;
+  }
+  @media (max-width: 760px) {
+    .sv {
+      height: auto;
+      min-height: 132px;
+    }
+  }
+  .sv__label {
+    font: 500 11px/1.4 var(--sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-60);
+  }
+  .sv__label--foot {
+    margin-top: 2px;
+  }
+  .sv__days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sv__day {
+    font: 500 12px/1 var(--sans);
+    padding: 7px 8px;
+    border: 1px solid var(--hairline-strong);
+    color: var(--text-82);
+    white-space: nowrap;
+  }
+  .sv__day.is-on {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--pine);
+  }
+  .sv__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--hairline);
+    font: 400 14px/1.3 var(--sans);
+    color: var(--text-82);
+  }
+  .sv__chip {
+    font: 500 12px/1 var(--sans);
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  .sv__chip--bad {
+    background: rgba(193, 97, 60, 0.14);
+    color: var(--clay);
+  }
+  .sv__chip--good {
+    background: var(--pine);
+    color: var(--cream);
+  }
+  .sv__ranks {
+    display: grid;
+    gap: 9px;
+  }
+  .sv__rank {
+    display: grid;
+    grid-template-columns: 1.4em minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .sv__n {
+    font: 400 20px/1 var(--display);
+    color: var(--clay);
+  }
+  .sv__track {
+    height: 10px;
+    background: var(--cream-2);
+  }
+  .sv__bar {
+    display: block;
+    height: 100%;
+    background: var(--pine);
+  }
+  .is-first .sv__bar {
+    background: var(--gold);
+  }
+</style>

@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import MethodList from '../components/MethodList.astro';
 import Portrait from '../components/Portrait.astro';
 import CalEmbed from '../components/CalEmbed.astro';
 import AssessmentSample from '../components/AssessmentSample.astro';
+import StepVisual from '../components/assessment/StepVisual.astro';
+import GetCard from '../components/assessment/GetCard.astro';
 
 const gets = [
   "What the account counts as a conversion, and whether each one is a sale.",
@@ -15,16 +16,16 @@ const gets = [
 ];
 
 const steps = [
-  'Pick a time below. The call is thirty minutes on Google Meet.',
+  'Pick a time below for a thirty-minute call on Google Meet.',
   'Send read-only access to your Google Ads account, and a rough idea of what a new customer is worth to you. I go through it before we talk.',
   "We go through what I found: what the account counts as a sale, what it can't see, and the two or three changes worth making first.",
 ];
 
 const faqs = [
-  { q: 'Is this a sales call?', a: "No. I walk you through what I found. If you want help fixing it, we can talk about that after and I'll send a written scope. If not, you keep everything and can hand it to whoever runs your ads now." },
-  { q: 'Do I have to give you access?', a: "Read-only access to Google Ads. It can't change anything, and you can remove it whenever you like. It's what lets me look before the call, so the thirty minutes go to what I found and not to me seeing the account for the first time." },
+  { q: 'Is this a sales call?', a: "No, it's me walking you through what I found. If you want help fixing it we can talk about that afterwards, and I'll send a written scope. If not, you keep everything and can hand it to whoever runs your ads now." },
+  { q: 'Do I have to give you access?', a: "Only read-only access to Google Ads, which can't change anything and which you can remove whenever you like. It's what lets me look before the call, so the thirty minutes go to what I found and not to me seeing the account for the first time." },
   { q: 'What do I need to have ready?', a: "A rough idea of what a new customer is worth to you. If you don't know, that's fine, and it's usually the first thing worth figuring out." },
-  { q: "What if the ads aren't the problem?", a: "That's fine too. A lot of the time it's numbers that don't match across systems, leads that don't get followed up, or fees eating into margin. Those are worth thirty minutes as well." },
+  { q: "What if the ads aren't the problem?", a: "That's fine too. A lot of the time it's numbers that don't match across systems, leads that don't get followed up, or fees eating into margin, and those are worth thirty minutes as well." },
   { q: 'What does it cost?', a: "Nothing. It's free, and there's no obligation to work with me afterward." },
   { q: 'Who is this for?', a: 'Owner-led businesses where the sale happens on a call, in a showroom, or across a few weeks of consideration. The account review is most useful with a few months of ad spend behind it.' },
 ];
@@ -46,7 +47,7 @@ const faqs = [
       </p>
       <div class="hero__cta">
         <a href="#book" class="btn btn--lg">Book the free assessment</a>
-        <span class="hero__micro">Read-only access to your account. Nothing in it changes.</span>
+        <span class="hero__micro">Read-only access to your account, so nothing in it changes.</span>
       </div>
     </div>
     <div class="hero__fig"><AssessmentSample /></div>
@@ -58,6 +59,7 @@ const faqs = [
       {
         steps.map((s, i) => (
           <li>
+            <StepVisual step={(i + 1) as 1 | 2 | 3} />
             <span class="how__num" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
@@ -69,10 +71,11 @@ const faqs = [
   </section>
 
   <section class="gets">
+    <h2 class="display-2 gets__h">What you'll get</h2>
     <div class="gets__grid">
-      <h2 class="display-2 gets__h">What you'll get</h2>
-      <MethodList items={gets} />
+      {gets.map((g, i) => <GetCard n={(i + 1) as 1 | 2 | 3 | 4} title={g} />)}
     </div>
+    <p class="gets__cap">Illustrations with made-up numbers. Yours come from your own account.</p>
   </section>
 
   <section class="faq">
@@ -93,7 +96,7 @@ const faqs = [
     <div class="book__grid">
       <div class="book__side">
         <h2 class="display-2 book__h">Pick a time</h2>
-        <p class="body">Thirty minutes on Google Meet. You'll get a calendar invite right away.</p>
+        <p class="body">Thirty minutes on Google Meet, and you'll get a calendar invite right away.</p>
         <div class="book__who">
           <div class="book__portrait"><Portrait crop="circle" size={88} /></div>
           <p>You'll be talking with me, Adam Malmborg.</p>
@@ -151,29 +154,28 @@ const faqs = [
   }
 
   .how {
-    padding: var(--pad-major) var(--gutter);
+    padding: var(--pad-secondary) var(--gutter);
   }
   .how__list {
     list-style: none;
-    margin: clamp(32px, 4.4vw, 64px) 0 0;
+    margin: clamp(24px, 3vw, 40px) 0 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(24px, 3vw, 48px);
   }
   .how__list li {
-    border-top: 1px solid var(--hairline-on-pine);
-    padding-top: clamp(16px, 1.8vw, 24px);
+    min-width: 0;
   }
   .how__num {
     display: block;
-    font: 400 clamp(44px, 5vw, 72px) / 0.9 var(--display);
+    font: 400 clamp(36px, 4vw, 52px) / 0.9 var(--display);
     letter-spacing: -0.03em;
     color: var(--gold);
-    margin-bottom: clamp(14px, 1.8vw, 24px);
+    margin-bottom: clamp(10px, 1.2vw, 16px);
   }
   .how__list p {
-    font: 400 clamp(17px, 1.5vw, 19px) / 1.55 var(--sans);
+    font: 400 clamp(16px, 1.4vw, 18px) / 1.5 var(--sans);
     color: var(--on-pine);
     max-width: 36ch;
   }
@@ -184,26 +186,30 @@ const faqs = [
   }
 
   .gets {
-    padding: var(--pad-major) var(--gutter);
+    padding: var(--pad-secondary) var(--gutter);
     border-bottom: 1px solid var(--hairline);
   }
   .gets__grid {
+    margin-top: clamp(24px, 3vw, 40px);
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: clamp(28px, 5vw, 88px);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+    background: var(--sand);
+    padding: clamp(12px, 1.8vw, 24px);
   }
-  .gets__h {
-    max-width: 10ch;
+  .gets__cap {
+    margin: 14px 0 0;
+    font: 400 12.5px/1.5 var(--sans);
+    color: var(--text-60);
   }
-  @media (max-width: 900px) {
+  @media (max-width: 760px) {
     .gets__grid {
       grid-template-columns: 1fr;
     }
   }
 
   .faq {
-    padding: var(--pad-major) var(--gutter);
+    padding: var(--pad-secondary) var(--gutter);
     background: var(--cream-2);
     border-bottom: 1px solid var(--hairline);
   }
@@ -212,26 +218,31 @@ const faqs = [
     text-wrap: balance;
   }
   .faq__grid {
-    margin: clamp(32px, 4.4vw, 64px) 0 0;
+    margin: clamp(20px, 2.6vw, 36px) 0 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 clamp(28px, 5vw, 88px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(24px, 3vw, 48px);
   }
   .faq__item {
     border-top: 1px solid var(--hairline);
-    padding: clamp(20px, 2.4vw, 30px) 0 clamp(24px, 2.8vw, 36px);
+    padding: clamp(14px, 1.6vw, 20px) 0 clamp(16px, 1.8vw, 24px);
   }
   .faq__item dt {
-    margin: 0 0 10px;
-    font: 400 clamp(21px, 2vw, 27px) / 1.2 var(--display);
+    margin: 0 0 6px;
+    font: 400 clamp(19px, 1.7vw, 22px) / 1.2 var(--display);
   }
   .faq__item dd {
     margin: 0;
-    font: 400 16.5px/1.6 var(--sans);
+    font: 400 15.5px/1.55 var(--sans);
     color: var(--text-82);
     max-width: 52ch;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 1099px) {
+    .faq__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 759px) {
     .faq__grid {
       grid-template-columns: 1fr;
     }

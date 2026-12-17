@@ -205,6 +205,9 @@ const steps = [
     </ol>
     <div class="how__cta">
       <CtaLink variant="on-pine" label={CTA} />
+      <p class="how__extra">
+        Already running Google Ads? Send read-only access and I'll look at the account too. It's optional.
+      </p>
     </div>
   </section>
 
@@ -486,6 +489,17 @@ const steps = [
   .how__title {
     margin: 0 0 8px;
     font: 400 clamp(22px, 2.2vw, 28px) / 1.15 var(--display);
+  }
+  .how__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
+  .how__extra {
+    font: 400 14.5px/1.5 var(--sans);
+    color: var(--on-pine);
+    max-width: 44ch;
   }
   .how__list p {
     font: 400 16.5px/1.6 var(--sans);
