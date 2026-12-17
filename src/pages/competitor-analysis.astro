@@ -45,8 +45,8 @@ const OFFER = 'competitive analysis';
  *  script at the foot of the page adds the visitor's campaign tags and click
  *  ids to this address when the link is clicked. */
 const SCORECARD_URL = 'https://app.projectpineapple.com/scorecard';
-const SCORECARD_LABEL = 'See my scorecard';
-const CALL_LABEL = 'Or book the full analysis call';
+const SCORECARD_LABEL = 'See my competitive analysis';
+const CALL_LABEL = 'Or book a call to go through it';
 
 
 
@@ -81,7 +81,7 @@ const reasons = [
 ];
 
 const steps = [
-  { title: 'Run your scorecard', body: 'It takes about a minute and shows your Google listing against the top three near you.' },
+  { title: 'Run your analysis', body: 'It takes about a minute and shows your Google listing against the top three near you.' },
   { title: 'Book the call', body: "Thirty minutes. I research the rest from public data, so you don't send me logins or access to anything." },
   { title: 'We go through it', body: 'I walk you through what I found. You keep it, whether or not we work together.' },
 ];
@@ -129,7 +129,7 @@ const steps = [
         <span data-v="home-services">See who's getting the calls you should be getting.</span>
       </h1>
       <p class="lead hero__sub">
-        Start with your free scorecard. In about a minute you'll see your Google listing against the top three near
+        It takes about a minute. You'll see your Google listing against the top three near
         you, what people in your town search for, and where you rank across your area. It's built from public data,
         so there's nothing to log into or hand over<span data-v="dental">, and no patient information</span>.
       </p>
@@ -165,7 +165,7 @@ const steps = [
       <div class="eyebrow">Inside the {OFFER}</div>
       <h2 class="display-2">Three things you'll see about your market.</h2>
       <p class="lead inside__lead">
-        The scorecard shows the public numbers in a minute. The full analysis, on a thirty-minute call, adds who's
+        You see the public numbers in about a minute. On a thirty-minute call I add who's
         running ads, how the first screen splits between you and your competitors, and what each fix is worth to you.
       </p>
     </header>
@@ -184,7 +184,7 @@ const steps = [
 
     <div class="panel panel--flip">
       <div class="panel__text">
-        <span class="panel__num">02 <span class="panel__where">Starts in the scorecard</span></span>
+        <span class="panel__num">02 <span class="panel__where">Starts right away</span></span>
         <h3 class="display-3">Your gaps</h3>
         <p>
           You against the top three on what a stranger can see: reviews, ratings, how fast your site loads on a
@@ -313,7 +313,7 @@ const steps = [
   </section>
 
   <section id="book" class="book">
-    <h2 class="display-2 book__h">Book the full analysis call</h2>
+    <h2 class="display-2 book__h">Book the call</h2>
     <p class="lead book__sub">Pick a time below. Thirty minutes, free, and you keep the {OFFER} either way.</p>
     <CalEmbed />
   </section>
