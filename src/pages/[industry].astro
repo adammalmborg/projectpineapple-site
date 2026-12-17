@@ -13,6 +13,7 @@ import Steps from '../components/Steps.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import OperatorBlock from '../components/OperatorBlock.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import WorksWith from '../components/WorksWith.astro';
 import ProductShot from '../components/ProductShot.astro';
 import dashboardMobile from '../assets/product/dashboard-mobile.webp';
 import { industries } from '../content/industries';
@@ -64,6 +65,7 @@ const { industry } = Astro.props;
         What you spent, how many {industry.dashboardNoun} came in, what they have paid so far, and where each one came
         from. Anything without a clear source is counted separately, never guessed into a channel. It works on your phone.
       </p>
+      <WorksWith items={industry.worksWith} />
     </div>
     <figure class="monthly__shot">
       <ProductShot
