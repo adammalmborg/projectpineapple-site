@@ -2,7 +2,7 @@
 /**
  * Industries. Four industries to read about (each card carries that page's
  * illustrative funnel numbers), the kind of business I fit, the tools I
- * connect to, and who it isn't for. /who-its-for forwards here.
+ * connect to. /who-its-for forwards here.
  */
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -81,8 +81,7 @@ const cards = [
         Long sales cycles are where I'm most useful. When weeks or months sit between the first ad and the money, most reporting loses track of what happened in between, and keeping track of that is most of my job.
       </p>
       <p class="fit__p2">
-        Ecommerce can fit too, when the purchase is a considered one. If most of your orders are quick and low-ticket,
-        the platform already sees the sale and there's less for me to add.
+        Ecommerce can fit too, especially when the purchase is a considered one.
       </p>
       <p class="fit__p3">Based in Salt Lake City, working with clients anywhere in the country.</p>
     </div>
@@ -90,16 +89,9 @@ const cards = [
 
   <section class="tools">
     <WorksWith items={worksWith.general} />
-    <div class="notfor">
-      <div class="notfor__label">Who it isn't for</div>
-      <p>
-        Pure ecommerce, or businesses where most sales are quick and low-ticket. The ad platforms already see those sales,
-        so there is less for me to add.
-      </p>
-    </div>
   </section>
 
-  <ClosingCta heading="Start with a free competitor analysis">
+  <ClosingCta heading="Start with a free competitive analysis">
     See who's getting the calls you should be getting, where you're losing them, and the first fixes worth making.
     Thirty minutes, built from public data, and you keep it either way.
     <a href="/competitor-analysis" class="textlink">See what's in it</a>
@@ -250,27 +242,12 @@ const cards = [
     }
   }
 
-  /* ---------- Tools, and who it isn't for ---------- */
+  /* ---------- Tools ---------- */
   .tools {
     padding: var(--pad-secondary) var(--gutter);
     border-bottom: 1px solid var(--hairline);
   }
   .tools :global(.workswith) {
     margin-top: 0;
-  }
-  .notfor {
-    margin-top: clamp(32px, 4vw, 48px);
-    padding: 16px 20px;
-    border-left: 2px solid var(--clay);
-    background: var(--cream-2);
-    max-width: 62ch;
-  }
-  .notfor__label {
-    font: 500 14px/1.4 var(--sans);
-    margin-bottom: 4px;
-  }
-  .notfor p {
-    font: 400 15px/1.6 var(--sans);
-    color: var(--text-75);
   }
 </style>

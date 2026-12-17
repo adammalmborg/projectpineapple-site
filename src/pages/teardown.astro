@@ -1,7 +1,7 @@
 ---
 /**
  * /teardown: the address the first search ads used, before the offer was
- * named "competitor analysis". Forwards to /competitor-analysis and keeps the
+ * named "competitive analysis". Forwards to /competitor-analysis and keeps the
  * whole query string (utm values, gclid) and any fragment, so the campaign
  * still reaches the booking.
  *
@@ -26,9 +26,9 @@ const target = '/competitor-analysis';
     <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
     <link rel="canonical" href={new URL(target, Astro.site)} />
-    <title>Free competitor analysis | Project Pineapple</title>
+    <title>Free competitive analysis | Project Pineapple</title>
   </head>
   <body>
-    <p><a href={target}>Continue to the free competitor analysis</a></p>
+    <p><a href={target}>Continue to the free competitive analysis</a></p>
   </body>
 </html>

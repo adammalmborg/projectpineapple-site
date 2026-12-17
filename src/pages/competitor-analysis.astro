@@ -1,7 +1,7 @@
 ---
 /**
  * /competitor-analysis: the landing page for the Google Search campaign
- * ("Free Competitor Analysis"). /teardown, the address the first ads used,
+ * ("Free Competitive Analysis"). /teardown, the address the first ads used,
  * forwards here with its query string (src/pages/teardown.astro).
  *
  * It is also the site's one free offer, linked from the menu. A visitor from
@@ -40,7 +40,7 @@ import GapDots from '../components/analysis/GapDots.astro';
 import SizedOptions from '../components/analysis/SizedOptions.astro';
 
 /** The offer's name, in one place: every mention on the page uses it. */
-const OFFER = 'competitor analysis';
+const OFFER = 'competitive analysis';
 const CTA = `Get the free ${OFFER}`;
 
 
@@ -250,13 +250,6 @@ const steps = [
         ))
       }
     </ul>
-    <div class="notfor">
-      <div class="notfor__label">Who it isn't for</div>
-      <p>
-        Pure ecommerce, or businesses where most sales are quick and low-ticket. The ad platforms already see those sales,
-        so there is less for me to add.
-      </p>
-    </div>
     <div class="why__cta">
       <CtaLink variant="button-lg" label={CTA} />
       <span class="why__micro">Start with the free {OFFER}. No obligation.</span>
@@ -652,21 +645,6 @@ const steps = [
   .why__list p {
     font: 400 15.5px/1.6 var(--sans);
     color: var(--text-82);
-  }
-  .notfor {
-    margin-top: clamp(32px, 4vw, 48px);
-    padding: 16px 20px;
-    border-left: 2px solid var(--clay);
-    background: var(--cream-2);
-    max-width: 62ch;
-  }
-  .notfor__label {
-    font: 500 14px/1.4 var(--sans);
-    margin-bottom: 4px;
-  }
-  .notfor p {
-    font: 400 15px/1.6 var(--sans);
-    color: var(--text-75);
   }
   .why__cta {
     margin-top: clamp(28px, 3.4vw, 44px);
