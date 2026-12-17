@@ -2,9 +2,10 @@
 /**
  * The site's one call to action, in every place it appears.
  *
- * Renders an anchor that Cal.com binds by delegation (data-cal-link) to open
- * the booking modal. The href points at /assessment as the no-JS fallback,
- * which is also where the inline embed lives.
+ * Renders an anchor carrying data-booking. Base.astro's click handler opens
+ * the Cal.com booking modal for it once Cal.com's script has loaded, and
+ * cancels the link. If the script is blocked or still loading, the link is
+ * followed to /assessment#book, where the inline calendar is.
  *
  * `variant`:
  *   button     solid pine button (default)
@@ -13,7 +14,7 @@
  *   on-pine    large cream button for pine bands
  *   text       hairline-underlined text link (mobile menu)
  */
-import { CAL_CONFIG, CAL_LINK, CAL_NAMESPACE, CTA_LABEL } from '../content/site';
+import { CAL_CONFIG, CAL_LINK, CTA_LABEL } from '../content/site';
 
 interface Props {
   variant?: 'button' | 'button-lg' | 'button-sm' | 'on-pine' | 'text';
@@ -36,10 +37,9 @@ const cls = `${base} ${className}`;
 ---
 
 <a
-  href="/assessment"
+  href="/assessment#book"
   class={cls.trim()}
-  data-cal-link={CAL_LINK}
-  data-cal-namespace={CAL_NAMESPACE}
+  data-booking={CAL_LINK}
   data-cal-config={JSON.stringify(CAL_CONFIG)}
 >
   {label}

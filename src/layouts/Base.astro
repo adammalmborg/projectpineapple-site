@@ -4,7 +4,7 @@
  *
  * Responsibilities: fonts (self-hosted via fontsource), global styles, SEO
  * metadata, canonical and Open Graph tags, and the Cal.com loader so that
- * every element carrying data-cal-link opens the booking modal.
+ * every element carrying data-booking opens the booking modal.
  */
 import '@fontsource/libre-caslon-display/latin-400.css';
 import '@fontsource/libre-caslon-text/latin-400.css';
@@ -83,8 +83,8 @@ const ogImage = new URL('/og.png', Astro.site);
       )
     }
 
-    <!-- Cal.com embed loader. Binds every [data-cal-link] on the page by
-         delegation and exposes Cal.ns[namespace] for the inline embed. -->
+    <!-- Cal.com embed loader. Exposes Cal.ns[namespace] for the modal and the
+         inline embed, and sets window.__calReady once embed.js has loaded. -->
     <script is:inline define:vars={{ ns: CAL_NAMESPACE }}>
       (function (C, A, L) {
         let p = function (a, ar) {
@@ -99,7 +99,12 @@ const ogImage = new URL('/og.png', Astro.site);
             if (!cal.loaded) {
               cal.ns = {};
               cal.q = cal.q || [];
-              d.head.appendChild(d.createElement('script')).src = A;
+              let s = d.createElement('script');
+              s.src = A;
+              s.onload = function () {
+                C.__calReady = true;
+              };
+              d.head.appendChild(s);
               cal.loaded = true;
             }
             if (ar[0] === L) {
@@ -167,20 +172,22 @@ const ogImage = new URL('/og.png', Astro.site);
         });
         return out;
       };
-      // CTA clicks. Every booking link carries data-cal-link; record which one
-      // was clicked and where on the page it sits, before the modal opens, and
-      // hand the stored source to the modal (Cal.com reads data-cal-config at
-      // click time and prefills a booking question whose identifier matches).
+      // CTA clicks. Every booking link carries data-booking. Record which one
+      // was clicked and where it sits, then open the Cal.com modal with the
+      // stored source in its config (Cal.com prefills a booking question whose
+      // identifier matches) and cancel the link. Until embed.js has loaded, or
+      // if it is blocked, the link is followed to /assessment#book and its
+      // inline calendar. Cmd/ctrl/shift/middle clicks are left alone.
       document.addEventListener(
         'click',
         function (ev) {
-          var a = ev.target && ev.target.closest && ev.target.closest('a[data-cal-link]');
+          var a = ev.target && ev.target.closest && ev.target.closest('a[data-booking]');
           if (!a) return;
+          var cfg = {};
           try {
-            var cfg = JSON.parse(a.getAttribute('data-cal-config') || '{}') || {};
+            cfg = JSON.parse(a.getAttribute('data-cal-config') || '{}') || {};
             var src = window.__bookingSource();
             for (var k in src) cfg[k] = src[k];
-            a.setAttribute('data-cal-config', JSON.stringify(cfg));
           } catch (e) {}
           var section = a.closest('section, header, footer');
           window.dataLayer = window.dataLayer || [];
@@ -190,6 +197,11 @@ const ogImage = new URL('/og.png', Astro.site);
             cta_location: section ? (section.id || section.className || section.tagName.toLowerCase()) : 'unknown',
             page_path: location.pathname,
           });
+          var plain = !(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0);
+          if (window.__calReady && plain) {
+            ev.preventDefault();
+            Cal.ns[ns]('modal', { calLink: a.getAttribute('data-booking'), config: cfg });
+          }
         },
         true
       );
