@@ -51,9 +51,12 @@ import { CAL_LINK, CAL_NAMESPACE } from '../content/site';
 </script>
 
 <style>
+  /* No overflow here: Cal.com sizes its iframe to its content, and a
+     scrollbar inside this box made the calendar narrower, which made it
+     re-lay itself out and resize again, in a loop that showed as the
+     calendar vibrating. */
   .cal {
     width: 100%;
     min-height: 620px;
-    overflow: auto;
   }
 </style>

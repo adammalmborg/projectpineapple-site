@@ -242,11 +242,20 @@ const faqs = [
     background: var(--sand);
     border-bottom: 1px solid var(--hairline);
   }
+  /* The calendar gets the full width: in a narrower column Cal.com's own
+     layout sat near a breakpoint and kept resizing. The intro sits above it
+     as a row. */
   .book__grid {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: clamp(28px, 4vw, 72px);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 40px);
+  }
+  .book__side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px clamp(28px, 4vw, 72px);
   }
   .book__h {
     margin-bottom: clamp(14px, 1.6vw, 20px);
@@ -255,7 +264,7 @@ const faqs = [
     max-width: 34ch;
   }
   .book__who {
-    margin-top: clamp(24px, 3vw, 40px);
+    margin-top: 0;
     display: flex;
     align-items: center;
     gap: 18px;
