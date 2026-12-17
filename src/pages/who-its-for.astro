@@ -8,18 +8,29 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WorksWith from '../components/WorksWith.astro';
 import { worksWith } from '../content/integrations';
+import SaleJourney from '../components/SaleJourney.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 
 const industries = [
+  { name: 'Home services', href: '/home-services', text: 'Jobs booked, not calls logged.' },
   { name: 'Dental practices', href: '/dental', text: 'Patients who show up, not form fills.' },
   { name: 'Law firms', href: '/legal', text: 'Signed cases, not leads.' },
-  {
-    name: 'Home services',
-    href: '/competitor-analysis?utm_content=home-services',
-    text: 'Jobs booked, not calls logged.',
-  },
+  { name: 'Custom and appointment retail', href: '/custom-retail', text: 'Paid orders, not bookings.' },
 ];
----
+
+const journey = {
+  steps: [
+    { label: 'Ad click', when: 'Day 0', seen: true },
+    { label: 'Call, form or booking', when: 'Day 0', seen: true },
+    { label: 'Quote, visit or consult', when: 'Day 2 to 7' },
+    { label: 'Decision', when: 'Week 1 to 4' },
+    { label: 'Paid', when: 'Week 2 to month 3' },
+  ],
+  breaks: [
+    { after: 1, text: "The phone and the calendar don't report back to the ad account." },
+    { after: 3, text: 'The payment sits in another system, weeks after the ad platform stopped looking.' },
+  ],
+};---
 
 <Base
   title="Who it's for | Project Pineapple"
@@ -50,6 +61,18 @@ const industries = [
     </div>
   </section>
 
+  <section class="journey">
+    <div class="eyebrow journey__eyebrow">Why longer sales break the reporting</div>
+    <h2 class="display-2 journey__h">The ad platform sees the first hour. The sale takes weeks.</h2>
+    <p class="lead journey__lead">
+      An ad platform sees the click and, at best, the form or the call. The sale happens days or weeks later, somewhere
+      else, and nothing connects the two unless someone builds it.
+    </p>
+    <div class="journey__fig">
+      <SaleJourney steps={journey.steps} breaks={journey.breaks} caption="A typical path, not client data." />
+    </div>
+  </section>
+
   <section class="industries">
     <h2 class="display-2">By industry</h2>
     <ul class="industries__grid">
@@ -65,6 +88,9 @@ const industries = [
         ))
       }
     </ul>
+    <p class="industries__more">
+      Not on the list? If the sale happens on a call, at an appointment or in person, the same approach applies.
+    </p>
   </section>
 
   <section class="tools">
@@ -132,7 +158,26 @@ const industries = [
     }
   }
 
-  /* ---------- By industry: three link cards ---------- */
+  /* ---------- Sale journey ---------- */
+  .journey {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .journey__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .journey__h {
+    max-width: 20ch;
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+  .journey__lead {
+    max-width: 58ch;
+  }
+  .journey__fig {
+    margin-top: clamp(28px, 4vw, 56px);
+  }
+
+  /* ---------- By industry: four link cards ---------- */
   .industries {
     padding: var(--pad-major) var(--gutter);
     border-bottom: 1px solid var(--hairline);
@@ -142,7 +187,7 @@ const industries = [
     margin: clamp(32px, 4.4vw, 60px) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(16px, 2.2vw, 32px);
   }
   .industries__grid li {
@@ -176,6 +221,12 @@ const industries = [
     margin-top: auto;
     align-self: flex-start;
     font: 500 15px/1 var(--sans);
+  }
+  .industries__more {
+    margin: clamp(24px, 3vw, 36px) 0 0;
+    font: 400 17px/1.6 var(--sans);
+    color: var(--text-82);
+    max-width: 58ch;
   }
   @media (max-width: 860px) {
     .industries__grid {

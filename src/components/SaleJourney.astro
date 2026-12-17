@@ -1,0 +1,258 @@
+---
+/**
+ * "Sale journey": the path from the ad click to the money, with when each step
+ * happens, which steps the ad platform can see, and where the trail breaks.
+ * Same vocabulary as LeakFunnel: gold is what the platform sees, muted pine is
+ * what it never sees, solid pine is the paid step, clay marks a break.
+ *
+ * Horizontal on desktop, vertical on phones. Always an illustrative path, never
+ * client data; pass a caption that says so.
+ */
+interface Step {
+  label: string;
+  when: string;
+  seen?: boolean;
+}
+interface Break {
+  /** 0-based index of the step the break follows. */
+  after: number;
+  text: string;
+}
+interface Props {
+  steps: Step[];
+  breaks: Break[];
+  caption?: string;
+}
+
+const { steps, breaks, caption } = Astro.props;
+const breakAfter = (i: number) => breaks.find((b) => b.after === i);
+---
+
+<figure class="sj" style={`--n:${steps.length}`}>
+  <div class="sj__mat">
+    <div class="sj__card">
+      <ol class="sj__steps" aria-label="From the ad click to the money">
+        {
+          steps.map((s, i) => {
+            const brk = breakAfter(i);
+            const next = steps[i + 1];
+            return (
+              <li
+                class:list={[
+                  'sj__step',
+                  {
+                    'is-seen': s.seen,
+                    'is-last': i === steps.length - 1,
+                    'is-solid': !!(s.seen && next?.seen),
+                    'has-break': !!brk,
+                  },
+                ]}
+              >
+                <span class="sj__marker" aria-hidden="true" />
+                {i < steps.length - 1 && (
+                  <span class="sj__conn" aria-hidden="true">
+                    {brk && <span class="sj__x" />}
+                  </span>
+                )}
+                <span class="sj__label">{s.label}</span>
+                <span class="sj__when">{s.when}</span>
+                {brk && <p class="sj__note">{brk.text}</p>}
+              </li>
+            );
+          })
+        }
+      </ol>
+      <div class="sj__legend" aria-hidden="true">
+        <span class="sj__key sj__key--seen">What the ad platform sees</span>
+        <span class="sj__key sj__key--unseen">What it never sees</span>
+        <span class="sj__key sj__key--break">Where the trail breaks</span>
+      </div>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .sj {
+    margin: 0;
+  }
+  .sj__mat {
+    background: var(--sand);
+    padding: clamp(14px, 2vw, 24px);
+  }
+  .sj__card {
+    background: var(--cream);
+    border-top: 3px solid var(--pine);
+    padding: clamp(18px, 2.6vw, 34px);
+    display: grid;
+    gap: clamp(22px, 3vw, 34px);
+  }
+  .sj__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+  .sj__step {
+    position: relative;
+    min-width: 0;
+    padding-right: 14px;
+  }
+  .sj__marker {
+    display: block;
+    width: 14px;
+    height: 14px;
+    background: rgba(34, 64, 47, 0.32);
+  }
+  .is-seen .sj__marker {
+    background: var(--gold);
+  }
+  .is-last .sj__marker {
+    background: var(--pine);
+  }
+  /* The connector runs from this step's marker to the next step's marker. */
+  .sj__conn {
+    position: absolute;
+    top: 6px;
+    left: 20px;
+    right: 6px;
+    height: 0;
+    border-top: 2px dashed rgba(34, 64, 47, 0.32);
+  }
+  .is-solid .sj__conn {
+    border-top: 2px solid var(--gold);
+  }
+  /* The break mark: a gap in the line with a clay stroke across it. */
+  .sj__x {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 16px;
+    height: 18px;
+    margin-left: -8px;
+    background: var(--cream);
+  }
+  .sj__x::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 7px;
+    width: 3px;
+    height: 18px;
+    background: var(--clay);
+    transform: rotate(24deg);
+  }
+  .sj__label {
+    display: block;
+    margin-top: 14px;
+    font: 500 15px/1.3 var(--sans);
+    color: var(--text-82);
+    text-wrap: balance;
+  }
+  .is-last .sj__label {
+    color: var(--pine);
+    font-weight: 600;
+  }
+  .sj__when {
+    display: block;
+    margin-top: 4px;
+    font: 400 12.5px/1.4 var(--sans);
+    color: var(--text-60);
+  }
+  .sj__note {
+    margin: 14px 0 0;
+    padding: 8px 10px;
+    background: rgba(193, 97, 60, 0.1);
+    border-left: 2px solid var(--clay);
+    font: 400 13px/1.45 var(--sans);
+    color: var(--text-82);
+  }
+  .sj__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font: 400 12px/1.4 var(--sans);
+    color: var(--text-65);
+  }
+  .sj__key::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 7px;
+    vertical-align: -1px;
+  }
+  .sj__key--seen::before {
+    background: var(--gold);
+  }
+  .sj__key--unseen::before {
+    background: rgba(34, 64, 47, 0.32);
+  }
+  .sj__key--break::before {
+    width: 3px;
+    height: 13px;
+    margin: 0 9px 0 4px;
+    vertical-align: -2px;
+    background: var(--clay);
+    transform: rotate(24deg);
+  }
+  .sj figcaption {
+    margin-top: 12px;
+    font: 400 12.5px/1.5 var(--sans);
+    color: var(--text-60);
+    max-width: 70ch;
+  }
+
+  @media (max-width: 760px) {
+    .sj__steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sj__step {
+      padding: 0 0 22px 34px;
+    }
+    .sj__step.is-last {
+      padding-bottom: 0;
+    }
+    .sj__marker {
+      position: absolute;
+      left: 0;
+      top: 2px;
+    }
+    .sj__conn {
+      top: 22px;
+      bottom: 4px;
+      left: 6px;
+      right: auto;
+      width: 0;
+      height: auto;
+      border-top: 0;
+      border-left: 2px dashed rgba(34, 64, 47, 0.32);
+    }
+    .is-solid .sj__conn {
+      border-top: 0;
+      border-left: 2px solid var(--gold);
+    }
+    .sj__x {
+      top: auto;
+      bottom: 20px;
+      left: -9px;
+      width: 18px;
+      height: 16px;
+      margin: 0;
+    }
+    .sj__x::before {
+      top: 6px;
+      left: 0;
+      width: 18px;
+      height: 3px;
+      transform: rotate(-14deg);
+    }
+    .sj__label {
+      margin-top: 0;
+    }
+    .sj__note {
+      margin-top: 12px;
+    }
+  }
+</style>

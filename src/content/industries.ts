@@ -22,6 +22,11 @@ export interface Industry {
   subhead: string;
   breaksHeading: string;
   breaks: { heading: string; body: string }[];
+  /** From the ad click to the money: when each step happens and where the trail breaks. */
+  journey: {
+    steps: { label: string; when: string; seen?: boolean }[];
+    breaks: { after: number; text: string }[];
+  };
   methodHeading: string;
   method: string[];
   /** Illustrative month for the "two reports" funnel. Never client data. */
@@ -73,6 +78,19 @@ export const industries: Record<string, Industry> = {
         body: 'Personalized advertising rules limit targeting and remarketing for dental, and accounts get assets pulled without warning when the settings are wrong. Most agencies find out after it happens.',
       },
     ],
+    journey: {
+      steps: [
+        { label: 'Ad click', when: 'Day 0', seen: true },
+        { label: 'Call or form', when: 'Day 0', seen: true },
+        { label: 'Appointment booked', when: 'Day 1' },
+        { label: 'Patient arrives', when: 'Week 2' },
+        { label: 'Treatment paid', when: 'Week 3 to month 3' },
+      ],
+      breaks: [
+        { after: 1, text: "The phone system doesn't tell the ad account who booked." },
+        { after: 3, text: 'Payment lives in the practice software, not the ad account.' },
+      ],
+    },
     methodHeading: 'How I work in a dental account',
     method: [
       'Establish what a new patient is worth by treatment type, not on average.',
@@ -128,6 +146,19 @@ export const industries: Record<string, Industry> = {
         body: 'Directories, referral networks, agencies sending leads, your own paid search. When nobody can say which source produced the good cases, the money keeps going to all of them.',
       },
     ],
+    journey: {
+      steps: [
+        { label: 'Ad click', when: 'Day 0', seen: true },
+        { label: 'Call or form', when: 'Day 0', seen: true },
+        { label: 'Intake', when: 'Day 1 to 3' },
+        { label: 'Consult', when: 'Week 1 to 2' },
+        { label: 'Signed', when: 'Month 1 to 8' },
+      ],
+      breaks: [
+        { after: 1, text: 'Intake happens by phone, and the ad account never hears how it went.' },
+        { after: 3, text: 'By the time a case is signed, the ad platform stopped looking months ago.' },
+      ],
+    },
     methodHeading: 'How I work in a law firm account',
     method: [
       'Establish what a signed case is worth by practice area, not on average.',
@@ -150,6 +181,141 @@ export const industries: Record<string, Industry> = {
     },
     worksWith: worksWith.legal,
     dashboardNoun: 'signed cases',
+    closingHeading: 'Find out what your account is actually counting',
+    closingBody:
+      "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+  },
+
+  'home-services': {
+    slug: 'home-services',
+    title: 'Home services marketing that tracks paid jobs, not calls | Project Pineapple',
+    description:
+      'Paid advertising for home services companies, connected to booked and paid jobs rather than calls. Flat fee. Free competitor analysis.',
+    eyebrow: 'For home services',
+    headline: 'Your ads are measured in calls. Your business is measured in jobs that get paid.',
+    subhead:
+      'Most home services accounts optimize toward calls and form fills. Neither one tells you whether the estimate turned into a job, or whether the job was worth the drive. I connect the spend to booked and paid jobs, then rebuild the campaigns around it.',
+    breaksHeading: 'What breaks in home services attribution',
+    breaks: [
+      {
+        heading: 'A call is counted whether or not it was a job.',
+        body: 'Existing customers, vendors, wrong numbers and price shoppers all count as conversions in the account.',
+      },
+      {
+        heading: 'A $150 repair and a $15,000 install count as the same lead.',
+        body: 'Until the bidding knows what each kind of job is worth, it chases whichever is cheapest to get.',
+      },
+      {
+        heading: 'The estimate happens offline.',
+        body: 'Someone drives out, quotes the job, and the customer decides a week later. The ad account never hears how it ended.',
+      },
+      {
+        heading: 'Missed calls disappear.',
+        body: 'A call that rings out after hours still cost you the click, and the caller usually phones the next company on the list.',
+      },
+    ],
+    journey: {
+      steps: [
+        { label: 'Ad click', when: 'Day 0', seen: true },
+        { label: 'Call', when: 'Day 0', seen: true },
+        { label: 'Estimate visit', when: 'Day 2' },
+        { label: 'Job booked', when: 'Week 1' },
+        { label: 'Invoice paid', when: 'Week 2 to 4' },
+      ],
+      breaks: [
+        { after: 1, text: 'The call is counted whether or not it was a job.' },
+        { after: 2, text: 'The quote and the yes happen offline, in your job software.' },
+      ],
+    },
+    methodHeading: 'How I work in a home services account',
+    method: [
+      'Establish what a job is worth by type of work, not on average.',
+      'Connect the booked and paid job back to its source using call tracking and your job software.',
+      'Rebuild the campaigns around paid jobs. Same budget, different callers.',
+      "Report on what actually happened, including what I can't attribute yet.",
+    ],
+    funnel: {
+      heading: 'The account counts the call. You count the paid job.',
+      lead: "Google stops at the call or the form. Whether someone answered, whether the estimate happened, whether the job was booked and paid: all of that happens in your office and your trucks, where the account can't see.",
+      stages: [
+        { label: 'Calls and forms', value: 120 },
+        { label: 'Answered', value: 96 },
+        { label: 'Estimate given', value: 60 },
+        { label: 'Job booked', value: 38 },
+        { label: 'Paid', value: 34 },
+      ],
+      spend: 6000,
+      paidNoun: 'paid jobs',
+    },
+    worksWith: worksWith.homeServices,
+    dashboardNoun: 'jobs booked',
+    closingHeading: 'Find out what your account is actually counting',
+    closingBody:
+      "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+  },
+
+  'custom-retail': {
+    slug: 'custom-retail',
+    title: 'Marketing for custom and appointment retail that tracks paid orders | Project Pineapple',
+    description:
+      'Paid advertising for custom and appointment-based retail, connected to paid orders rather than bookings. Flat fee. Free competitor analysis.',
+    eyebrow: 'For custom and appointment retail',
+    headline: 'Your ads are measured in bookings. Your shop is measured in orders that get paid.',
+    subhead:
+      'When the sale happens at an appointment and the money arrives weeks later, the ad account sees the booking and nothing after it. I connect the spend to the orders customers actually paid for, then rebuild the campaigns around it.',
+    breaksHeading: 'What breaks in custom retail attribution',
+    breaks: [
+      {
+        heading: 'The appointment is counted, the order is not.',
+        body: "A booking that never shows, or shows and doesn't buy, looks the same in the account as your best customer.",
+      },
+      {
+        heading: 'The money arrives weeks after the click.',
+        body: 'A deposit at the fitting, the balance at pickup. By then the ad platform has stopped looking.',
+      },
+      {
+        heading: 'One customer and a wedding party of eight count as the same lead.',
+        body: 'Until the bidding knows what an order is worth, it treats them identically.',
+      },
+      {
+        heading: 'Returning customers get credited to ads.',
+        body: 'Someone who has bought from you for years searches your name, clicks the ad, and the account calls it a new customer.',
+      },
+    ],
+    journey: {
+      steps: [
+        { label: 'Ad click', when: 'Day 0', seen: true },
+        { label: 'Appointment booked', when: 'Day 0', seen: true },
+        { label: 'Fitting or showroom visit', when: 'Week 1' },
+        { label: 'Order placed', when: 'Week 1 to 2' },
+        { label: 'Paid in full', when: 'Week 4 to 10' },
+      ],
+      breaks: [
+        { after: 1, text: 'A booking that never shows looks the same as your best customer.' },
+        { after: 3, text: 'The balance is paid at pickup, weeks after the ad platform stopped looking.' },
+      ],
+    },
+    methodHeading: 'How I work in a custom retail account',
+    method: [
+      'Establish what an order is worth by type of customer, not on average.',
+      'Connect the paid order back to its source using your booking system and your point of sale.',
+      'Rebuild the campaigns around paid orders. Same budget, different customers.',
+      "Report on what actually happened, including what I can't attribute yet.",
+    ],
+    funnel: {
+      heading: 'The account counts the booking. The shop counts the paid order.',
+      lead: "Google stops at the booking. Whether they showed up, whether they ordered, whether the balance was paid at pickup: all of that happens in your shop, weeks later, where the account can't see.",
+      stages: [
+        { label: 'Appointments booked', value: 80 },
+        { label: 'Showed up', value: 62 },
+        { label: 'Ordered', value: 41 },
+        { label: 'Paid in full', value: 38 },
+      ],
+      spend: 6000,
+      paidNoun: 'paid orders',
+    },
+    worksWith: worksWith.retail,
+    dashboardNoun: 'orders',
     closingHeading: 'Find out what your account is actually counting',
     closingBody:
       "Thirty minutes in your account and your numbers. I'll show you what's being counted as a conversion and the two or three changes that would move the most.",

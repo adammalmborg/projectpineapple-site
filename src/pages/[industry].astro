@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import CtaLink from '../components/CtaLink.astro';
 import PineList from '../components/PineList.astro';
 import Steps from '../components/Steps.astro';
+import SaleJourney from '../components/SaleJourney.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import OperatorBlock from '../components/OperatorBlock.astro';
 import ClosingCta from '../components/ClosingCta.astro';
@@ -39,6 +40,18 @@ const { industry } = Astro.props;
     <div class="hero__cta">
       <CtaLink variant="button-lg" />
       <span class="hero__micro">{CTA_MICROCOPY_INDUSTRY}</span>
+    </div>
+  </section>
+
+  <section class="journey">
+    <div class="eyebrow journey__eyebrow">From the click to the money</div>
+    <h2 class="display-2 journey__h">Where the trail goes cold.</h2>
+    <div class="journey__fig">
+      <SaleJourney
+        steps={industry.journey.steps}
+        breaks={industry.journey.breaks}
+        caption="A typical path, not client data."
+      />
     </div>
   </section>
 
@@ -99,6 +112,19 @@ const { industry } = Astro.props;
 </Base>
 
 <style>
+  .journey {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .journey__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .journey__h {
+    max-width: 18ch;
+  }
+  .journey__fig {
+    margin-top: clamp(28px, 4vw, 56px);
+  }
   .tworeports {
     padding: var(--pad-major) var(--gutter);
     border-bottom: 1px solid var(--hairline);

@@ -21,10 +21,12 @@ apart from the Cal.com booking embed.
 | `/`           | `src/pages/index.astro`       | Full nav                                |
 | `/assessment` | `src/pages/assessment.astro`  | Inline Cal.com embed                    |
 | `/how-i-work` | `src/pages/how-i-work.astro`  | The four steps, how I report and charge, the monthly dashboard, the two plans |
-| `/who-its-for` | `src/pages/who-its-for.astro` | Fit copy, three industry cards, works-with list, who it isn't for |
+| `/who-its-for` | `src/pages/who-its-for.astro` | Fit copy, four industry cards, works-with list, who it isn't for |
 | `/about`      | `src/pages/about.astro`       |                                         |
 | `/dental`     | `src/pages/[industry].astro`  | Content from `src/content/industries.ts` |
 | `/legal`      | `src/pages/[industry].astro`  | Same template as dental                 |
+| `/home-services` | `src/pages/[industry].astro` | Same template as dental               |
+| `/custom-retail` | `src/pages/[industry].astro` | Same template as dental               |
 | `/contact`    | `src/pages/contact.astro`     |                                         |
 | `/terms`      | `src/pages/terms.astro`       |                                         |
 | `/thanks`     | `src/pages/thanks.astro`      | noindex, excluded from sitemap          |
