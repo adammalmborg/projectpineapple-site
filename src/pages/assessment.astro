@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MethodList from '../components/MethodList.astro';
+import Portrait from '../components/Portrait.astro';
 import CalEmbed from '../components/CalEmbed.astro';
 import AssessmentSample from '../components/AssessmentSample.astro';
 
@@ -11,6 +12,21 @@ const gets = [
   "Which sales the platform can't see, and what it would take to fix that.",
   'The two or three changes with the largest expected effect, in priority order.',
   "What I don't know yet, and what it would take to find out.",
+];
+
+const steps = [
+  'Pick a time below. The call is thirty minutes on Google Meet.',
+  'Send read-only access to your Google Ads account, and a rough idea of what a new customer is worth to you. I go through it before we talk.',
+  "We go through what I found: what the account counts as a sale, what it can't see, and the two or three changes worth making first.",
+];
+
+const faqs = [
+  { q: 'Is this a sales call?', a: "No. I walk you through what I found. If you want help fixing it, we can talk about that after and I'll send a written scope. If not, you keep everything and can hand it to whoever runs your ads now." },
+  { q: 'Do I have to give you access?', a: "Read-only access to Google Ads. It can't change anything, and you can remove it whenever you like. It's what lets me look before the call, so the thirty minutes go to what I found and not to me seeing the account for the first time." },
+  { q: 'What do I need to have ready?', a: "A rough idea of what a new customer is worth to you. If you don't know, that's fine, and it's usually the first thing worth figuring out." },
+  { q: "What if the ads aren't the problem?", a: "That's fine too. A lot of the time it's numbers that don't match across systems, leads that don't get followed up, or fees eating into margin. Those are worth thirty minutes as well." },
+  { q: 'What does it cost?', a: "Nothing. It's free, and there's no obligation to work with me afterward." },
+  { q: 'Who is this for?', a: 'Owner-led businesses where the sale happens on a call, in a showroom, or across a few weeks of consideration. The account review is most useful with a few months of ad spend behind it.' },
 ];
 ---
 
@@ -21,132 +37,204 @@ const gets = [
   <Header variant="minimal" sectionLinks={true} cta={false} />
 
   <section class="hero">
-    <div class="hero__inner">
-      <h1>The free marketing assessment</h1>
-      <p class="lead hero__sub">Thirty minutes on your account and your numbers, without a sales pitch.</p>
-    </div>
-  </section>
-
-  <section class="split">
-    <div class="split__grid">
-      <div class="split__col quad">
-        <h2 class="display-3 split__h">What happens</h2>
-        <div class="stack">
-          <p class="body">
-            You give me read-only access to your Google Ads account and tell me roughly what a new customer is
-            worth to you. If you don't know, that's fine, and it's usually the first thing worth figuring out.
-          </p>
-          <p class="body">
-            I spend time in the account before we talk. Then we get on a call for thirty minutes and I walk you
-            through what I found.
-          </p>
-          <p class="body">
-            If the ads aren't the main problem, that's fine too. A lot of the time it's numbers that don't match
-            across systems, leads that don't get followed up, or fees eating into margin. Those are worth thirty
-            minutes as well.
-          </p>
-        </div>
-      </div>
-      <div class="split__col quad quad--cream2">
-        <h2 class="display-3 split__h">What you'll get</h2>
-        <MethodList items={gets} compact />
-      </div>
-    </div>
-  </section>
-
-  <section class="sample">
-    <div class="sample__text">
-      <div class="eyebrow sample__eyebrow">What it looks like</div>
-      <h2 class="display-2 sample__h">Every conversion checked, every change ranked.</h2>
-      <p class="lead sample__lead">
-        Most accounts count something that isn't a sale. The assessment goes through each conversion the account
-        counts, says which ones are sales, and ranks the changes worth making first.
+    <div class="hero__text">
+      <div class="eyebrow hero__eyebrow">Free · Thirty minutes</div>
+      <h1>Find out what your ad spend is bringing in.</h1>
+      <p class="lead hero__sub">
+        I go through your Google Ads account and your numbers before we talk, then walk you through what I found on a
+        thirty-minute call. You keep all of it, whether or not we work together.
       </p>
+      <div class="hero__cta">
+        <a href="#book" class="btn btn--lg">Book the free assessment</a>
+        <span class="hero__micro">Read-only access to your account. Nothing in it changes.</span>
+      </div>
     </div>
-    <div class="sample__fig"><AssessmentSample /></div>
+    <div class="hero__fig"><AssessmentSample /></div>
   </section>
 
-  <section class="split split--sm">
-    <div class="split__grid">
-      <div class="split__col">
-        <h2 class="display-3 split__h split__h--sm">What happens after</h2>
-        <p class="body">
-          You keep all of it. If you want to hand it to your current agency and have them fix it, that's a fine
-          outcome. If you'd rather I do it, we'll talk about what that looks like and I'll send a written scope.
-        </p>
-      </div>
-      <div class="split__col">
-        <h2 class="display-3 split__h split__h--sm">Who it's for</h2>
-        <p class="body">
-          Owner-led businesses where the sale happens on a call, in a showroom, or across a few weeks of
-          consideration. The account review is most useful with a few months of ad spend behind it, so there's
-          enough data to say something with confidence. Data and operations work doesn't depend on ad spend at all.
-        </p>
-      </div>
+  <section class="section--pine how">
+    <h2 class="display-2">How it works</h2>
+    <ol class="how__list">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="how__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p>{s}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="gets">
+    <div class="gets__grid">
+      <h2 class="display-2 gets__h">What you'll get</h2>
+      <MethodList items={gets} />
     </div>
+  </section>
+
+  <section class="faq">
+    <h2 class="display-2 faq__h">Questions owners usually ask</h2>
+    <dl class="faq__grid">
+      {
+        faqs.map((f) => (
+          <div class="faq__item">
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </section>
 
   <section id="book" class="book">
-    <h2 class="display-2 book__h">Pick a time</h2>
-    <CalEmbed />
+    <div class="book__grid">
+      <div class="book__side">
+        <h2 class="display-2 book__h">Pick a time</h2>
+        <p class="body">Thirty minutes on Google Meet. You'll get a calendar invite right away.</p>
+        <div class="book__who">
+          <div class="book__portrait"><Portrait crop="circle" size={88} /></div>
+          <p>You'll be talking with me, Adam Malmborg.</p>
+        </div>
+      </div>
+      <div class="book__cal"><CalEmbed /></div>
+    </div>
   </section>
 
   <Footer />
 </Base>
 
 <style>
-  .sample {
-    padding: var(--pad-major) var(--gutter);
+  .hero {
+    padding: clamp(32px, 5.4vw, 80px) var(--gutter) clamp(44px, 6vw, 88px);
     border-bottom: 1px solid var(--hairline);
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: clamp(28px, 5vw, 88px);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 88px);
     align-items: center;
   }
-  .sample__eyebrow {
-    margin-bottom: clamp(14px, 1.6vw, 20px);
+  .hero__text,
+  .hero__fig {
+    min-width: 0;
   }
-  .sample__h {
-    max-width: 14ch;
-    margin-bottom: clamp(16px, 2vw, 24px);
-  }
-  .sample__lead {
-    max-width: 40ch;
-  }
-  @media (max-width: 900px) {
-    .sample {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .hero {
-    padding: var(--pad-hero) var(--gutter) var(--pad-secondary);
-    border-bottom: 1px solid var(--hairline);
+  .hero__eyebrow {
+    margin-bottom: clamp(14px, 1.8vw, 24px);
   }
   .hero h1 {
-    margin: 0 0 clamp(20px, 2.4vw, 32px);
-    font: 400 clamp(40px, 6.2vw, 88px) / 1 var(--display);
+    margin: 0 0 clamp(18px, 2.2vw, 28px);
+    font: 400 clamp(38px, 5.4vw, 76px) / 1.02 var(--display);
     letter-spacing: -0.024em;
     text-wrap: balance;
     max-width: 16ch;
   }
   .hero__sub {
-    max-width: 44ch;
+    margin: 0 0 clamp(22px, 2.6vw, 32px);
+    max-width: 50ch;
+  }
+  .hero__cta {
+    display: flex;
+    align-items: center;
+    gap: 14px 24px;
+    flex-wrap: wrap;
+  }
+  .hero__micro {
+    font: 400 14px/1.5 var(--sans);
+    color: var(--text-60);
+    max-width: 30ch;
+  }
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .split {
+  .how {
+    padding: var(--pad-major) var(--gutter);
+  }
+  .how__list {
+    list-style: none;
+    margin: clamp(32px, 4.4vw, 64px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .how__list li {
+    border-top: 1px solid var(--hairline-on-pine);
+    padding-top: clamp(16px, 1.8vw, 24px);
+  }
+  .how__num {
+    display: block;
+    font: 400 clamp(44px, 5vw, 72px) / 0.9 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--gold);
+    margin-bottom: clamp(14px, 1.8vw, 24px);
+  }
+  .how__list p {
+    font: 400 clamp(17px, 1.5vw, 19px) / 1.55 var(--sans);
+    color: var(--on-pine);
+    max-width: 36ch;
+  }
+  @media (max-width: 760px) {
+    .how__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .gets {
+    padding: var(--pad-major) var(--gutter);
     border-bottom: 1px solid var(--hairline);
   }
-  .quad--cream2 {
-    background: var(--cream-2);
-  }
-  .stack {
+  .gets__grid {
     display: grid;
-    gap: 20px;
-    max-width: 56ch;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(28px, 5vw, 88px);
+    align-items: start;
   }
-  .split--sm .body {
+  .gets__h {
+    max-width: 10ch;
+  }
+  @media (max-width: 900px) {
+    .gets__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .faq {
+    padding: var(--pad-major) var(--gutter);
+    background: var(--cream-2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .faq__h {
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .faq__grid {
+    margin: clamp(32px, 4.4vw, 64px) 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(28px, 5vw, 88px);
+  }
+  .faq__item {
+    border-top: 1px solid var(--hairline);
+    padding: clamp(20px, 2.4vw, 30px) 0 clamp(24px, 2.8vw, 36px);
+  }
+  .faq__item dt {
+    margin: 0 0 10px;
+    font: 400 clamp(21px, 2vw, 27px) / 1.2 var(--display);
+  }
+  .faq__item dd {
+    margin: 0;
+    font: 400 16.5px/1.6 var(--sans);
+    color: var(--text-82);
     max-width: 52ch;
+  }
+  @media (max-width: 760px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .book {
@@ -154,7 +242,39 @@ const gets = [
     background: var(--sand);
     border-bottom: 1px solid var(--hairline);
   }
+  .book__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(28px, 4vw, 72px);
+    align-items: start;
+  }
   .book__h {
-    margin-bottom: clamp(24px, 3vw, 40px);
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .book__side .body {
+    max-width: 34ch;
+  }
+  .book__who {
+    margin-top: clamp(24px, 3vw, 40px);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .book__portrait {
+    width: 88px;
+    flex: none;
+  }
+  .book__who p {
+    font: 400 15.5px/1.5 var(--sans);
+    color: var(--text-82);
+    max-width: 22ch;
+  }
+  .book__cal {
+    min-width: 0;
+  }
+  @media (max-width: 1100px) {
+    .book__grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
