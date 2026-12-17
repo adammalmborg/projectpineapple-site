@@ -13,7 +13,7 @@ export const EMAIL = 'adam@projectpineapple.com';
  * the site. If the event slug ever changes, update these two values and
  * nothing else.
  */
-export const CAL_LINK = 'adammalmborg/30min';
+export const CAL_LINK = 'adammalmborg/intro';
 export const CAL_NAMESPACE = '30min';
 
 /** Every CTA on the site reads the same. Deliberate; do not vary per page. */
