@@ -185,7 +185,7 @@ export const industries: Record<string, Industry> = {
     slug: 'home-services',
     title: 'Home services marketing that tracks paid jobs, not calls | Project Pineapple',
     description:
-      'Paid advertising for home services companies, connected to booked and paid jobs rather than calls. Flat fee. Free competitor analysis.',
+      'Paid advertising for home services companies, connected to booked and paid jobs rather than calls. Flat fee. Free competitive analysis.',
     eyebrow: 'For home services',
     headline: 'Your ads are measured in calls. Your business is measured in jobs that get paid.',
     subhead:
@@ -250,7 +250,7 @@ export const industries: Record<string, Industry> = {
     slug: 'custom-retail',
     title: 'Marketing for custom and appointment retail that tracks paid orders | Project Pineapple',
     description:
-      'Paid advertising for custom and appointment-based retail, connected to paid orders rather than bookings. Flat fee. Free competitor analysis.',
+      'Paid advertising for custom and appointment-based retail, connected to paid orders rather than bookings. Flat fee. Free competitive analysis.',
     eyebrow: 'For custom and appointment retail',
     headline: 'Your ads are measured in bookings. Your shop is measured in orders that get paid.',
     subhead:
