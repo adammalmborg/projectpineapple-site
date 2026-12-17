@@ -13,6 +13,15 @@ import cropCalls from '../assets/product/crop-calls.webp';
 import screenOverTime from '../assets/product/screen-over-time.webp';
 import ClosingCta from '../components/ClosingCta.astro';
 import Steps from '../components/Steps.astro';
+import SearchTerms from '../components/SearchTerms.astro';
+
+const searchTerms = [
+  { term: 'ac repair near me', keep: true, why: 'Someone who needs a repair' },
+  { term: 'emergency ac repair tonight', keep: true, why: 'Ready to book now' },
+  { term: 'ac technician jobs hiring', keep: false, why: 'Looking for work, not a repair' },
+  { term: 'how to fix ac yourself', keep: false, why: 'Wants a how-to video' },
+  { term: 'ac repair cost', keep: true, why: 'Comparing prices before calling' },
+];
 
 const engagements = [
   {
@@ -66,6 +75,22 @@ const method = [
       that, and report what happened.
     </p>
     <div class="method__steps"><Steps items={method} /></div>
+  </section>
+
+  <section class="daily">
+    <div class="daily__text">
+      <div class="eyebrow daily__eyebrow">Day to day</div>
+      <h2 class="display-2">What running the account means.</h2>
+      <p class="body">
+        I read what people typed before they clicked your ad. Searches from people looking for a job or a how-to video
+        get blocked, and the money they were using up goes to the searches that turned into paid work. I also write
+        and test the ads themselves, and adjust bids and budgets as the numbers come in.
+      </p>
+    </div>
+    <SearchTerms
+      terms={searchTerms}
+      footer="Blocked searches stop costing you money. That budget moves to the searches that turned into paid jobs."
+    />
   </section>
 
   <section class="split terms">
@@ -187,6 +212,32 @@ const method = [
   }
   .method__steps {
     margin-top: clamp(40px, 5.6vw, 80px);
+  }
+
+  /* ---------- Day to day ---------- */
+  .daily {
+    padding: var(--pad-major) var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--cream-2);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 5.6vw, 96px);
+    align-items: center;
+  }
+  .daily__eyebrow {
+    margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .daily h2 {
+    margin: 0 0 clamp(16px, 2vw, 26px);
+    max-width: 14ch;
+  }
+  .daily .body {
+    max-width: 46ch;
+  }
+  @media (max-width: 860px) {
+    .daily {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ---------- How I report / How I charge ---------- */

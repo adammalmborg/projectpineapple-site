@@ -38,6 +38,12 @@ export interface Industry {
     spend: number;
     paidNoun: string;
   };
+  /** A made-up search and ad for the illustrated results page. Never a real ad. */
+  search: {
+    query: string;
+    business: string;
+    ad: { url: string; headline: string; body: string; extras?: string[] };
+  };
   /** Tool names for the "works with" row; the source of truth is integrations.ts. */
   worksWith: string[];
   /** What the dashboard calls the business's result, e.g. "new patients". */
@@ -51,7 +57,7 @@ export const industries: Record<string, Industry> = {
     slug: 'dental',
     title: 'Dental practice marketing that tracks patients, not form fills | Project Pineapple',
     description:
-      'Paid advertising for dental practices, connected to booked appointments rather than leads. Flat fee. Free account assessment.',
+      'Paid advertising for dental practices, connected to booked appointments rather than leads. Flat fee. Free competitive analysis.',
     eyebrow: 'For dental practices',
     headline: 'Your ads are measured in form fills. Your practice is measured in patients who show up.',
     subhead:
@@ -109,6 +115,16 @@ export const industries: Record<string, Industry> = {
       spend: 6000,
       paidNoun: 'new patients',
     },
+    search: {
+      query: 'dentist accepting new patients',
+      business: 'Example Dental',
+      ad: {
+        url: 'exampledental.com',
+        headline: 'New Patients Welcome | Example Dental',
+        body: 'Appointments this week. Most insurance accepted. Book online or call.',
+        extras: ['Call now', 'Book online'],
+      },
+    },
     worksWith: worksWith.dental,
     dashboardNoun: 'new patients',
     closingHeading: 'Find out what your account is actually counting',
@@ -120,7 +136,7 @@ export const industries: Record<string, Industry> = {
     slug: 'legal',
     title: 'Law firm marketing that tracks signed cases, not leads | Project Pineapple',
     description:
-      'Paid advertising for law firms, connected to signed clients rather than form fills. Flat fee. Free account assessment.',
+      'Paid advertising for law firms, connected to signed clients rather than form fills. Flat fee. Free competitive analysis.',
     eyebrow: 'For law firms',
     headline: 'Your ads are measured in leads. Your firm is measured in cases that close.',
     subhead:
@@ -173,6 +189,16 @@ export const industries: Record<string, Industry> = {
       ],
       spend: 9000,
       paidNoun: 'signed cases',
+    },
+    search: {
+      query: 'car accident lawyer near me',
+      business: 'Example Law',
+      ad: {
+        url: 'examplelaw.com',
+        headline: 'Car Accident Lawyer | Example Law',
+        body: 'Talk to an attorney today. Free case review, by phone or in person.',
+        extras: ['Call now', 'Free case review'],
+      },
     },
     worksWith: worksWith.legal,
     dashboardNoun: 'signed cases',
@@ -239,6 +265,16 @@ export const industries: Record<string, Industry> = {
       spend: 6000,
       paidNoun: 'paid jobs',
     },
+    search: {
+      query: 'ac repair near me',
+      business: 'Example Home Co.',
+      ad: {
+        url: 'examplehomeco.com',
+        headline: 'Same-Day AC Repair | Example Home Co.',
+        body: 'Licensed technicians and upfront pricing. Call now or book online.',
+        extras: ['Call now', 'Book online'],
+      },
+    },
     worksWith: worksWith.homeServices,
     dashboardNoun: 'jobs booked',
     closingHeading: 'Find out what your account is actually counting',
@@ -302,6 +338,16 @@ export const industries: Record<string, Industry> = {
       ],
       spend: 6000,
       paidNoun: 'paid orders',
+    },
+    search: {
+      query: 'custom suit near me',
+      business: 'Example Tailoring',
+      ad: {
+        url: 'exampletailoring.com',
+        headline: 'Custom Suits, Made to Measure | Example Tailoring',
+        body: 'Wedding and event suits made to your measurements. Book a fitting.',
+        extras: ['Book a fitting', 'Get directions'],
+      },
     },
     worksWith: worksWith.retail,
     dashboardNoun: 'orders',

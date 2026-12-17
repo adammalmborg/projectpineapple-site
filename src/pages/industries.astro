@@ -21,7 +21,16 @@ const cards = [
   const f = industryData[c.slug].funnel;
   const first = f.stages[0];
   const last = f.stages[f.stages.length - 1];
-  return { ...c, href: `/${c.slug}`, first, last, paidNoun: f.paidNoun };
+  const d = industryData[c.slug];
+  return {
+    ...c,
+    href: `/${c.slug}`,
+    first,
+    last,
+    paidNoun: f.paidNoun,
+    query: d.search.query,
+    breaks: d.breaks.slice(0, 3).map((b) => b.heading),
+  };
 });
 ---
 
@@ -46,6 +55,24 @@ const cards = [
             <a href={c.href} class="card">
               <h2 class="display-3 card__name">{c.name}</h2>
               <p class="card__text">{c.text}</p>
+              <div class="card__search">
+                <span class="card__cap">A search I'd run ads on</span>
+                <span class="card__query">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="7" cy="7" r="4.6" />
+                    <path d="M10.6 10.6 14 14" />
+                  </svg>
+                  {c.query}
+                </span>
+              </div>
+              <div class="card__breaks">
+                <span class="card__cap">Where the reporting breaks</span>
+                <ul>
+                  {c.breaks.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
               <div class="card__stat" aria-label={`${c.first.value} ${c.first.label.toLowerCase()} became ${c.last.value} ${c.paidNoun} in an illustrative month`}>
                 <span class="card__num">{c.first.value}</span>
                 <span class="card__lab">{c.first.label.toLowerCase()}</span>
@@ -220,10 +247,61 @@ const cards = [
     font-size: clamp(26px, 2.6vw, 36px);
   }
   .card__text {
-    margin: 0 0 clamp(24px, 3vw, 40px);
+    margin: 0 0 clamp(18px, 2vw, 24px);
     font: 400 17px/1.6 var(--sans);
     color: var(--text-82);
     max-width: 30ch;
+  }
+  .card__cap {
+    display: block;
+    margin-bottom: 8px;
+    font: 500 11px/1.35 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-60);
+  }
+  .card__search {
+    margin-bottom: clamp(18px, 2vw, 24px);
+  }
+  .card__query {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px;
+    background: var(--cream);
+    border: 1px solid var(--hairline-strong);
+    font: 400 14.5px/1.3 var(--sans);
+    color: var(--pine);
+    max-width: 340px;
+  }
+  .card__query svg {
+    flex: none;
+    color: var(--text-60);
+  }
+  .card__breaks {
+    margin-bottom: clamp(20px, 2.4vw, 28px);
+  }
+  .card__breaks ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .card__breaks li {
+    position: relative;
+    padding-left: 16px;
+    font: 400 15px/1.45 var(--sans);
+    color: var(--text-82);
+  }
+  .card__breaks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    height: 2px;
+    background: var(--clay);
   }
   .card__link {
     margin-top: auto;

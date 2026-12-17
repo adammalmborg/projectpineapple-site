@@ -15,11 +15,11 @@ import { worksWith } from '../content/integrations';
 import ProductShot from '../components/ProductShot.astro';
 import dashboardMobile from '../assets/product/dashboard-mobile.webp';
 import screenMonth from '../assets/product/screen-month.webp';
-import cropCost from '../assets/product/crop-cost.webp';
 import cropChart from '../assets/product/crop-chart.webp';
 import cropLeads from '../assets/product/crop-leads.webp';
 import cropPlatforms from '../assets/product/crop-platforms.webp';
 import ClosingCta from '../components/ClosingCta.astro';
+import SearchPage from '../components/SearchPage.astro';
 import LostTrail from '../components/LostTrail.astro';
 import LeakFunnel from '../components/LeakFunnel.astro';
 import { CTA_MICROCOPY_HOME } from '../content/site';
@@ -31,9 +31,7 @@ const layers = [
   {
     heading: 'Getting the right customers',
     body: 'Running Google and Meta so they find people who actually buy, instead of people who just fill out a form.',
-    shot: cropCost,
-    alt: "The client dashboard's breakdown of the month's revenue by source: Google Ads, Meta, referrals, source not recorded and unattributed, with demo data",
-    caption: "The month's revenue by source, with what can't be attributed kept separate. Demo data.",
+    search: true,
     mat: 'sand',
   },
   {
@@ -55,6 +53,17 @@ const layers = [
     bleed: true,
   },
 ];
+
+const searchSample = {
+  query: 'ac repair near me',
+  business: 'Example Home Co.',
+  ad: {
+    url: 'examplehomeco.com',
+    headline: 'Same-Day AC Repair | Example Home Co.',
+    body: 'Licensed technicians and upfront pricing. Call now or book online.',
+    extras: ['Call now', 'Book online'],
+  },
+};
 
 const funnel = [
   { label: 'Leads', value: 120 },
@@ -219,6 +228,8 @@ const trail = {
               {l.worksWith && <WorksWith items={worksWith.general} />}
             </div>
             <figure class="area__fig">
+              {l.search && <SearchPage {...searchSample} />}
+              {l.shot && (<>
               <div class:list={['mat', `mat--${l.mat}`, { 'mat--bleed': l.bleed }]}>
                 <ProductShot
                   src={l.shot}
@@ -229,6 +240,7 @@ const trail = {
                 />
               </div>
               <figcaption>{l.caption}</figcaption>
+              </>)}
             </figure>
           </li>
         ))
@@ -300,11 +312,10 @@ const trail = {
     </div>
     <div class="operator__text">
       <div class="eyebrow">Adam Malmborg</div>
-      <p class="operator__lead">I've run paid advertising since 2014, and my own businesses for just as long.</p>
+      <p class="operator__lead">I've run ads since 2014, and businesses of my own the whole time.</p>
       <p class="body operator__body">
-        I've made payroll, set pricing, hired and fired, and watched a marketing invoice land on a P&amp;L I was
-        responsible for. That changes how I read an account: I look at what it cost to get a customer, and whether
-        that customer was worth getting.
+        I've made payroll, set prices, and paid marketing invoices out of my own account. So when I look at your ads,
+        I ask what an owner asks: what did it cost to get that customer, and were they worth it?
       </p>
       <p class="operator__quote">You work with me, not a junior account manager.</p>
       <a href="/about" class="textlink operator__link">More about me</a>
