@@ -4,8 +4,10 @@
  * ("Free Competitor Analysis"). /teardown, the address the first ads used,
  * forwards here with its query string (src/pages/teardown.astro).
  *
- * Paid-search page first: wordmark-only header, no nav, one action (book the
- * free intro call), noindex and left out of the sitemap. The ads send
+ * It is also the site's one free offer, linked from the menu. A visitor from
+ * an ad (any campaign tag or click id in the address) sees it without the
+ * site menu: one page, one action. Everyone else keeps the menu. Noindex and
+ * left out of the sitemap. The ads send
  * utm_content=dental or utm_content=home-services; a small inline script swaps
  * the headline, the sample search, the lines that say who it is for and the
  * word for a customer, before the page paints. With no utm_content the
@@ -86,8 +88,6 @@ const steps = [
   description="See who's getting the calls you should be getting: your competitors, your gaps, and what each fix is worth. Built from public data, no logins needed."
   noindex
 >
-  <Header variant="wordmark" />
-
   <script is:inline>
     // Pick the copy for the ad group before the hero paints.
     (function () {
@@ -97,8 +97,23 @@ const steps = [
         if (c === 'dental' || c === 'home-services') v = c;
       } catch (e) {}
       document.documentElement.setAttribute('data-variant', v);
+      // A visitor from an ad (any campaign tag or click id) gets the page
+      // without the site menu: one page, one action. Everyone else, who came
+      // through the site's own menu, keeps it.
+      try {
+        var q = new URLSearchParams(location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
+        for (var i = 0; i < keys.length; i++) {
+          if (q.get(keys[i])) {
+            document.documentElement.setAttribute('data-ad', '1');
+            break;
+          }
+        }
+      } catch (e) {}
     })();
   </script>
+
+  <Header variant="full" />
 
   <section class="hero">
     <div class="hero__text">
@@ -305,6 +320,9 @@ const steps = [
 </Base>
 
 <style is:global>
+  html[data-ad] .header .nav {
+    display: none;
+  }
   /* Variant copy: only the matching span shows. Default when no variant. */
   [data-v] {
     display: none;
