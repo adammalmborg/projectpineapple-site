@@ -53,12 +53,12 @@
   --page-w: 1240px;
   --gutter: max(clamp(20px, 5vw, 72px), calc((100vw - var(--page-w)) / 2));
   --gutter-inner: clamp(22px, 3.7vw, 56px);
-  --pad-hero: clamp(48px, 7.4vw, 104px);
-  --pad-major: clamp(64px, 9.4vw, 136px);
-  --pad-industry: clamp(56px, 8vw, 112px);
-  --pad-secondary: clamp(52px, 7.4vw, 104px);
-  --pad-split: clamp(44px, 6.4vw, 88px);
-  --pad-split-sm: clamp(36px, 5.2vw, 68px);
+  --pad-hero: clamp(43.2px, 5.9vw, 81.1px);
+  --pad-major: clamp(57.6px, 7.5vw, 106.1px);
+  --pad-industry: clamp(50.4px, 6.4vw, 87.4px);
+  --pad-secondary: clamp(46.8px, 5.9vw, 81.1px);
+  --pad-split: clamp(39.6px, 5.1vw, 68.6px);
+  --pad-split-sm: clamp(32.4px, 4.2vw, 53px);
 
   --header-h: 73px;
 }
@@ -157,36 +157,36 @@ p {
   text-wrap: balance;
 }
 .display-1 {
-  font-size: clamp(38px, 6vw, 80px);
+  font-size: clamp(35.7px, 5.2vw, 68px);
   line-height: 1.02;
   letter-spacing: -0.022em;
 }
 .display-2 {
-  font-size: clamp(32px, 4.5vw, 62px);
+  font-size: clamp(30.1px, 3.9vw, 52.7px);
   line-height: 1.05;
   letter-spacing: -0.018em;
 }
 .display-3 {
-  font-size: clamp(26px, 3vw, 40px);
+  font-size: clamp(24.4px, 2.6vw, 34px);
   line-height: 1.12;
   letter-spacing: -0.012em;
 }
 
 .h2 {
-  font: 400 clamp(27px, 3.3vw, 44px) / 1.12 var(--display);
+  font: 400 clamp(25.4px, 2.8vw, 37.4px) / 1.12 var(--display);
   letter-spacing: -0.012em;
   max-width: 22ch;
   text-wrap: balance;
 }
 .h2--dark {
-  font: 400 clamp(27px, 3.3vw, 44px) / 1.12 var(--display);
+  font: 400 clamp(25.4px, 2.8vw, 37.4px) / 1.12 var(--display);
   letter-spacing: -0.012em;
   max-width: 24ch;
   text-wrap: balance;
 }
 
 .lead {
-  font: 400 clamp(17.5px, 1.55vw, 21px) / 1.58 var(--sans);
+  font: 400 clamp(17px, 1.4vw, 19.5px) / 1.58 var(--sans);
   color: var(--text-75);
 }
 
@@ -299,7 +299,7 @@ p {
   margin-bottom: clamp(16px, 1.8vw, 24px);
 }
 .split__h--sm {
-  font-size: clamp(22px, 2.3vw, 30px);
+  font-size: clamp(20.7px, 2vw, 25.5px);
 }
 
 /* Clay diamond accent */
