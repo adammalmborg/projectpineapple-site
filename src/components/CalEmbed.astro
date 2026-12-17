@@ -2,7 +2,8 @@
 /**
  * Cal.com inline embed for /assessment.
  *
- * The loader in Base.astro is async, so the mount runs from a client script
+ * The calendar is started only when the visitor scrolls near it, or arrives
+ * on a #book link. The loader in Base.astro is async, so the mount runs from a client script
  * with a short retry loop until Cal.ns[namespace] and the container both
  * exist. useSlotsViewOnSmallScreen gives narrow screens the list view rather
  * than a squeezed month grid.
@@ -47,7 +48,28 @@ import { CAL_LINK, CAL_NAMESPACE } from '../content/site';
     });
   }
 
-  mount(0);
+  // The calendar is Cal.com's whole booking app, so it is only started when
+  // the visitor gets near it (or arrives on a link straight to it). Until
+  // then the page loads none of it.
+  function start() {
+    (window as unknown as { __loadCal?: () => void }).__loadCal?.();
+    mount(0);
+  }
+
+  if (el && 'IntersectionObserver' in window && location.hash !== '#book') {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: '900px 0px' },
+    );
+    io.observe(el);
+  } else {
+    start();
+  }
 </script>
 
 <style>
