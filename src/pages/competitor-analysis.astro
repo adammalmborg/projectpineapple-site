@@ -41,7 +41,12 @@ import SizedOptions from '../components/analysis/SizedOptions.astro';
 
 /** The offer's name, in one place: every mention on the page uses it. */
 const OFFER = 'competitive analysis';
-const CTA = `Get the free ${OFFER}`;
+/** Step one of the offer: the self-serve scorecard in the client app. The
+ *  script at the foot of the page adds the visitor's campaign tags and click
+ *  ids to this address when the link is clicked. */
+const SCORECARD_URL = 'https://app.projectpineapple.com/scorecard';
+const SCORECARD_LABEL = 'See my scorecard';
+const CALL_LABEL = 'Or book the full analysis call';
 
 
 
@@ -76,8 +81,8 @@ const reasons = [
 ];
 
 const steps = [
-  { title: 'Book a call', body: 'Thirty minutes. Tell me about the business and the area you serve.' },
-  { title: 'I do the research', body: "From public data only. You don't send me logins or give me access to anything." },
+  { title: 'Run your scorecard', body: 'It takes about a minute and shows your Google listing against the top three near you.' },
+  { title: 'Book the call', body: "Thirty minutes. I research the rest from public data, so you don't send me logins or access to anything." },
   { title: 'We go through it', body: 'I walk you through what I found. You keep it, whether or not we work together.' },
 ];
 
@@ -124,13 +129,13 @@ const steps = [
         <span data-v="home-services">See who's getting the calls you should be getting.</span>
       </h1>
       <p class="lead hero__sub">
-        A free look at your local market: who shows up when people near you search, where you're losing them, and
-        the first fixes worth making. It's built from public data, so there's nothing to log into or hand
-        over<span data-v="dental">, and no patient information</span>.
+        Start with your free scorecard. In about a minute you'll see your Google listing against the top three near
+        you, what people in your town search for, and where you rank across your area. It's built from public data,
+        so there's nothing to log into or hand over<span data-v="dental">, and no patient information</span>.
       </p>
       <div class="hero__cta">
-        <CtaLink variant="button-lg" label={CTA} />
-        <span class="hero__micro">A thirty-minute call. You keep it, whether or not we work together.</span>
+        <a href={SCORECARD_URL} class="btn btn--lg" data-cta="scorecard">{SCORECARD_LABEL}</a>
+        <CtaLink variant="text" label={CALL_LABEL} />
       </div>
       <dl class="hero__facts">
         <div>
@@ -159,11 +164,15 @@ const steps = [
     <header class="inside__head">
       <div class="eyebrow">Inside the {OFFER}</div>
       <h2 class="display-2">Three things you'll see about your market.</h2>
+      <p class="lead inside__lead">
+        The scorecard shows the public numbers in a minute. The full analysis, on a thirty-minute call, adds who's
+        running ads, how the first screen splits between you and your competitors, and what each fix is worth to you.
+      </p>
     </header>
 
     <div class="panel">
       <div class="panel__text">
-        <span class="panel__num">01</span>
+        <span class="panel__num">01 <span class="panel__where">On the call</span></span>
         <h3 class="display-3">Your competitors</h3>
         <p>
           Who shows up when people near you search for what you do: in the ads, on the map and in the regular
@@ -175,7 +184,7 @@ const steps = [
 
     <div class="panel panel--flip">
       <div class="panel__text">
-        <span class="panel__num">02</span>
+        <span class="panel__num">02 <span class="panel__where">Starts in the scorecard</span></span>
         <h3 class="display-3">Your gaps</h3>
         <p>
           You against the top three on what a stranger can see: reviews, ratings, how fast your site loads on a
@@ -187,7 +196,7 @@ const steps = [
 
     <div class="panel">
       <div class="panel__text">
-        <span class="panel__num">03</span>
+        <span class="panel__num">03 <span class="panel__where">On the call</span></span>
         <h3 class="display-3">What each fix is worth</h3>
         <p>
           The changes worth making first, each with a rough range of what it could be worth and how much work it
@@ -219,7 +228,7 @@ const steps = [
       }
     </ol>
     <div class="how__cta">
-      <CtaLink variant="on-pine" label={CTA} />
+      <a href={SCORECARD_URL} class="btn btn--lg btn--on-pine" data-cta="scorecard">{SCORECARD_LABEL}</a>
       <p class="how__extra">
         Already running Google Ads? Send read-only access and I'll look at the account too. It's optional.
       </p>
@@ -251,8 +260,8 @@ const steps = [
       }
     </ul>
     <div class="why__cta">
-      <CtaLink variant="button-lg" label={CTA} />
-      <span class="why__micro">Start with the free {OFFER}. No obligation.</span>
+      <a href={SCORECARD_URL} class="btn btn--lg" data-cta="scorecard">{SCORECARD_LABEL}</a>
+      <CtaLink variant="text" label={CALL_LABEL} />
     </div>
   </section>
 
@@ -304,12 +313,41 @@ const steps = [
   </section>
 
   <section id="book" class="book">
-    <h2 class="display-2 book__h">{CTA}</h2>
+    <h2 class="display-2 book__h">Book the full analysis call</h2>
     <p class="lead book__sub">Pick a time below. Thirty minutes, free, and you keep the {OFFER} either way.</p>
     <CalEmbed />
   </section>
 
   <Footer />
+
+  <script is:inline>
+    // Scorecard links: carry the visitor's campaign tags and click ids across
+    // to the app, and count the click. No name, email or phone is involved.
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[data-cta="scorecard"]') : null;
+      if (!a) return;
+      try {
+        var out = {};
+        var src = window.__bookingSource ? window.__bookingSource() : {};
+        for (var k in src) out[k] = src[k];
+        new URLSearchParams(location.search).forEach(function (v, k) {
+          var keep = k.indexOf('utm_') === 0 || ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'].indexOf(k) > -1;
+          if (keep && v && v.length <= 300) out[k] = v;
+        });
+        var u = new URL(a.getAttribute('href'), location.href);
+        for (var key in out) u.searchParams.set(key, out[key]);
+        a.setAttribute('href', u.toString());
+      } catch (e) {}
+      var section = a.closest('section, header, footer');
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'cta_click',
+        cta_text: (a.textContent || '').trim(),
+        cta_location: section ? section.id || section.className || section.tagName.toLowerCase() : 'unknown',
+        page_path: location.pathname,
+      });
+    });
+  </script>
 </Base>
 
 <style is:global>
@@ -457,6 +495,21 @@ const steps = [
     background: var(--sand);
     padding: clamp(12px, 2.2vw, 28px);
     min-width: 0;
+  }
+  .inside__lead {
+    margin-top: clamp(16px, 2vw, 24px);
+    max-width: 62ch;
+  }
+  .panel__where {
+    margin-left: 10px;
+    padding: 3px 8px;
+    border: 1px solid var(--hairline-strong);
+    font: 500 11px/1.3 var(--sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-65);
+    vertical-align: 2px;
+    white-space: nowrap;
   }
   .inside__note {
     margin-top: clamp(32px, 4vw, 56px);
