@@ -108,9 +108,10 @@ const hasNav = variant !== 'wordmark' && (sectionLinks || cta);
     gap: 12px 28px;
     min-height: var(--header-h);
     padding: 14px var(--gutter);
-    background: rgba(250, 245, 238, 0.9);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    backdrop-filter: saturate(1.4) blur(14px);
+    /* Solid, no backdrop blur: some browsers kept a stale copy of the blurred
+       backdrop, so the hero headline showed faintly and stood still behind
+       the green bands while the page scrolled. */
+    background: var(--cream);
     border-bottom: 1px solid var(--hairline);
   }
 

@@ -1,0 +1,251 @@
+---
+/**
+ * One "What you'll get" card: the deliverable as a title, a made-up visual
+ * under it. Illustrative only; the section caption says so.
+ */
+interface Props {
+  n: 1 | 2 | 3 | 4;
+  title: string;
+}
+const { n, title } = Astro.props;
+const counted = [
+  { what: 'Taps on the phone number', verdict: 'Not a sale', tone: 'bad' },
+  { what: 'Form submissions', verdict: 'Sometimes', tone: 'mid' },
+  { what: 'Booked appointments', verdict: 'The one that pays', tone: 'good' },
+];
+const changes = [
+  { what: 'Count booked appointments', effect: 'Large', w: 92 },
+  { what: 'Call back missed calls', effect: 'Medium', w: 60 },
+  { what: 'Move budget to what books', effect: 'Medium', w: 44 },
+];
+---
+
+<article class="gc">
+  <h3 class="gc__t">{title}</h3>
+  <div class="gc__vis">
+    {
+      n === 1 && (
+        <ul class="gc__rows">
+          {counted.map((c) => (
+            <li>
+              <span>{c.what}</span>
+              <span class={`gc__chip gc__chip--${c.tone}`}>{c.verdict}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      n === 2 && (
+        <div class="gc__bars">
+          <div class="gc__bar">
+            <div class="gc__bl">
+              <span>What the ad account sees</span>
+              <span class="gc__num">12</span>
+            </div>
+            <span class="gc__track"><span class="gc__fill gc__fill--gold" style="width:38.7%" /></span>
+          </div>
+          <div class="gc__bar">
+            <div class="gc__bl">
+              <span>What actually booked</span>
+              <span class="gc__num">31</span>
+            </div>
+            <span class="gc__track"><span class="gc__fill" style="width:100%" /></span>
+          </div>
+        </div>
+      )
+    }
+    {
+      n === 3 && (
+        <ol class="gc__ranks">
+          {changes.map((c, i) => (
+            <li class:list={{ 'is-first': i === 0 }}>
+              <span class="gc__n">{i + 1}</span>
+              <span class="gc__what">{c.what}</span>
+              <span class="gc__eff">{c.effect}</span>
+              <span class="gc__track"><span class="gc__fill" style={`width:${c.w}%`} /></span>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+    {
+      n === 4 && (
+        <div class="gc__stack">
+          <div class="gc__split">
+            <span class="gc__seg gc__seg--solid" style="flex:25" />
+            <span class="gc__seg gc__seg--dash" style="flex:6" />
+          </div>
+          <div class="gc__legend">
+            <span class="gc__key"><i class="gc__sw gc__sw--solid" />Traced to a source <b>25</b></span>
+            <span class="gc__key"><i class="gc__sw gc__sw--dash" />Not traced yet <b>6</b></span>
+          </div>
+          <p class="gc__small">Counted separately, never guessed.</p>
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .gc {
+    background: var(--cream);
+    border-top: 3px solid var(--pine);
+    padding: clamp(16px, 1.8vw, 22px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .gc__t {
+    margin: 0;
+    font: 400 clamp(18px, 1.6vw, 21px) / 1.25 var(--display);
+    color: var(--pine);
+  }
+  .gc__vis {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--cream-2);
+    padding: 12px 14px;
+    font: 400 13.5px/1.35 var(--sans);
+    color: var(--text-82);
+  }
+  .gc__rows,
+  .gc__ranks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .gc__rows li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .gc__rows li:first-child {
+    border-top: 0;
+  }
+  .gc__chip {
+    font: 500 12px/1 var(--sans);
+    padding: 5px 8px;
+    white-space: nowrap;
+    flex: none;
+  }
+  .gc__chip--bad {
+    background: rgba(193, 97, 60, 0.14);
+    color: var(--clay);
+  }
+  .gc__chip--mid {
+    background: rgba(240, 180, 41, 0.22);
+    color: var(--pine);
+  }
+  .gc__chip--good {
+    background: var(--pine);
+    color: var(--cream);
+  }
+  .gc__bars {
+    display: grid;
+    gap: 14px;
+  }
+  .gc__bl {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .gc__num {
+    font: 400 20px/1 var(--display);
+    color: var(--pine);
+    text-align: right;
+  }
+  .gc__track {
+    display: block;
+    height: 10px;
+    background: var(--cream);
+  }
+  .gc__fill {
+    display: block;
+    height: 100%;
+    background: var(--pine);
+  }
+  .gc__fill--gold,
+  .gc__ranks .is-first .gc__fill {
+    background: var(--gold);
+  }
+  .gc__ranks {
+    display: grid;
+    gap: 9px;
+  }
+  .gc__ranks li {
+    display: grid;
+    grid-template-columns: 1.2em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .gc__n {
+    font: 400 18px/1 var(--display);
+    color: var(--clay);
+  }
+  .gc__ranks .gc__track {
+    grid-column: 2 / 4;
+  }
+  .gc__eff {
+    font: 400 12px/1.2 var(--sans);
+    color: var(--text-60);
+    text-align: right;
+  }
+  .gc__split {
+    display: flex;
+    gap: 4px;
+    height: 34px;
+  }
+  .gc__seg {
+    display: block;
+    min-width: 0;
+  }
+  .gc__seg--solid {
+    background: var(--pine);
+  }
+  .gc__seg--dash {
+    border: 1px dashed var(--pine);
+  }
+  .gc__key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gc__key b {
+    font-weight: 500;
+  }
+  .gc__sw {
+    display: block;
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+  .gc__sw--solid {
+    background: var(--pine);
+  }
+  .gc__sw--dash {
+    border: 1px dashed var(--pine);
+  }
+  .gc__legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    margin-top: 8px;
+    font: 500 12px/1.3 var(--sans);
+    color: var(--text-82);
+  }
+  .gc__small {
+    margin: 8px 0 0;
+    font: 400 12.5px/1.4 var(--sans);
+    color: var(--text-60);
+  }
+</style>
