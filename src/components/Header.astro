@@ -94,6 +94,13 @@ const hasNav = variant !== 'wordmark' && (sectionLinks || cta);
   menu?.addEventListener('click', (ev) => {
     if ((ev.target as HTMLElement).closest('a')) menu.open = false;
   });
+  // Escape closes the menu and puts focus back on its button.
+  menu?.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
 </script>
 
 <style>
@@ -146,7 +153,7 @@ const hasNav = variant !== 'wordmark' && (sectionLinks || cta);
     padding: 6px 0;
   }
   .nav--inline a:not(.btn):hover {
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .nav--inline :global(.btn) {
     margin-left: 4px;
@@ -209,7 +216,7 @@ const hasNav = variant !== 'wordmark' && (sectionLinks || cta);
     border-bottom: 0;
     padding: 17px 0 10px;
     font-size: 16px;
-    color: var(--clay);
+    color: var(--clay-text);
     font-weight: 500;
   }
   /* Solid background while the menu is open, so the page doesn't show through */
@@ -217,7 +224,7 @@ const hasNav = variant !== 'wordmark' && (sectionLinks || cta);
     background: var(--cream);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 1000px) {
     .nav--inline {
       display: none;
     }

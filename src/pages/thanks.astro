@@ -11,17 +11,18 @@ import OperatorBlock from '../components/OperatorBlock.astro';
 import { EMAIL } from '../content/site';
 
 const helps = [
-  `Read-only access to your Google Ads account. Send it to ${EMAIL} and I'll spend time in there before we talk, so the call isn't me looking at it for the first time.`,
+  "The area you serve, and the two or three competitors you keep an eye on. I'll build the analysis around those.",
   "Roughly what a new customer is worth to you. A rough number is fine. If you don't know, that's fine too, and it's usually the first thing worth figuring out.",
+  `Already running Google Ads and want me to look? Send read-only access to ${EMAIL}. It's optional.`,
 ];
 ---
 
 <Base
   title="Thanks, the call is booked | Project Pineapple"
-  description="Confirmation page for booked assessments."
+  description="Confirmation page for booked calls."
   noindex
 >
-  <Header variant="wordmark" />
+  <Header slot="header" variant="wordmark" />
 
   <section class="hero">
     <div class="hero__inner">
@@ -40,14 +41,14 @@ const helps = [
   <section class="split">
     <div class="split__grid">
       <div class="split__col quad">
-        <h2 class="display-3 split__h">Two things that will help</h2>
+        <h2 class="display-3 split__h">A few things that will help</h2>
         <MethodList items={helps} compact />
       </div>
       <div class="split__col quad quad--cream2">
         <h2 class="display-3 split__h">What happens on the call</h2>
         <p class="body quad__p">
-          Thirty minutes. I walk you through what's being counted as a conversion, which sales the platform can't
-          see, and the two or three changes with the largest expected effect.
+          Thirty minutes. I walk you through who's getting the calls in your market, where you're losing them, and
+          the two or three fixes with the largest expected effect.
         </p>
         <p class="pull">You keep all of it, whether or not we work together.</p>
       </div>
@@ -65,7 +66,7 @@ const helps = [
     <a href="/about" class="textlink wait__link">About me</a>
   </section>
 
-  <Footer />
+  <Footer slot="footer" />
 </Base>
 
 <style>
@@ -126,7 +127,7 @@ const helps = [
   }
   .wait__label {
     font: 400 14.5px/1.6 var(--sans);
-    color: rgba(34, 64, 47, 0.62);
+    color: var(--text-65);
   }
   .wait__link {
     font: 500 14.5px/1 var(--sans);

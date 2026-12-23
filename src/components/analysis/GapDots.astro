@@ -43,8 +43,11 @@ const booking = [
               You <b>{r.fmt(r.you)}</b>
             </span>
           </div>
-          <div class="track">
-            <span class="comp" style={`left:${pos(r, r.c)}; --c:#9db3a5`}>C</span>
+          <p class="sr-only">
+            Competitor A {r.fmt(r.a)}, competitor B {r.fmt(r.b)}, competitor C {r.fmt(r.c)}, you {r.fmt(r.you)}.
+          </p>
+          <div class="track" aria-hidden="true">
+            <span class="comp" style={`left:${pos(r, r.c)}; --c:#9db3a5; color:#22402f`}>C</span>
             <span class="comp" style={`left:${pos(r, r.b)}; --c:#5b7d69`}>B</span>
             <span class="comp" style={`left:${pos(r, r.a)}; --c:#22402f`}>A</span>
             <span class="you" style={`left:${pos(r, r.you)}`}>You</span>

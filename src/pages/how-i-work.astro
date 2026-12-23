@@ -65,7 +65,7 @@ const method = [
   title="How I work | Project Pineapple"
   description="How I run paid advertising for owner-run businesses: what a customer is worth, tying sales to their source, honest reporting and a flat monthly fee."
 >
-  <Header variant="full" />
+  <Header slot="header" variant="full" />
 
   <section class="method">
     <div class="eyebrow method__eyebrow">How I work</div>
@@ -113,7 +113,7 @@ const method = [
       </div>
     </div>
     <figure class="terms__shot">
-      <div class="terms__pan">
+      <div class="terms__pan" role="region" aria-label="Screenshot, scrolls sideways on small screens" tabindex="0">
         <ProductShot
           src={screenOverTime}
           frame="window"
@@ -123,8 +123,8 @@ const method = [
         />
       </div>
       <figcaption>
-        Every month since tracking began: the return the ad platforms report, beside what customers the ads brought have
-        actually paid. Demo data.
+        Every month since tracking began: the return the ad platforms report, beside what the customers those ads brought
+        have paid. Demo data.
       </figcaption>
     </figure>
   </section>
@@ -132,7 +132,7 @@ const method = [
   <section id="dashboard" class="proof">
     <h2 class="display-2">What you see every month</h2>
     <figure class="proof__shot">
-      <div class="proof__pan">
+      <div class="proof__pan" role="region" aria-label="Screenshot, scrolls sideways on small screens" tabindex="0">
         <ProductShot
           src={dashboardMonth}
           frame="window"
@@ -146,7 +146,7 @@ const method = [
       </figcaption>
     </figure>
     <figure class="dash__calls">
-      <div class="dash__mat dash__pan">
+      <div class="dash__mat dash__pan" role="region" aria-label="Screenshot, scrolls sideways on small screens" tabindex="0">
         <ProductShot
           src={cropCalls}
           frame="tile"
@@ -183,12 +183,12 @@ const method = [
   </section>
 
   <ClosingCta heading="Start with a free competitive analysis">
-    See who's getting the calls you should be getting, where you're losing them, and the first fixes worth making.
-    Thirty minutes, built from public data, and you keep it either way.
+    See who's getting the calls you should be getting and where you're losing them. It takes about a minute and is
+    built from public data. On a thirty-minute call I go through the fixes worth making.
     <a href="/competitor-analysis" class="textlink">See what's in it</a>
   </ClosingCta>
 
-  <Footer />
+  <Footer slot="footer" />
 </Base>
 
 <style>

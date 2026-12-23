@@ -31,7 +31,8 @@ apart from the Cal.com booking embed.
 | `/terms`      | `src/pages/terms.astro`       |                                         |
 | `/thanks`     | `src/pages/thanks.astro`      | noindex, excluded from sitemap          |
 | `/competitor-analysis` | `src/pages/competitor-analysis.astro` | Search-ad landing page; copy varies by `utm_content` (`dental`, `home-services`); noindex, excluded from sitemap |
-| `/teardown`   | `src/pages/teardown.astro`    | Forwards to `/competitor-analysis`, keeping the query string |
+| `/teardown`   | `src/pages/teardown.astro`    | Forwards to `/competitor-analysis`, keeping the query string (when scripts run) |
+| `/who-its-for` | Forwards to `/industries` (old address) |
 
 To add an industry landing page, add an entry to `src/content/industries.ts`.
 No layout work is needed.

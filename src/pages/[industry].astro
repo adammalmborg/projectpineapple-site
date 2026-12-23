@@ -32,7 +32,7 @@ const { industry } = Astro.props;
 ---
 
 <Base title={industry.title} description={industry.description}>
-  <Header variant="wordmark" />
+  <Header slot="header" variant="wordmark" />
 
   <section class="hero">
     <div class="hero__text">
@@ -108,9 +108,10 @@ const { industry } = Astro.props;
 
   <ClosingCta heading={industry.closingHeading} variant="industry">
     {industry.closingBody}
+    <a href="/competitor-analysis" class="textlink">See what's in it</a>
   </ClosingCta>
 
-  <Footer />
+  <Footer slot="footer" />
 </Base>
 
 <style>

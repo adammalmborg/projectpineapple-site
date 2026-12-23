@@ -35,6 +35,8 @@ const stats = [
         <span data-v="default">“plumber near me”</span>
         <span data-v="dental">“dentist near me”</span>
         <span data-v="home-services">“ac repair near me”</span>
+        <span data-v="legal">“car accident lawyer near me”</span>
+        <span data-v="custom-retail">“custom suit near me”</span>
         <span class="snap__within">within 5 miles</span>
       </div>
       <svg class="snap__map" viewBox="0 0 400 230" role="img" aria-label="Sample map: three competitors hold the top map spots, and you sit fifth">
@@ -108,7 +110,7 @@ const stats = [
     font: 500 10.5px/1 var(--sans);
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--clay);
+    color: var(--clay-text);
     border: 1px solid currentColor;
     padding: 4px 7px 3px;
   }
@@ -127,6 +129,7 @@ const stats = [
     color: var(--text-75);
     white-space: nowrap;
     overflow: hidden;
+      flex-wrap: wrap;
   }
   .snap__search svg {
     width: 15px;

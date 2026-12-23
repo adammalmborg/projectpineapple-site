@@ -8,7 +8,7 @@
  * an ad (any campaign tag or click id in the address) sees it without the
  * site menu: one page, one action. Everyone else keeps the menu. Noindex and
  * left out of the sitemap. The ads send
- * utm_content=dental or utm_content=home-services; a small inline script swaps
+ * utm_content=dental, home-services, legal or custom-retail; a small inline script swaps
  * the headline, the sample search, the lines that say who it is for and the
  * word for a customer, before the page paints. With no utm_content the
  * default copy speaks to both.
@@ -99,7 +99,7 @@ const steps = [
       var v = 'default';
       try {
         var c = new URLSearchParams(location.search).get('utm_content');
-        if (c === 'dental' || c === 'home-services') v = c;
+        if (['dental', 'home-services', 'legal', 'custom-retail'].indexOf(c) > -1) v = c;
       } catch (e) {}
       document.documentElement.setAttribute('data-variant', v);
       // A visitor from an ad (any campaign tag or click id) gets the page
@@ -118,7 +118,7 @@ const steps = [
     })();
   </script>
 
-  <Header variant="full" />
+  <Header slot="header" variant="full" />
 
   <section class="hero">
     <div class="hero__text">
@@ -127,11 +127,13 @@ const steps = [
         <span data-v="default">See who's getting the calls you should be getting.</span>
         <span data-v="dental">See which practices are getting the calls you should be getting.</span>
         <span data-v="home-services">See who's getting the calls you should be getting.</span>
+        <span data-v="legal">See which firms are getting the calls you should be getting.</span>
+        <span data-v="custom-retail">See who's getting the customers you should be getting.</span>
       </h1>
       <p class="lead hero__sub">
         It takes about a minute. You'll see your Google listing against the top three near
         you, what people in your town search for, and where you rank across your area. It's built from public data,
-        so there's nothing to log into or hand over<span data-v="dental">, and no patient information</span>.
+        so there's nothing to log into or hand over<span data-v="dental">, and no patient information</span><span data-v="legal">, and no client information</span>.
       </p>
       <div class="hero__cta">
         <a href={SCORECARD_URL} class="btn btn--lg" data-cta="scorecard">{SCORECARD_LABEL}</a>
@@ -142,7 +144,7 @@ const steps = [
           <dt>What I do</dt>
           <dd>
             I run Google and Meta ads myself, and every month you see which
-            <span data-v="default">customers</span><span data-v="dental">patients</span><span data-v="home-services">jobs</span>
+            <span data-v="default">customers</span><span data-v="dental">patients</span><span data-v="home-services">jobs</span><span data-v="legal">clients</span><span data-v="custom-retail">customers</span>
             they brought in and what those paid.
           </dd>
         </div>
@@ -152,6 +154,8 @@ const steps = [
             <span data-v="default">Owner-led businesses where the sale happens on a call, in the chair or at the door.</span>
             <span data-v="dental">Owner-led dental practices, where the decision happens on the phone and in the chair.</span>
             <span data-v="home-services">Owner-led HVAC, electrical, plumbing, roofing and contracting companies, where the job is won on a call or at the door.</span>
+            <span data-v="legal">Owner-led law firms, where the client is won or lost on the first call and at the consultation.</span>
+            <span data-v="custom-retail">Owner-led custom and appointment-based shops, where the sale happens at a fitting or consultation and the money arrives weeks later.</span>
           </dd>
         </div>
       </dl>
@@ -271,7 +275,7 @@ const steps = [
       <h2 class="display-2">What I'd do about it.</h2>
       <p class="lead">
         The analysis shows where you're losing
-        <span data-v="default">customers</span><span data-v="dental">patients</span><span data-v="home-services">jobs</span>.
+        <span data-v="default">customers</span><span data-v="dental">patients</span><span data-v="home-services">jobs</span><span data-v="legal">clients</span><span data-v="custom-retail">customers</span>.
         If you want help closing those gaps, this is the work, and I do it myself.
       </p>
     </header>
@@ -296,6 +300,8 @@ const steps = [
         <div data-v="default"><WorksWith items={worksWith.general} /></div>
         <div data-v="dental"><WorksWith items={worksWith.dental} /></div>
         <div data-v="home-services"><WorksWith items={worksWith.homeServices} /></div>
+        <div data-v="legal"><WorksWith items={worksWith.legal} /></div>
+        <div data-v="custom-retail"><WorksWith items={worksWith.retail} /></div>
       </div>
       <figure class="service__shot">
         <ProductShot
@@ -318,7 +324,7 @@ const steps = [
     <CalEmbed />
   </section>
 
-  <Footer />
+  <Footer slot="footer" />
 
   <script is:inline>
     // Scorecard links: carry the visitor's campaign tags and click ids across
@@ -361,13 +367,17 @@ const steps = [
   html:not([data-variant]) [data-v='default'],
   html[data-variant='default'] [data-v='default'],
   html[data-variant='dental'] [data-v='dental'],
-  html[data-variant='home-services'] [data-v='home-services'] {
+  html[data-variant='home-services'] [data-v='home-services'],
+  html[data-variant='legal'] [data-v='legal'],
+  html[data-variant='custom-retail'] [data-v='custom-retail'] {
     display: inline;
   }
   html:not([data-variant]) div[data-v='default'],
   html[data-variant='default'] div[data-v='default'],
   html[data-variant='dental'] div[data-v='dental'],
-  html[data-variant='home-services'] div[data-v='home-services'] {
+  html[data-variant='home-services'] div[data-v='home-services'],
+  html[data-variant='legal'] div[data-v='legal'],
+  html[data-variant='custom-retail'] div[data-v='custom-retail'] {
     display: block;
   }
 
@@ -427,7 +437,7 @@ const steps = [
     font: 500 11px/1.9 var(--sans);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .hero__facts dd {
     margin: 0;
@@ -479,7 +489,7 @@ const steps = [
   .panel__num {
     display: block;
     font: 400 clamp(17px, 1.5vw, 20px) / 1 var(--display);
-    color: var(--clay);
+    color: var(--clay-text);
     margin-bottom: clamp(12px, 1.6vw, 20px);
   }
   .panel__text h3 {
@@ -618,7 +628,7 @@ const steps = [
   }
   .service__num {
     font: 400 clamp(30px, 3.4vw, 46px) / 0.95 var(--display);
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .service__list h3 {
     margin: 0 0 8px;

@@ -11,7 +11,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { EMAIL, LEGAL_NAME } from '../content/site';
 
-const effective = 'October 29, 2026';
+const effective = 'December 23, 2026';
 
 type Section = { label: string; paragraphs: string[]; list?: string[] };
 
@@ -25,8 +25,9 @@ const sections: Section[] = [
   {
     label: 'Information collected on this website',
     paragraphs: [
-      'This website has no user accounts and no forms of its own. If you book a call, the booking is handled by Cal.com, which collects the name, email address, and any notes you choose to provide so the call can be scheduled. Cal.com processes that information under its own privacy policy, and we receive it so we can hold the call.',
-      'We use Cloudflare Web Analytics, which counts page views in aggregate without cookies and without identifying individual visitors. Cloudflare also keeps standard server logs, including IP addresses, for security and performance. We do not set advertising or tracking cookies on this site.',
+      'This website has no user accounts and no forms of its own. The free competitive analysis linked from this site runs in our application at app.projectpineapple.com. If you book a call, the booking is handled by Cal.com, which collects the name, email address, and any notes you choose to provide so the call can be scheduled. Cal.com processes that information under its own privacy policy, and we receive it so we can hold the call.',
+      'We use Cloudflare Web Analytics, which counts page views in aggregate without cookies and without identifying individual visitors. Cloudflare also keeps standard server logs, including IP addresses, for security and performance.',
+      'We also use Google Tag Manager to load Google Analytics and Google Ads measurement on this site. These set cookies and record visits and actions such as booking a call, so we can tell which of our advertisements brought visitors and whether our own advertising works. If you arrive from an advertisement, this site stores the campaign tags and click identifier from that link in a cookie and in your browser\'s storage, and passes them to Cal.com with a booking and to our application if you run the free competitive analysis. They identify the advertisement, not you. We do not sell this information.',
     ],
   },
   {
@@ -93,7 +94,7 @@ const sections: Section[] = [
   title="Privacy policy | Project Pineapple"
   description="How Project Pineapple LLC handles information on this website and in the software tools it operates for clients, including data accessed through Google APIs."
 >
-  <Header variant="full" />
+  <Header slot="header" variant="full" />
 
   <section class="policy">
     <h1>Privacy policy</h1>
@@ -119,7 +120,7 @@ const sections: Section[] = [
     </div>
   </section>
 
-  <Footer />
+  <Footer slot="footer" />
 </Base>
 
 <style>

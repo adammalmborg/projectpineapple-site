@@ -36,7 +36,7 @@ const sections = [
   title="Terms of service | Project Pineapple"
   description="Terms of service for Project Pineapple LLC: services, billing, cancellation and refunds, software and integrations, disputes, and entity."
 >
-  <Header variant="full" />
+  <Header slot="header" variant="full" />
 
   <section class="terms">
     <h1>Terms of service</h1>
@@ -44,7 +44,7 @@ const sections = [
       {
         sections.map((s) => (
           <div>
-            <div class="eyebrow terms__label">{s.label}</div>
+            <h2 class="eyebrow terms__label">{s.label}</h2>
             <p class="terms__body">{s.body}</p>
           </div>
         ))
@@ -52,7 +52,7 @@ const sections = [
     </div>
   </section>
 
-  <Footer />
+  <Footer slot="footer" />
 </Base>
 
 <style>
