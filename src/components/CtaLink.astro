@@ -5,7 +5,8 @@
  * Renders an anchor carrying data-booking. Base.astro's click handler opens
  * the Cal.com booking modal for it once Cal.com's script has loaded, and
  * cancels the link. If the script is blocked or still loading, the link is
- * followed to /assessment#book, where the inline calendar is.
+ * followed to /competitor-analysis#book, the booking section of the site's
+ * one offer, where the inline calendar is.
  *
  * `variant`:
  *   button     solid pine button (default)
@@ -37,7 +38,7 @@ const cls = `${base} ${className}`;
 ---
 
 <a
-  href="/assessment#book"
+  href="/competitor-analysis#book"
   class={cls.trim()}
   data-booking={CAL_LINK}
   data-cal-config={JSON.stringify(CAL_CONFIG)}

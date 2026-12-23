@@ -88,9 +88,27 @@ const trail = {
 
 <Base
   title="Project Pineapple | Marketing and growth for owner-run businesses"
-  description="Paid advertising, reporting, and operations help for owner-run businesses. Since 2014, I've been doing this for clients and for my own businesses. Flat monthly fee. Salt Lake City, clients nationwide."
+  description="Paid advertising, reporting and operations help for owner-run businesses. A flat monthly fee, and you work with me directly. Salt Lake City, clients nationwide."
 >
-  <Header variant="full" wordmarkAsLink={false} />
+  <Header slot="header" variant="full" wordmarkAsLink={false} />
+  <script
+    type="application/ld+json"
+    slot="head"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: 'Project Pineapple',
+      legalName: 'Project Pineapple LLC',
+      url: 'https://projectpineapple.com',
+      logo: 'https://projectpineapple.com/favicon.png',
+      image: 'https://projectpineapple.com/og.png',
+      description: 'Paid advertising, reporting and operations help for owner-run businesses.',
+      founder: { '@type': 'Person', name: 'Adam Malmborg' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Salt Lake City', addressRegion: 'UT', addressCountry: 'US' },
+      areaServed: 'US',
+    })}
+  />
+
 
   <section class="hero">
     <div class="eyebrow hero__eyebrow">For owner-run businesses</div>
@@ -266,6 +284,7 @@ const trail = {
               <span class="aim__what">what the practice is paid for</span>
             </div>
           </div>
+          <figcaption>An illustration, not client figures.</figcaption>
         </figure>
         <p class="body body--long">
           The account was optimizing toward form submissions, and form submissions were coming in. When I connected
@@ -296,6 +315,7 @@ const trail = {
               <span><b>Closed cases:</b> none yet, and the report said so.</span>
             </div>
           </div>
+          <figcaption>An illustration, not client figures.</figcaption>
         </figure>
         <p class="body body--long">
           Nobody could say which source the good cases came from. Once every source was tracked through to intake,
@@ -324,12 +344,12 @@ const trail = {
   </section>
 
   <ClosingCta heading="Start with a free competitive analysis">
-    See who's getting the calls you should be getting, where you're losing them, and the first fixes worth making.
-    Thirty minutes, built from public data, and you keep it either way.
+    See who's getting the calls you should be getting and where you're losing them. It takes about a minute and is
+    built from public data. On a thirty-minute call I go through the fixes worth making.
     <a href="/competitor-analysis" class="textlink">See what's in it</a>
   </ClosingCta>
 
-  <Footer />
+  <Footer slot="footer" />
 </Base>
 
 <style>
@@ -368,7 +388,7 @@ const trail = {
   }
   .hero__turn {
     display: block;
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .hero__row {
     display: grid;
@@ -408,7 +428,7 @@ const trail = {
     color: var(--pine);
   }
   .hero__byline:hover .hero__name {
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .hero__avatar {
     width: 52px;
@@ -444,6 +464,11 @@ const trail = {
     right: clamp(22px, 4.4vw, 60px);
     top: 17%;
     width: 23%;
+  }
+  .story__fig figcaption {
+    margin-top: 10px;
+    font: 400 13px/1.6 var(--sans);
+    color: var(--text-60);
   }
   .stage figcaption,
   .area__fig figcaption,
@@ -528,7 +553,7 @@ const trail = {
     display: block;
     font: 400 clamp(17px, 1.5vw, 20px) / 1 var(--display);
     letter-spacing: 0.04em;
-    color: var(--clay);
+    color: var(--clay-text);
     margin-bottom: clamp(16px, 2vw, 28px);
   }
   .area__text h3 {

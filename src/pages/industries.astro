@@ -36,9 +36,9 @@ const cards = [
 
 <Base
   title="Industries | Project Pineapple"
-  description="Owner-run businesses where the sale takes longer than a click: home services, dental and medical practices, law firms and other local businesses."
+  description="Owner-run businesses where the sale takes longer than a click: home services, dental practices, law firms, custom retail and other local businesses."
 >
-  <Header variant="full" />
+  <Header slot="header" variant="full" />
 
   <section class="industries">
     <div class="eyebrow industries__eyebrow">Industries</div>
@@ -119,12 +119,12 @@ const cards = [
   </section>
 
   <ClosingCta heading="Start with a free competitive analysis">
-    See who's getting the calls you should be getting, where you're losing them, and the first fixes worth making.
-    Thirty minutes, built from public data, and you keep it either way.
+    See who's getting the calls you should be getting and where you're losing them. It takes about a minute and is
+    built from public data. On a thirty-minute call I go through the fixes worth making.
     <a href="/competitor-analysis" class="textlink">See what's in it</a>
   </ClosingCta>
 
-  <Footer />
+  <Footer slot="footer" />
 </Base>
 
 <style>
@@ -240,7 +240,7 @@ const cards = [
     text-decoration: none;
   }
   .card:hover .card__link {
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .card__name {
     margin: 0 0 14px;

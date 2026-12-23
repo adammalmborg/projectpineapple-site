@@ -55,7 +55,7 @@ export interface Industry {
 export const industries: Record<string, Industry> = {
   dental: {
     slug: 'dental',
-    title: 'Dental practice marketing that tracks patients, not form fills | Project Pineapple',
+    title: 'Dental practice marketing that tracks patients, not form fills',
     description:
       'Paid advertising for dental practices, connected to booked appointments rather than leads. Flat fee. Free competitive analysis.',
     eyebrow: 'For dental practices',
@@ -127,14 +127,14 @@ export const industries: Record<string, Industry> = {
     },
     worksWith: worksWith.dental,
     dashboardNoun: 'new patients',
-    closingHeading: 'Find out what your account is actually counting',
+    closingHeading: 'Start with a free competitive analysis',
     closingBody:
-      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "See who's getting the patients you should be getting and where you're losing them. It takes about a minute and is built from public data. On a thirty-minute call I go through the fixes worth making.",
   },
 
   legal: {
     slug: 'legal',
-    title: 'Law firm marketing that tracks signed cases, not leads | Project Pineapple',
+    title: 'Law firm marketing that tracks signed cases, not leads',
     description:
       'Paid advertising for law firms, connected to signed clients rather than form fills. Flat fee. Free competitive analysis.',
     eyebrow: 'For law firms',
@@ -162,7 +162,7 @@ export const industries: Record<string, Industry> = {
     ],
     trail: {
       systems: [
-        { system: 'Ad account', record: 'Click on "injury lawyer"', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
+        { system: 'Ad account', record: 'Click on "car accident lawyer"', knows: 'Knows which ad, but not who clicked.', when: 'Day 0' },
         { system: 'Phone system', record: 'Call, 6 minutes', knows: 'Knows a phone number, but not which ad.', when: 'Day 0' },
         { system: 'Intake', record: 'Consult held', knows: 'Knows a name, but not the ad.', when: 'Week 2' },
         { system: 'Case management', record: 'Case signed', knows: 'Knows the case, but not where it came from.', when: 'Month 8' },
@@ -202,14 +202,14 @@ export const industries: Record<string, Industry> = {
     },
     worksWith: worksWith.legal,
     dashboardNoun: 'signed cases',
-    closingHeading: 'Find out what your account is actually counting',
+    closingHeading: 'Start with a free competitive analysis',
     closingBody:
-      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "See who's getting the clients you should be getting and where you're losing them. It takes about a minute and is built from public data. On a thirty-minute call I go through the fixes worth making.",
   },
 
   'home-services': {
     slug: 'home-services',
-    title: 'Home services marketing that tracks paid jobs, not calls | Project Pineapple',
+    title: 'Home services marketing that tracks paid jobs, not calls',
     description:
       'Paid advertising for home services companies, connected to booked and paid jobs rather than calls. Flat fee. Free competitive analysis.',
     eyebrow: 'For home services',
@@ -276,15 +276,15 @@ export const industries: Record<string, Industry> = {
       },
     },
     worksWith: worksWith.homeServices,
-    dashboardNoun: 'jobs booked',
-    closingHeading: 'Find out what your account is actually counting',
+    dashboardNoun: 'booked jobs',
+    closingHeading: 'Start with a free competitive analysis',
     closingBody:
-      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "See who's getting the calls you should be getting and where you're losing them. It takes about a minute and is built from public data. On a thirty-minute call I go through the fixes worth making.",
   },
 
   'custom-retail': {
     slug: 'custom-retail',
-    title: 'Marketing for custom and appointment retail that tracks paid orders | Project Pineapple',
+    title: 'Custom retail marketing that tracks paid orders, not bookings',
     description:
       'Paid advertising for custom and appointment-based retail, connected to paid orders rather than bookings. Flat fee. Free competitive analysis.',
     eyebrow: 'For custom and appointment retail',
@@ -351,8 +351,8 @@ export const industries: Record<string, Industry> = {
     },
     worksWith: worksWith.retail,
     dashboardNoun: 'orders',
-    closingHeading: 'Find out what your account is actually counting',
+    closingHeading: 'Start with a free competitive analysis',
     closingBody:
-      "Thirty minutes in your account and your numbers, where I'll show you what's being counted as a conversion and the two or three changes that would move the most.",
+      "See who's getting the customers you should be getting and where you're losing them. It takes about a minute and is built from public data. On a thirty-minute call I go through the fixes worth making.",
   },
 };

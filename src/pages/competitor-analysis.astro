@@ -118,7 +118,7 @@ const steps = [
     })();
   </script>
 
-  <Header variant="full" />
+  <Header slot="header" variant="full" />
 
   <section class="hero">
     <div class="hero__text">
@@ -324,7 +324,7 @@ const steps = [
     <CalEmbed />
   </section>
 
-  <Footer />
+  <Footer slot="footer" />
 
   <script is:inline>
     // Scorecard links: carry the visitor's campaign tags and click ids across
@@ -437,7 +437,7 @@ const steps = [
     font: 500 11px/1.9 var(--sans);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .hero__facts dd {
     margin: 0;
@@ -489,7 +489,7 @@ const steps = [
   .panel__num {
     display: block;
     font: 400 clamp(17px, 1.5vw, 20px) / 1 var(--display);
-    color: var(--clay);
+    color: var(--clay-text);
     margin-bottom: clamp(12px, 1.6vw, 20px);
   }
   .panel__text h3 {
@@ -628,7 +628,7 @@ const steps = [
   }
   .service__num {
     font: 400 clamp(30px, 3.4vw, 46px) / 0.95 var(--display);
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .service__list h3 {
     margin: 0 0 8px;

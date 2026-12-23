@@ -12,6 +12,10 @@ import '@fontsource/libre-caslon-text/latin-400-italic.css';
 import '@fontsource/instrument-sans/latin-400.css';
 import '@fontsource/instrument-sans/latin-500.css';
 import '../styles/global.css';
+// The two faces every page paints first, fetched early so the headline and
+// body text don't re-flow when they arrive.
+import displayFont from '@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2?url';
+import sansFont from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
 
 import { CAL_NAMESPACE, CF_ANALYTICS_TOKEN, GTM_ID, SITE_NAME } from '../content/site';
 
@@ -56,6 +60,9 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="theme-color" content="#faf5ee" />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sansFont} crossorigin />
+    <slot name="head" />
 
     <!-- dataLayer exists on every page so events can be pushed whether or
          not a tag manager is configured. gtag() is defined for any tag or
@@ -228,6 +235,11 @@ const ogImage = new URL('/og.png', Astro.site);
           if (window.__calReady && plain) {
             ev.preventDefault();
             Cal.ns[ns]('modal', { calLink: a.getAttribute('data-booking'), config: cfg });
+          } else if (plain && document.getElementById('book')) {
+            // Not ready yet, and this page has its own booking section: go
+            // there without reloading, so the address keeps its ad values.
+            ev.preventDefault();
+            location.hash = 'book';
           }
         },
         true
@@ -282,9 +294,14 @@ const ogImage = new URL('/og.png', Astro.site);
         </noscript>
       )
     }
-    <main class="page">
-      <slot />
-    </main>
+    <div class="page">
+      <a class="skip" href="#main">Skip to content</a>
+      <slot name="header" />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <slot name="footer" />
+    </div>
     {
       CF_ANALYTICS_TOKEN && (
         <script

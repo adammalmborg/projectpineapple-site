@@ -24,7 +24,7 @@ const { crop, size = 150, loading = 'lazy' } = Astro.props;
 
 // The circle is scaled 1.95x inside its frame, so request roughly 2x the
 // frame width per device pixel to keep it crisp.
-const circleWidths = [Math.round(size * 2), Math.round(size * 4)];
+const circleWidths = [Math.round(size * 2), Math.round(size * 4), Math.round(size * 6)];
 const squareWidths = [260, 520, 780];
 const featureWidths = [420, 640, 840, 1260];
 ---
@@ -37,8 +37,9 @@ const featureWidths = [420, 640, 840, 1260];
         alt="Adam Malmborg"
         width={circleWidths[circleWidths.length - 1]}
         widths={circleWidths}
-        sizes={`${size}px`}
+        sizes={`${Math.round(size * 2)}px`}
         loading={loading}
+        fetchpriority={loading === 'eager' ? 'high' : undefined}
         decoding="async"
       />
     </div>
@@ -51,6 +52,7 @@ const featureWidths = [420, 640, 840, 1260];
         widths={featureWidths}
         sizes="(max-width: 760px) 92vw, 420px"
         loading={loading}
+        fetchpriority={loading === 'eager' ? 'high' : undefined}
         decoding="async"
       />
     </div>
@@ -63,6 +65,7 @@ const featureWidths = [420, 640, 840, 1260];
         widths={squareWidths}
         sizes="(max-width: 700px) 100vw, 260px"
         loading={loading}
+        fetchpriority={loading === 'eager' ? 'high' : undefined}
         decoding="async"
       />
     </div>

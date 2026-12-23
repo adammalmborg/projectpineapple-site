@@ -8,7 +8,7 @@
  * exist. useSlotsViewOnSmallScreen gives narrow screens the list view rather
  * than a squeezed month grid.
  */
-import { CAL_LINK, CAL_NAMESPACE } from '../content/site';
+import { CAL_LINK, CAL_NAMESPACE, EMAIL } from '../content/site';
 ---
 
 <div
@@ -18,6 +18,9 @@ import { CAL_LINK, CAL_NAMESPACE } from '../content/site';
   data-cal-inline-namespace={CAL_NAMESPACE}
 >
 </div>
+<p class="cal__fallback">
+  Calendar not showing? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I'll send you a few times.
+</p>
 
 <script>
   const el = document.getElementById('cal-inline');
@@ -80,5 +83,13 @@ import { CAL_LINK, CAL_NAMESPACE } from '../content/site';
   .cal {
     width: 100%;
     min-height: 620px;
+  }
+  .cal__fallback {
+    margin: 14px 0 0;
+    font: 400 14px/1.6 var(--sans);
+    color: var(--text-65);
+  }
+  .cal__fallback a {
+    color: var(--pine);
   }
 </style>
